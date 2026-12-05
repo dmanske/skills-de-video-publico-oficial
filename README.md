@@ -6,6 +6,20 @@ recuperar tudo num computador novo.** Esta página explica tudo; os arquivos em 
 
 ---
 
+## Instalar (jeito simples: peça ao Claude Code)
+
+Abra o Claude Code no seu computador e escreva:
+
+```
+Instala o repositório dmanske/skills-de-video-publico-oficial para mim.
+```
+
+Ele baixa o repositório, roda o instalador do kit e mostra a lista do que ficou pronto. No fim, ele diz o que só
+você consegue fazer: entrar nas suas contas (Claude, Higgsfield e ElevenLabs). O passo a passo à mão, para quem
+preferir, está em [`kit/LEIA-PRIMEIRO.md`](kit/LEIA-PRIMEIRO.md).
+
+---
+
 ## 1. Como pedir um vídeo (num chat novo)
 
 Abra o Claude Code na pasta **`~/Documents/GitHub/skills-de-video-publico-oficial`**. Ele lê este repositório sozinho (o

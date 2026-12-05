@@ -3,6 +3,16 @@
 Este repositório é o **ponto de partida de qualquer vídeo** do Daniel. Se o Daniel abriu um chat aqui, ele quer fazer,
 continuar ou mudar um vídeo. Responda em português do Brasil, simples, sem termo técnico.
 
+## Se pedirem para instalar este repositório
+
+Quando alguém escrever algo como "instala o repositório dmanske/skills-de-video-publico-oficial" (de qualquer pasta):
+
+1. Baixe o repositório para `~/Documents/skills-de-video-publico-oficial` (`git clone https://github.com/dmanske/skills-de-video-publico-oficial ~/Documents/skills-de-video-publico-oficial`; se a pasta já existir, `git pull` dentro dela).
+2. Rode o instalador do kit a partir dessa pasta: no Mac, `bash kit/instalar-mac.sh`; no Windows, siga `kit/INSTALAR-WINDOWS.md`. Avise antes que o Mac pode pedir a senha dele (Homebrew) e que demora alguns minutos.
+3. Mostre o resumo do instalador (as linhas com ✅ e ❌) e explique, em português simples, o que fazer em cada ❌.
+4. Diga o que só a pessoa consegue fazer: entrar nas contas dela (`claude`, `higgsfield auth login`, `bash kit/guardar-chave-elevenlabs.sh`). Nunca peça nem mostre senha ou chave.
+5. Termine com um exemplo de pedido de vídeo tirado de `kit/COMO-USAR.md`.
+
 ## Ao começar
 
 1. Leia `docs/PADRAO.md` (como todo vídeo é feito) e `docs/COMO-PEDIR.md` (os pedidos típicos).
