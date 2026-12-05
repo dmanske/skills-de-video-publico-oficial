@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #454A38; }
+    #ae-foto { position: absolute; left: -900px; top: 0; width: 3413px; height: 1920px; object-fit: cover; }
+    #ae-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,43,32,0.88) 0%, rgba(40,43,32,0.7) 18%, rgba(30,32,24,0) 34%, rgba(30,32,24,0) 66%, rgba(30,32,24,0.45) 100%); }
+    #ae-rotulo { position: absolute; left: 60px; width: 960px; top: 290px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 50px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDDFCC; text-shadow: 0 2px 14px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6); }
+  </style>
+  <div id="root" data-composition-id="s-aerea" data-width="1080" data-height="1920">
+    <img id="ae-foto" src="assets/img/aerea.png" alt="Litoral de Santa Catarina visto do alto">
+    <div id="ae-sombra"></div>
+    <div id="ae-rotulo">Blumenau · Litoral de SC</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ae-foto", { x: -250, scale: 1.08 }, { x: 80, scale: 1.0, duration: 4.7, ease: "none" }, 0);
+    tl.fromTo("#ae-rotulo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.2);
+    window.__timelines["s-aerea"] = tl;
+  </script>
+</template>

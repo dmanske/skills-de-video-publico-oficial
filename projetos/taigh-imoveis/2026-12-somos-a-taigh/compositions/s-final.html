@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 35%, #535848, #454A38); }
+    #fi-logo { position: absolute; left: 130px; top: 470px; width: 778px; height: 259px; object-fit: contain; }
+    #fi-frase { position: absolute; left: 151px; width: 756px; top: 800px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 64px; line-height: 1.25; color: #EDDFCC; }
+    #fi-contato { position: absolute; left: 65px; width: 842px; top: 1010px; text-align: center; font-family: "Inter", sans-serif; font-weight: 400; font-size: 38px; letter-spacing: 0.05em; color: rgba(237,223,204,0.85); }
+  </style>
+  <div id="root" data-composition-id="s-final" data-width="1080" data-height="1920">
+    <img id="fi-logo" src="assets/img/logo-linho.png" alt="TAIGH Curadoria Imobiliária">
+    <div id="fi-frase">Onde moram as melhores histórias.</div>
+    <div id="fi-contato">@taighimoveis · taigh.com.br</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-logo", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.0);
+    tl.fromTo("#fi-frase", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.12);
+    tl.fromTo("#fi-contato", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.0);
+    window.__timelines["s-final"] = tl;
+  </script>
+</template>

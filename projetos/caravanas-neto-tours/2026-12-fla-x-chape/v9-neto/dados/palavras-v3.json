@@ -1,0 +1,563 @@
+{
+  "source": "/Users/usuario/Downloads/editonny/2026-12-01-reels-fla-chape/project/v3-trabalho/voz-matheus.mp3",
+  "source_sig": "457290:1796129006381356525",
+  "source_sha256": "65e47e5f7fa7a99b022b9a75e6ee66e89270967b9ef62298f4a79ec88cf16663",
+  "cache_version": 2,
+  "requested_language": "pt",
+  "stem": "voz-matheus",
+  "duration": 28.514,
+  "language": "pt",
+  "engine": "mlx-whisper/large-v3-turbo",
+  "words": [
+    {
+      "text": "Fala,",
+      "start": 0.0,
+      "end": 0.26,
+      "prob": 0.994
+    },
+    {
+      "text": "galera!",
+      "start": 0.4,
+      "end": 0.52,
+      "prob": 1.0
+    },
+    {
+      "text": "Não",
+      "start": 0.7,
+      "end": 0.8,
+      "prob": 1.0
+    },
+    {
+      "text": "perca",
+      "start": 0.8,
+      "end": 1.1,
+      "prob": 0.93
+    },
+    {
+      "text": "a",
+      "start": 1.1,
+      "end": 1.22,
+      "prob": 0.743
+    },
+    {
+      "text": "nossa",
+      "start": 1.22,
+      "end": 1.34,
+      "prob": 1.0
+    },
+    {
+      "text": "próxima",
+      "start": 1.34,
+      "end": 1.7,
+      "prob": 1.0
+    },
+    {
+      "text": "caravana",
+      "start": 1.7,
+      "end": 2.36,
+      "prob": 0.999
+    },
+    {
+      "text": "contra",
+      "start": 2.36,
+      "end": 2.86,
+      "prob": 0.993
+    },
+    {
+      "text": "Chapecoense,",
+      "start": 2.86,
+      "end": 3.98,
+      "prob": 0.927
+    },
+    {
+      "text": "direto",
+      "start": 4.18,
+      "end": 4.6,
+      "prob": 1.0
+    },
+    {
+      "text": "do",
+      "start": 4.6,
+      "end": 4.74,
+      "prob": 1.0
+    },
+    {
+      "text": "Maracanã,",
+      "start": 4.74,
+      "end": 5.34,
+      "prob": 0.994
+    },
+    {
+      "text": "do",
+      "start": 5.38,
+      "end": 5.42,
+      "prob": 0.874
+    },
+    {
+      "text": "Rio",
+      "start": 5.42,
+      "end": 5.56,
+      "prob": 1.0
+    },
+    {
+      "text": "de",
+      "start": 5.56,
+      "end": 5.7,
+      "prob": 1.0
+    },
+    {
+      "text": "Janeiro.",
+      "start": 5.7,
+      "end": 6.06,
+      "prob": 1.0
+    },
+    {
+      "text": "Vamos",
+      "start": 6.24,
+      "end": 6.42,
+      "prob": 1.0
+    },
+    {
+      "text": "sair",
+      "start": 6.42,
+      "end": 6.62,
+      "prob": 1.0
+    },
+    {
+      "text": "daqui",
+      "start": 6.62,
+      "end": 6.82,
+      "prob": 1.0
+    },
+    {
+      "text": "de",
+      "start": 6.82,
+      "end": 6.96,
+      "prob": 0.992
+    },
+    {
+      "text": "Santa",
+      "start": 6.96,
+      "end": 7.12,
+      "prob": 1.0
+    },
+    {
+      "text": "Catarina,",
+      "start": 7.12,
+      "end": 7.64,
+      "prob": 1.0
+    },
+    {
+      "text": "começando",
+      "start": 7.68,
+      "end": 8.24,
+      "prob": 1.0
+    },
+    {
+      "text": "em",
+      "start": 8.24,
+      "end": 8.36,
+      "prob": 0.999
+    },
+    {
+      "text": "Blumenau,",
+      "start": 8.36,
+      "end": 8.88,
+      "prob": 0.997
+    },
+    {
+      "text": "e",
+      "start": 8.98,
+      "end": 9.14,
+      "prob": 1.0
+    },
+    {
+      "text": "aí",
+      "start": 9.14,
+      "end": 9.28,
+      "prob": 0.998
+    },
+    {
+      "text": "a",
+      "start": 9.28,
+      "end": 9.4,
+      "prob": 0.999
+    },
+    {
+      "text": "gente",
+      "start": 9.4,
+      "end": 9.54,
+      "prob": 1.0
+    },
+    {
+      "text": "vai",
+      "start": 9.54,
+      "end": 9.68,
+      "prob": 1.0
+    },
+    {
+      "text": "passar",
+      "start": 9.68,
+      "end": 9.94,
+      "prob": 1.0
+    },
+    {
+      "text": "por",
+      "start": 9.94,
+      "end": 10.1,
+      "prob": 1.0
+    },
+    {
+      "text": "várias",
+      "start": 10.1,
+      "end": 10.34,
+      "prob": 1.0
+    },
+    {
+      "text": "cidades",
+      "start": 10.34,
+      "end": 10.74,
+      "prob": 1.0
+    },
+    {
+      "text": "aí",
+      "start": 10.74,
+      "end": 10.94,
+      "prob": 0.479
+    },
+    {
+      "text": "de",
+      "start": 10.94,
+      "end": 11.08,
+      "prob": 0.987
+    },
+    {
+      "text": "embarque,",
+      "start": 11.08,
+      "end": 11.54,
+      "prob": 0.996
+    },
+    {
+      "text": "como",
+      "start": 11.64,
+      "end": 11.78,
+      "prob": 1.0
+    },
+    {
+      "text": "Gaspar,",
+      "start": 11.78,
+      "end": 12.46,
+      "prob": 0.997
+    },
+    {
+      "text": "Itajaí,",
+      "start": 12.58,
+      "end": 13.28,
+      "prob": 0.952
+    },
+    {
+      "text": "Pissarras,",
+      "start": 13.52,
+      "end": 14.32,
+      "prob": 0.978
+    },
+    {
+      "text": "Curitiba,",
+      "start": 14.46,
+      "end": 15.22,
+      "prob": 1.0
+    },
+    {
+      "text": "Joinville",
+      "start": 15.54,
+      "end": 15.96,
+      "prob": 0.996
+    },
+    {
+      "text": "também,",
+      "start": 15.96,
+      "end": 16.26,
+      "prob": 0.999
+    },
+    {
+      "text": "hein?",
+      "start": 16.56,
+      "end": 16.56,
+      "prob": 0.991
+    },
+    {
+      "text": "E",
+      "start": 16.84,
+      "end": 17.24,
+      "prob": 0.826
+    },
+    {
+      "text": "aí",
+      "start": 17.24,
+      "end": 17.36,
+      "prob": 1.0
+    },
+    {
+      "text": "seguimos",
+      "start": 17.36,
+      "end": 17.68,
+      "prob": 0.946
+    },
+    {
+      "text": "pro",
+      "start": 17.68,
+      "end": 17.88,
+      "prob": 0.596
+    },
+    {
+      "text": "Rio,",
+      "start": 17.88,
+      "end": 18.08,
+      "prob": 0.994
+    },
+    {
+      "text": "fazemos",
+      "start": 18.18,
+      "end": 18.54,
+      "prob": 0.999
+    },
+    {
+      "text": "os",
+      "start": 18.54,
+      "end": 18.7,
+      "prob": 0.997
+    },
+    {
+      "text": "passeios",
+      "start": 18.7,
+      "end": 19.32,
+      "prob": 0.999
+    },
+    {
+      "text": "lá",
+      "start": 19.32,
+      "end": 19.54,
+      "prob": 0.52
+    },
+    {
+      "text": "dos",
+      "start": 19.54,
+      "end": 19.66,
+      "prob": 0.932
+    },
+    {
+      "text": "pontos",
+      "start": 19.66,
+      "end": 19.92,
+      "prob": 0.991
+    },
+    {
+      "text": "turísticos.",
+      "start": 19.92,
+      "end": 20.6,
+      "prob": 0.997
+    },
+    {
+      "text": "E",
+      "start": 21.398,
+      "end": 21.555,
+      "prob": 0.652
+    },
+    {
+      "text": "depois",
+      "start": 21.555,
+      "end": 21.935,
+      "prob": 0.983
+    },
+    {
+      "text": "a",
+      "start": 21.935,
+      "end": 22.115,
+      "prob": 0.964
+    },
+    {
+      "text": "gente",
+      "start": 22.115,
+      "end": 22.135,
+      "prob": 1.0
+    },
+    {
+      "text": "vai",
+      "start": 22.135,
+      "end": 22.295,
+      "prob": 0.999
+    },
+    {
+      "text": "pro",
+      "start": 22.295,
+      "end": 22.435,
+      "prob": 0.708
+    },
+    {
+      "text": "jogo",
+      "start": 22.435,
+      "end": 22.695,
+      "prob": 0.627
+    },
+    {
+      "text": "do",
+      "start": 22.695,
+      "end": 22.815,
+      "prob": 0.859
+    },
+    {
+      "text": "Mengão,",
+      "start": 22.815,
+      "end": 23.255,
+      "prob": 0.695
+    },
+    {
+      "text": "que",
+      "start": 23.335,
+      "end": 23.755,
+      "prob": 0.989
+    },
+    {
+      "text": "já",
+      "start": 23.755,
+      "end": 23.895,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 23.895,
+      "end": 23.995,
+      "prob": 1.0
+    },
+    {
+      "text": "campeão",
+      "start": 23.995,
+      "end": 24.495,
+      "prob": 0.999
+    },
+    {
+      "text": "na",
+      "start": 24.495,
+      "end": 24.755,
+      "prob": 0.905
+    },
+    {
+      "text": "entrega",
+      "start": 24.755,
+      "end": 25.215,
+      "prob": 0.994
+    },
+    {
+      "text": "das",
+      "start": 25.215,
+      "end": 25.395,
+      "prob": 0.978
+    },
+    {
+      "text": "taças.",
+      "start": 25.395,
+      "end": 25.775,
+      "prob": 0.916
+    },
+    {
+      "text": "Venha",
+      "start": 26.301,
+      "end": 26.455,
+      "prob": 0.972
+    },
+    {
+      "text": "com",
+      "start": 26.455,
+      "end": 26.575,
+      "prob": 0.996
+    },
+    {
+      "text": "nós,",
+      "start": 26.575,
+      "end": 26.835,
+      "prob": 0.825
+    },
+    {
+      "text": "Neto",
+      "start": 27.035,
+      "end": 27.295,
+      "prob": 0.912
+    },
+    {
+      "text": "Tuts",
+      "start": 27.295,
+      "end": 27.515,
+      "prob": 0.234
+    },
+    {
+      "text": "Viagens!",
+      "start": 27.515,
+      "end": 27.975,
+      "prob": 0.903
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.98,
+      "text": "Fala, galera! Não perca a nossa próxima caravana contra Chapecoense,"
+    },
+    {
+      "start": 4.18,
+      "end": 6.06,
+      "text": "direto do Maracanã, do Rio de Janeiro."
+    },
+    {
+      "start": 6.24,
+      "end": 8.88,
+      "text": "Vamos sair daqui de Santa Catarina, começando em Blumenau,"
+    },
+    {
+      "start": 8.98,
+      "end": 11.54,
+      "text": "e aí a gente vai passar por várias cidades aí de embarque,"
+    },
+    {
+      "start": 11.64,
+      "end": 16.56,
+      "text": "como Gaspar, Itajaí, Pissarras, Curitiba, Joinville também, hein?"
+    },
+    {
+      "start": 16.84,
+      "end": 20.6,
+      "text": "E aí seguimos pro Rio, fazemos os passeios lá dos pontos turísticos."
+    },
+    {
+      "start": 21.398,
+      "end": 25.775,
+      "text": "E depois a gente vai pro jogo do Mengão, que já é campeão na entrega das taças."
+    },
+    {
+      "start": 26.301,
+      "end": 27.975,
+      "text": "Venha com nós, Neto Tuts Viagens!"
+    }
+  ],
+  "prompt": null,
+  "audio": {
+    "channels": 1,
+    "used": "mono",
+    "levels_db": [
+      -27.3
+    ],
+    "noise_db": -33.0,
+    "shortened_gaps": 0
+  },
+  "guard": {
+    "silence": 0,
+    "loop": 0,
+    "known_phrase": 0,
+    "refined_edges": 2
+  },
+  "timing": {
+    "audio_s": 0.13,
+    "whisper_s": 6.16,
+    "total_s": 6.29
+  },
+  "voice_seconds": 27.07
+}

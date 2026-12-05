@@ -1,0 +1,14 @@
+<template>
+  <style>
+    #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter", sans-serif; }
+    .titg { position: absolute; left: 90px; width: 900px; top: 300px; background: rgba(120,62,30,0.93); color: #fff; border-radius: 34px; padding: 28px 30px; text-align: center; font-weight: 900; font-size: 62px; line-height: 1.15; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div class="titg" id="titg">Deixa o Claude Code editar seus vídeos e vai tomar um cafezinho ☕</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#titg", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.02);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>

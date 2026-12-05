@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; background: #f4efe6; color: #2b2925; font-family: "Inter", sans-serif; }
+    .topo { position: absolute; left: 80px; right: 80px; top: 175px; display: flex; align-items: center; justify-content: space-between; }
+    .etq { display: inline-flex; align-items: center; gap: 12px; background: #1f1e1d; color: #fff; border-radius: 20px; padding: 9px 22px 9px 9px; font-weight: 900; font-size: 28px; letter-spacing: 0.02em; }
+    .etq b { background: #c15f3c; border-radius: 13px; padding: 5px 14px; }
+    .pontos { display: flex; gap: 8px; }
+    .pt { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #cfc4b4; font-weight: 700; font-size: 13px; line-height: 22px; text-align: center; color: #b3a898; box-sizing: border-box; }
+    .pt.ok { background: #c15f3c; border-color: #c15f3c; color: #fff; }
+    .est { position: absolute; left: 80px; right: 80px; top: 262px; bottom: 0; }
+    .tit { font-family: "EB Garamond", serif; font-weight: 500; font-size: 80px; line-height: 1.05; color: #2b2925; margin-bottom: 26px; }
+    .tit em { font-style: normal; color: #c15f3c; }
+    .janela { background: #1f1e1d; border-radius: 30px; padding: 26px 32px; color: #eee; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 31px; line-height: 1.5; min-height: 360px; box-sizing: border-box; overflow-wrap: anywhere; }
+    .barra { display: flex; align-items: center; gap: 10px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; color: #ddd; margin-bottom: 20px; }
+    .barra i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+    .barra span { margin-left: auto; font-weight: 600; color: #aaa; }
+    .seta { color: #c15f3c; }
+    .hl { background: #c15f3c; color: #fff; border-radius: 6px; padding: 0 8px; }
+    .ok { color: #8fd18f; }
+    .cinza { color: #9a958d; }
+    .cartao { background: #fff; border-radius: 30px; padding: 30px 34px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); font-weight: 700; font-size: 34px; color: #333; box-sizing: border-box; }
+    .finder { background: #fff; border-radius: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden; min-height: 360px; display: flex; }
+    .lado { width: 200px; background: #f3f1ee; padding: 26px 20px; font-weight: 700; font-size: 28px; color: #999; }
+    .lado div { margin-bottom: 14px; }
+    .miolo { flex: 1; padding: 26px 30px; }
+    .caminho { font-weight: 700; font-size: 28px; color: #888; margin-bottom: 22px; }
+    .pastas { display: flex; gap: 22px; flex-wrap: wrap; }
+    .pasta { width: 150px; text-align: center; font-weight: 800; font-size: 28px; color: #333; }
+    .pasta .ic { font-size: 96px; line-height: 1.05; }
+    .vazia { width: 150px; height: 130px; border: 4px dashed #d8cfc2; border-radius: 18px; }
+    .masc { position: absolute; right: 60px; bottom: 14px; overflow: visible; } .fraios, .folho { transform-box: fill-box; transform-origin: 50% 50%; }
+
+    .lista { position: absolute; left: 80px; right: 60px; top: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; font-weight: 800; font-size: 31px; color: #333; }
+    .lista div { display: flex; align-items: center; gap: 12px; }
+    .lista i { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #c15f3c; color: #fff; font-style: normal; font-size: 22px; line-height: 38px; text-align: center; }
+    .com { position: absolute; left: 80px; width: 560px; top: 640px; }
+    .placa { position: absolute; right: 40px; bottom: 150px; background: #fff; border: 5px solid #c15f3c; border-radius: 10px; padding: 6px 18px; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 34px; color: #1f1e1d; }
+  </style>
+  <div id="root" data-composition-id="fim" data-width="1080" data-height="960">
+    <div class="tit" id="tit" style="position:absolute;left:80px;top:175px">Os <em>8 passos</em></div>
+    <div class="lista"><div><i>✓</i>1. Baixe o Claude</div><div><i>✓</i>2. Crie as pastas</div><div><i>✓</i>3. Ferramentas</div><div><i>✓</i>4. Junte referências</div><div><i>✓</i>5. Crie o estilo.md</div><div><i>✓</i>6. Peça a edição</div><div><i>✓</i>7. Assista e refine</div><div><i>✓</i>8. Vire uma skill</div></div>
+    <div class="cartao com" id="com"><div style="color:#888;font-size:28px;font-weight:600">você · agora</div><div id="comt" style="color:#c15f3c;font-size:46px;font-weight:900;margin-top:8px">VÍDEO</div>
+      <div style="display:inline-block;margin-top:10px;background:#fbeee8;color:#c15f3c;border-radius:10px;padding:4px 12px;font-size:28px">tutorial completo no direct</div></div>
+    <div class="placa" id="placa">VÍDEO</div>
+    <svg class="masc" viewBox="-30 -50 60 54" width="150" height="135"><defs><radialGradient id="fcg" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#f08a66"/><stop offset="1" stop-color="#d97757"/></radialGradient></defs><ellipse cx="1" cy="1.2" rx="13" ry="3.2" fill="#2a1a10" fill-opacity=".18"/><g transform="translate(0 -22)"><g class="fraios" stroke="#d97757" stroke-width="6.4" stroke-linecap="round"><line x1="2.78" y1="-8.56" x2="7.42" y2="-22.83"/><line x1="7.28" y1="-5.29" x2="15.37" y2="-11.17"/><line x1="9.00" y1="0.00" x2="23.00" y2="0.00"/><line x1="7.28" y1="5.29" x2="16.18" y2="11.76"/><line x1="2.78" y1="8.56" x2="5.25" y2="16.17"/><line x1="-2.78" y1="8.56" x2="-5.25" y2="16.17"/><line x1="-7.28" y1="5.29" x2="-16.18" y2="11.76"/><line x1="-9.00" y1="0.00" x2="-23.00" y2="0.00"/><line x1="-7.28" y1="-5.29" x2="-15.37" y2="-11.17"/><line x1="-2.78" y1="-8.56" x2="-7.42" y2="-22.83"/></g><g stroke="#a84f31" stroke-width="5.4" stroke-linecap="round"><line x1="-5" y1="8" x2="-5" y2="20"/><line x1="5" y1="8" x2="5" y2="20"/></g><ellipse cx="-3.8" cy="21.6" rx="4.4" ry="3" fill="#8f3f27"/><ellipse cx="6.2" cy="21.6" rx="4.4" ry="3" fill="#8f3f27"/><circle r="12.8" fill="url(#fcg)"/><g transform="translate(0 0.5)"><g class="folho"><g transform="translate(-5 -1.5)"><ellipse rx="2.5" ry="3.3" fill="#1f1e1d"/><circle cx=".7" cy="-1.2" r=".95" fill="#fff"/></g><g transform="translate(5 -1.5)"><ellipse rx="2.5" ry="3.3" fill="#1f1e1d"/><circle cx=".7" cy="-1.2" r=".95" fill="#fff"/></g></g><circle cx="-8" cy="3.5" r="2.2" fill="#f6a58a" fill-opacity=".8"/><circle cx="8" cy="3.5" r="2.2" fill="#f6a58a" fill-opacity=".8"/><path d="M-3,4.8Q0,7.4 3,4.8" fill="none" stroke="#1f1e1d" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tit", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo(".lista div", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.09, ease: "power3.out" }, 0.2);
+    tl.fromTo("#com", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 2.1199999999999997);
+    tl.fromTo("#comt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(11)" }, 2.52);
+    tl.fromTo("#placa", { opacity: 0, y: 30, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 3.78);
+    tl.fromTo(".masc", { y: 0 }, { y: -10, duration: 0.45, yoyo: true, repeat: 10, ease: "sine.inOut" }, 0); tl.fromTo(".fraios", { scale: 0.94 }, { scale: 1.06, duration: 0.6, yoyo: true, repeat: 15, ease: "sine.inOut" }, 0); tl.to(".folho", { scaleY: 0.1, duration: 0.08, yoyo: true, repeat: 1 }, 1.6);
+    window.__timelines["fim"] = tl;
+  </script>
+</template>

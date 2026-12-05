@@ -1,0 +1,20 @@
+<template>
+  <style>
+    @font-face { font-family: "Marcellus"; src: url("assets/fonts/Marcellus-Regular.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 35%, #535848, #454A38); }
+    #nm-brasao { position: absolute; left: 378px; top: 330px; width: 324px; height: 362px; object-fit: contain; }
+    #nm-palavra { position: absolute; left: 60px; width: 960px; top: 790px; text-align: center; font-family: "Marcellus", serif; font-size: 140px; line-height: 1; letter-spacing: 0.18em; color: #EDDFCC; padding-left: 0.18em; }
+    #nm-luz { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(105deg, transparent 40%, rgba(237,223,204,0.10) 50%, transparent 60%); }
+  </style>
+  <div id="root" data-composition-id="s-nome" data-width="1080" data-height="1920">
+    <img id="nm-brasao" src="assets/img/brasao-linho.png" alt="Brasão da Taigh">
+    <div id="nm-palavra">TAIGH</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#nm-brasao", { opacity: 0, scale: 0.9, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.05);
+    tl.fromTo("#nm-palavra", { opacity: 0, y: 24, scale: 1.06 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.35);
+    tl.to("#nm-brasao", { scale: 1.03, duration: 1.6, ease: "sine.inOut" }, 1.1);
+    window.__timelines["s-nome"] = tl;
+  </script>
+</template>

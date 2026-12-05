@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0b0d; color: #1b1f27; font-family: "Poppins", sans-serif; }
+    #fi-fundo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #fi-sombra { position: absolute; inset: 0; background: rgba(6,4,6,0.38); }
+    #fi-cartao-wrap { position: absolute; left: 120px; width: 768px; top: var(--cartao-top, 250px); }
+    #fi-cartao { background: rgba(255,255,255,0.97); border-radius: 44px; padding: 34px 30px 38px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    #fi-neto { width: 400px; height: auto; }
+    #fi-jogo { font-weight: 800; font-size: 36px; margin: 10px 0 22px; color: #1b1f27; }
+    #fi-linha { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    #fi-emblema { width: 104px; height: 104px; }
+    #fi-botao { display: inline-block; background: #f28c28; color: #0f1f3d; font-weight: 800; font-size: 46px; padding: 18px 38px; border-radius: 22px; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <img id="fi-fundo" src="assets/img/festa.png" alt="Torcida comemorando" data-layout-ignore />
+    <div id="fi-sombra" data-layout-ignore></div>
+    <div id="fi-cartao-wrap">
+      <div id="fi-cartao">
+        <img id="fi-neto" src="assets/img/neto-atual.png" alt="Neto Tours Viagens" />
+        <div id="fi-jogo">Flamengo × Chapecoense · quarta, 2/12</div>
+        <div id="fi-linha"><img id="fi-emblema" src="assets/img/emblema-512.png" alt="GoFans" /><span id="fi-botao">Garanta sua vaga</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-fundo", { scale: 1.08 }, { scale: 1.0, duration: 6.7, ease: "none" }, 0);
+    tl.fromTo("#fi-cartao", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.1);
+    tl.fromTo("#fi-neto", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#fi-jogo", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.8);
+    tl.fromTo("#fi-linha", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 1.55);
+    tl.to("#fi-botao", { scale: 1.06, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 5 }, 3.3);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

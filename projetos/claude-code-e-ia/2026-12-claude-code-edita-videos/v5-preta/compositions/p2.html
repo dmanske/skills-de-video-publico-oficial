@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; background: #f4efe6; color: #2b2925; font-family: "Inter", sans-serif; }
+    .topo { position: absolute; left: 80px; right: 80px; top: 175px; display: flex; align-items: center; justify-content: space-between; }
+    .etq { display: inline-flex; align-items: center; gap: 12px; background: #1f1e1d; color: #fff; border-radius: 20px; padding: 9px 22px 9px 9px; font-weight: 900; font-size: 28px; letter-spacing: 0.02em; }
+    .etq b { background: #c15f3c; border-radius: 13px; padding: 5px 14px; }
+    .pontos { display: flex; gap: 8px; }
+    .pt { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #cfc4b4; font-weight: 700; font-size: 13px; line-height: 22px; text-align: center; color: #b3a898; box-sizing: border-box; }
+    .pt.ok { background: #c15f3c; border-color: #c15f3c; color: #fff; }
+    .est { position: absolute; left: 80px; right: 80px; top: 262px; bottom: 0; }
+    .tit { font-family: "EB Garamond", serif; font-weight: 500; font-size: 80px; line-height: 1.05; color: #2b2925; margin-bottom: 26px; }
+    .tit em { font-style: normal; color: #c15f3c; }
+    .janela { background: #1f1e1d; border-radius: 30px; padding: 26px 32px; color: #eee; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 31px; line-height: 1.5; min-height: 360px; box-sizing: border-box; overflow-wrap: anywhere; }
+    .barra { display: flex; align-items: center; gap: 10px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; color: #ddd; margin-bottom: 20px; }
+    .barra i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+    .barra span { margin-left: auto; font-weight: 600; color: #aaa; }
+    .seta { color: #c15f3c; }
+    .hl { background: #c15f3c; color: #fff; border-radius: 6px; padding: 0 8px; }
+    .ok { color: #8fd18f; }
+    .cinza { color: #9a958d; }
+    .cartao { background: #fff; border-radius: 30px; padding: 30px 34px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); font-weight: 700; font-size: 34px; color: #333; box-sizing: border-box; }
+    .finder { background: #fff; border-radius: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden; min-height: 360px; display: flex; }
+    .lado { width: 200px; background: #f3f1ee; padding: 26px 20px; font-weight: 700; font-size: 28px; color: #999; }
+    .lado div { margin-bottom: 14px; }
+    .miolo { flex: 1; padding: 26px 30px; }
+    .caminho { font-weight: 700; font-size: 28px; color: #888; margin-bottom: 22px; }
+    .pastas { display: flex; gap: 22px; flex-wrap: wrap; }
+    .pasta { width: 150px; text-align: center; font-weight: 800; font-size: 28px; color: #333; }
+    .pasta .ic { font-size: 96px; line-height: 1.05; }
+    .vazia { width: 150px; height: 130px; border: 4px dashed #d8cfc2; border-radius: 18px; }
+    .masc { position: absolute; right: 60px; bottom: 14px; overflow: visible; } .fraios, .folho { transform-box: fill-box; transform-origin: 50% 50%; }
+
+  </style>
+  <div id="root" data-composition-id="p2" data-width="1080" data-height="960">
+    <div class="topo"><span class="etq" id="etq"><b>PASSO 2</b>PASTAS</span><div class="pontos" data-layout-ignore><div class="pt ok" id="pt1">✓</div><div class="pt ok" id="pt2">2</div><div class="pt" id="pt3">3</div><div class="pt" id="pt4">4</div><div class="pt" id="pt5">5</div><div class="pt" id="pt6">6</div><div class="pt" id="pt7">7</div><div class="pt" id="pt8">8</div></div></div>
+    <div class="est" id="e0"><div class="tit">Crie uma <em>pasta</em></div><div class="finder"><div class="lado"><div>Favoritos</div><div>Mesa</div><div>Documentos</div><div>Downloads</div></div><div class="miolo"><div class="caminho">Documentos</div><div class="pastas"><div class="pasta" id="p2f"><div class="ic">📁</div>Edição com IA</div></div></div></div></div>
+    <div class="est" id="e1"><div class="tit">Crie <em>4 subpastas</em></div><div class="finder"><div class="miolo"><div class="caminho">Edição com IA</div><div class="pastas"><div style="position:relative;width:150px;height:170px"><div class="vazia" id="p2v0"></div><div class="pasta" id="p2s0" style="position:absolute;left:0;top:0"><div class="ic">📁</div>Bruto</div></div><div style="position:relative;width:150px;height:170px"><div class="vazia" id="p2v1"></div><div class="pasta" id="p2s1" style="position:absolute;left:0;top:0"><div class="ic">📁</div>Estilo</div></div><div style="position:relative;width:150px;height:170px"><div class="vazia" id="p2v2"></div><div class="pasta" id="p2s2" style="position:absolute;left:0;top:0"><div class="ic">📁</div>Trabalho</div></div><div style="position:relative;width:150px;height:170px"><div class="vazia" id="p2v3"></div><div class="pasta" id="p2s3" style="position:absolute;left:0;top:0"><div class="ic">📁</div>Final</div></div></div></div></div></div>
+    <div class="est" id="e2"><div class="tit">Abra a <em>pasta</em></div><div class="janela"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp;Claude Code<span>📁 —</span></div><div style="color:#bbb">Abrir uma pasta para começar</div><br><div id="p2bt" style="display:inline-block;background:#c15f3c;color:#fff;border-radius:14px;padding:12px 22px;font-family:Inter,sans-serif;font-weight:800">📁 Edição com IA</div></div></div>
+    <svg class="masc" viewBox="-30 -50 60 54" width="150" height="135"><defs><radialGradient id="fcg" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#f08a66"/><stop offset="1" stop-color="#d97757"/></radialGradient></defs><ellipse cx="1" cy="1.2" rx="13" ry="3.2" fill="#2a1a10" fill-opacity=".18"/><g transform="translate(0 -22)"><g class="fraios" stroke="#d97757" stroke-width="6.4" stroke-linecap="round"><line x1="2.78" y1="-8.56" x2="7.42" y2="-22.83"/><line x1="7.28" y1="-5.29" x2="15.37" y2="-11.17"/><line x1="9.00" y1="0.00" x2="23.00" y2="0.00"/><line x1="7.28" y1="5.29" x2="16.18" y2="11.76"/><line x1="2.78" y1="8.56" x2="5.25" y2="16.17"/><line x1="-2.78" y1="8.56" x2="-5.25" y2="16.17"/><line x1="-7.28" y1="5.29" x2="-16.18" y2="11.76"/><line x1="-9.00" y1="0.00" x2="-23.00" y2="0.00"/><line x1="-7.28" y1="-5.29" x2="-15.37" y2="-11.17"/><line x1="-2.78" y1="-8.56" x2="-7.42" y2="-22.83"/></g><g stroke="#a84f31" stroke-width="5.4" stroke-linecap="round"><line x1="-5" y1="8" x2="-5" y2="20"/><line x1="5" y1="8" x2="5" y2="20"/></g><ellipse cx="-3.8" cy="21.6" rx="4.4" ry="3" fill="#8f3f27"/><ellipse cx="6.2" cy="21.6" rx="4.4" ry="3" fill="#8f3f27"/><circle r="12.8" fill="url(#fcg)"/><g transform="translate(0 0.5)"><g class="folho"><g transform="translate(-5 -1.5)"><ellipse rx="2.5" ry="3.3" fill="#1f1e1d"/><circle cx=".7" cy="-1.2" r=".95" fill="#fff"/></g><g transform="translate(5 -1.5)"><ellipse rx="2.5" ry="3.3" fill="#1f1e1d"/><circle cx=".7" cy="-1.2" r=".95" fill="#fff"/></g></g><circle cx="-8" cy="3.5" r="2.2" fill="#f6a58a" fill-opacity=".8"/><circle cx="8" cy="3.5" r="2.2" fill="#f6a58a" fill-opacity=".8"/><path d="M-3,4.8Q0,7.4 3,4.8" fill="none" stroke="#1f1e1d" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#etq", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.02);
+    tl.fromTo(".pt", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.025, ease: "back.out(2)" }, 0.05);
+    tl.fromTo("#pt2", { scale: 1 }, { scale: 1.35, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 0.35);
+    tl.fromTo(".masc", { y: 0 }, { y: -10, duration: 0.45, yoyo: true, repeat: 23, ease: "sine.inOut" }, 0); tl.fromTo(".fraios", { scale: 0.94 }, { scale: 1.06, duration: 0.6, yoyo: true, repeat: 15, ease: "sine.inOut" }, 0); tl.to(".folho", { scaleY: 0.1, duration: 0.08, yoyo: true, repeat: 1 }, 1.6);
+    tl.fromTo("#e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+    tl.to("#e0", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 2.63);
+    tl.fromTo("#p2f", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.08);
+    tl.fromTo("#e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.88);
+    tl.to("#e1", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 8.31);
+    tl.fromTo("#p2v0", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 4.1);
+    tl.fromTo("#p2v1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 4.22);
+    tl.fromTo("#p2v2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 4.34);
+    tl.fromTo("#p2v3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 4.46);
+    tl.fromTo("#p2s0", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 5.56);
+    tl.fromTo("#p2s1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 6.32);
+    tl.fromTo("#p2s2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 7.06);
+    tl.fromTo("#p2s3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 7.8);
+    tl.fromTo("#e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 8.56);
+    tl.fromTo("#p2bt", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1 }, 10.08);
+    window.__timelines["p2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 35%, #535848, #454A38); }
+    #im-rotulo { position: absolute; left: 60px; width: 960px; top: 280px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 50px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDDFCC; }
+    .im-m { position: absolute; border: 22px solid #EDDFCC; box-shadow: 0 24px 60px rgba(0,0,0,0.38); overflow: hidden; background: #EDDFCC; }
+    .im-m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .im-a { left: 130px; top: 365px; width: 740px; height: 493px; }
+    .im-b { left: 310px; top: 580px; width: 600px; height: 400px; }
+  </style>
+  <div id="root" data-composition-id="s-imoveis" data-width="1080" data-height="1920">
+    <div id="im-rotulo">Morar ou investir</div>
+    <div id="im-1" class="im-m im-a"><img src="assets/img/imovel-62.jpg" alt="Prédio de frente para o mar"></div>
+    <div id="im-2" class="im-m im-b"><img src="assets/img/imovel-56.jpg" alt="Sala de estar"></div>
+    <div id="im-3" class="im-m im-a"><img src="assets/img/imovel-45.jpg" alt="Cozinha e jantar"></div>
+    <div id="im-4" class="im-m im-b"><img src="assets/img/imovel-57.jpg" alt="Piscina com vista"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#im-rotulo", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.05);
+    const passos = [["#im-1", -2, 0.05], ["#im-2", 2, 0.95], ["#im-3", -1.5, 1.85], ["#im-4", 2.5, 2.7]];
+    passos.forEach(([sel, rot, t]) => {
+      tl.fromTo(sel, { opacity: 0, y: 70, rotation: rot * 2, scale: 0.96 }, { opacity: 1, y: 0, rotation: rot, scale: 1, duration: 0.55, ease: "power3.out" }, t);
+      tl.fromTo(sel + " img", { scale: 1.1 }, { scale: 1.0, duration: 2.2, ease: "none" }, t);
+    });
+    window.__timelines["s-imoveis"] = tl;
+  </script>
+</template>

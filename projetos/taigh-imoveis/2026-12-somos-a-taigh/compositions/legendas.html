@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .lg { position: absolute; left: 76px; width: 842px; top: 1008px; text-align: center; white-space: normal; overflow-wrap: anywhere;
+          font-family: "Inter", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.2; color: #fff;
+          text-shadow: 0 2px 14px rgba(0,0,0,0.75), 0 0 4px rgba(0,0,0,0.85); }
+    .lg.baixo { top: 1090px; font-size: 52px; }
+    .lg.baixo span { background: rgba(69,74,56,0.86); padding: 14px 26px 16px; border-radius: 20px; text-shadow: none; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    .lg b { color: #EDDFCC; font-weight: 700; }
+    .lg span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="legendas" data-width="1080" data-height="1920">
+    <div id="lg-1" class="lg baixo clip" data-start="0.15" data-duration="2.15" data-track-index="0"><span>Você sabe o que significa <b>Taigh</b>?</span></div>
+    <div id="lg-2" class="lg clip" data-start="3.03" data-duration="2.05" data-track-index="0"><span>Em gaélico, quer dizer <b>casa</b>.</span></div>
+    <div id="lg-3" class="lg baixo clip" data-start="5.38" data-duration="1.8" data-track-index="0"><span>Nós somos a <b>Taigh</b>.</span></div>
+    <div id="lg-4" class="lg clip" data-start="7.35" data-duration="4.5" data-track-index="0"><span>Curadoria imobiliária em Blumenau e no Litoral de Santa Catarina.</span></div>
+    <div id="lg-5" class="lg baixo clip" data-start="12.23" data-duration="2.48" data-track-index="0"><span>Não estamos aqui só para fechar negócio.</span></div>
+    <div id="lg-6" class="lg baixo clip" data-start="14.88" data-duration="3.7" data-track-index="0"><span>Queremos estar ao seu lado nas maiores decisões da sua vida.</span></div>
+    <div id="lg-7" class="lg clip" data-start="18.91" data-duration="3.47" data-track-index="0"><span>Para morar ou para investir, a gente escolhe com cuidado.</span></div>
+    <div id="lg-9" class="lg baixo clip" data-start="28.04" data-duration="0.8" data-track-index="0"><span>Somos a <b>Taigh</b>.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const leg = [["#lg-1",0.15,2.15],["#lg-2",3.03,2.05],["#lg-3",5.38,1.8],["#lg-4",7.35,4.5],["#lg-5",12.23,2.48],["#lg-6",14.88,3.7],["#lg-7",18.91,3.47],["#lg-9",28.04,0.8]];
+    leg.forEach(([sel, ini, dur]) => {
+      tl.fromTo(sel + " span", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, ini);
+      tl.to(sel + " span", { opacity: 0, duration: 0.1, ease: "power2.in" }, ini + dur - 0.12);
+    });
+    window.__timelines["legendas"] = tl;
+  </script>
+</template>

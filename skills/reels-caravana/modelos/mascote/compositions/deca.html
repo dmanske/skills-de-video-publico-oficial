@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0b0d; color: #fff; }
+    #de-listras { position: absolute; left: -400px; top: -400px; width: 1900px; height: 2800px;
+      background: repeating-linear-gradient(0deg, rgba(200,16,29,0.55) 0 170px, rgba(11,11,13,0.55) 170px 340px); }
+    #de-foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
+    #de-credito { position: absolute; left: 130px; top: 740px; font-family: "Inter", sans-serif; font-size: 20px; color: rgba(255,255,255,0.6); background: rgba(0,0,0,0.5); padding: 3px 8px; }
+    #de-escuro { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,6,8,0.7) 0%, rgba(8,6,8,0.25) 45%, rgba(8,6,8,0.2) 70%, rgba(8,6,8,0.5) 100%); }
+    #de-raios { position: absolute; left: 40px; top: 260px; width: 1000px; height: 1000px; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(242,193,78,0.22) 0 8deg, transparent 8deg 20deg); opacity: 0; }
+    .de-bloco { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #de-l1-wrap { top: 300px; }
+    #de-l1 { font-family: "Archivo Black", sans-serif; font-size: 66px; line-height: 1; text-shadow: 0 8px 26px rgba(0,0,0,0.6); }
+    #de-l2-wrap { top: 400px; }
+    #de-l2 { display: inline-block; font-family: "Inter", sans-serif; font-weight: 900; font-size: 52px; letter-spacing: 0.08em; color: #0b0b0d; background: #f2c14e; padding: 8px 26px; border-radius: 12px; }
+    #de-taca-wrap { top: 385px; height: 160px; }
+    #de-taca { height: 160px; width: auto; filter: drop-shadow(0 0 40px rgba(242,193,78,0.6)); }
+    #de-l3-wrap { top: 478px; }
+    #de-l3a { font-family: "Inter", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.14em; color: #fff; }
+    #de-l3b { font-family: "Archivo Black", sans-serif; font-size: 50px; line-height: 1.1; color: #f2c14e; text-shadow: 0 10px 40px rgba(242,193,78,0.45); }
+    #de-confete { position: absolute; inset: 0; }
+    .de-c { position: absolute; width: 18px; height: 30px; border-radius: 3px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="deca" data-width="1080" data-height="1920">
+    <img id="de-foto" src="assets/img/deca-taca.jpg" alt="Jogadores do Flamengo erguendo a taça do Brasileirão" data-layout-ignore />
+    
+    <div id="de-escuro" data-layout-ignore></div>
+    
+    <div class="de-bloco" id="de-l1-wrap"><div id="de-l1">MENGÃO EM CAMPO</div></div>
+    <div class="de-bloco" id="de-l2-wrap"><span id="de-l2">JÁ CAMPEÃO</span></div>
+    <div class="de-bloco" id="de-taca-wrap" style="display:none">
+      <img id="de-taca" src="assets/img/escudo-flamengo.png" alt="Escudo do Flamengo" />
+    </div>
+    <div class="de-bloco" id="de-l3-wrap">
+      <div id="de-l3b">NA FESTA DO DECA!</div>
+    </div>
+    <div id="de-confete" data-layout-ignore></div>
+    
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="deca"]');
+      const caixa = root.querySelector('#de-confete');
+      // confete com sorteio fixo (mesmo resultado em toda renderização)
+      let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const cores = ['#f2c14e', '#ffffff', '#e01e2b', '#ffe08a'];
+      const pecas = [];
+      for (let i = 0; i < 70; i++) {
+        const d = document.createElement('div'); d.className = 'de-c';
+        d.style.left = (120 + rnd() * 840) + 'px'; d.style.top = (520 + rnd() * 160) + 'px';
+        d.style.background = cores[i % 4]; caixa.appendChild(d);
+        pecas.push([d, (rnd() - 0.5) * 900, -300 - rnd() * 500, 500 + rnd() * 700, rnd() * 720]);
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#de-foto", { scale: 1.0 }, { scale: 1.1, duration: 3.85, ease: "none" }, 0);
+      tl.fromTo("#de-l1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0.62);
+      tl.fromTo("#de-l2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 1.88);
+      // escudo escondido nesta versão (a foto já tem a taça)
+      tl.fromTo("#de-taca", { opacity: 0, y: 120, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.75);
+      tl.set("#de-l3b", { opacity: 0 }, 0);
+      tl.fromTo("#de-l3b", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 2.75);
+      window.__timelines["deca"] = tl;
+    })();
+  </script>
+</template>

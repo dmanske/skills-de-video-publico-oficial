@@ -1,0 +1,31 @@
+# Vídeos, áudios e imagens ficam só no Mac (~/Downloads/Estúdio). Aqui só documentação, código das telas e scripts.
+*.mp4
+*.mov
+*.MOV
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.opus
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.HEIC
+*.gif
+*.dmg
+.DS_Store
+node_modules/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+renders/
+.env
+.env.*
+!.env.example
+.kiro/*
+!.kiro/steering/
+
+# configuração local do Claude Code (memória ligada à vault)
+.claude/settings.local.json

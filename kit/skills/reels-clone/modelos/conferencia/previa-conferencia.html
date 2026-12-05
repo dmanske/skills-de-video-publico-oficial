@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<!--
+  Molde da página de conferência do vídeo (prévia antes de montar).
+  Copiar para <projeto>/previa-conferencia/index.html, pôr as fotos em img/ e preencher o objeto ABAS abaixo.
+  Fotos: `npx hyperframes snapshot --at <segundos> --no-end -o <pasta> <cópia do projeto com a variação>`.
+  Cada aba: as opções lado a lado (4 momentos do vídeo cada), qual eu recomendo e o que conferi.
+-->
+<meta charset="utf-8">
+<title>Conferência do vídeo</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #1c1b19; color: #eee; margin: 0; padding: 20px 24px; }
+  h1 { font-size: 21px; margin: 0 0 4px; } .sub { color: #aaa; margin: 0 0 14px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  nav button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid #444; background: #2a2926; color: #ddd; cursor: pointer; }
+  nav button.on { background: #d97757; border-color: #d97757; color: #fff; }
+  .op { margin-bottom: 24px; } .op h2 { font-size: 17px; margin: 0; } .op.rec h2 { color: #e8916a; }
+  .op p { color: #bbb; margin: 4px 0 10px; max-width: 900px; }
+  .linha { display: flex; gap: 14px; flex-wrap: wrap; }
+  figure { margin: 0; } figure img { width: 190px; border-radius: 22px; border: 6px solid #000; display: block; }
+  figure img.perto { width: 340px; border-radius: 12px; border-width: 3px; }
+  figcaption { font-size: 12px; color: #999; text-align: center; margin-top: 4px; }
+  table { border-collapse: collapse; margin: 6px 0 12px; } td, th { border: 1px solid #444; padding: 6px 10px; text-align: left; }
+  .ok { color: #7fd49b; } .alerta { color: #f0b35a; }
+  audio { display: block; margin: 4px 0 12px; }
+</style>
+<h1 id="titulo">Conferência do vídeo</h1>
+<p class="sub" id="sub">Aprovar aba por aba. Nada gasta crédito até o ok.</p>
+<nav id="abas"></nav>
+<main id="conteudo"></main>
+<script>
+// Preencher. tipo "fotos": opções com fotos; tipo "som": tabela de medidas + áudios; tipo "texto": só texto.
+const TITULO = 'Conferência: <nome do vídeo>';
+const MOMENTOS = ['2 s · abertura', '30 s · meio', '45 s · outra roupa', '75 s · final'];
+const ABAS = [
+  { nome: 'Enquadramento', tipo: 'fotos', opcoes: [
+    { titulo: 'Atual', texto: 'Como está hoje.', fotos: ['img/enq-atual-0.jpg', 'img/enq-atual-1.jpg', 'img/enq-atual-2.jpg', 'img/enq-atual-3.jpg'] },
+    { titulo: 'B (recomendo)', rec: true, texto: 'Rosto no meio, cabeça e queixo inteiros.', fotos: [] },
+  ]},
+  { nome: 'Legenda', tipo: 'fotos', opcoes: [
+    { titulo: 'Posição escolhida + frases mais compridas', rec: true, texto: 'Não tampa rosto, mascote nem cartão.', fotos: [], legendas: ['5 s', '40 s · frase longa', '72 s · a mais longa'] },
+  ]},
+  { nome: 'Elementos', tipo: 'fotos', opcoes: [
+    { titulo: 'Mascote, logo e tela final de perto', texto: 'Nada encostando.', fotos: [], perto: true },
+  ]},
+  { nome: 'Som', tipo: 'som', medidas: [
+    ['Voz', '-26,4 LUFS', ''], ['Música (volume 0,05)', '-41,7 LUFS', ''],
+    ['Diferença', '15,3 dB', 'ok'], ['Fala mais baixa × música mais alta', '6,8 dB acima', 'ok'],
+  ], audios: [ ['10 s com música', 'img/som-com.m4a'], ['10 s sem música', 'img/som-sem.m4a'] ],
+    texto: 'Meta: música 12 a 15 dB abaixo da voz; vídeo final perto de -14 LUFS, pico abaixo de -1.' },
+  { nome: 'Custo', tipo: 'texto', texto: 'Feito aqui, sem crédito: ... | Higgsfield: ... créditos | ElevenLabs: ... caracteres' },
+];
+
+document.getElementById('titulo').textContent = TITULO;
+const nav = document.getElementById('abas'), main = document.getElementById('conteudo');
+function mostrar(i) {
+  [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  const a = ABAS[i]; let h = '';
+  if (a.tipo === 'fotos') for (const o of a.opcoes) {
+    h += `<div class="op${o.rec ? ' rec' : ''}"><h2>${o.titulo}</h2><p>${o.texto || ''}</p><div class="linha">`;
+    o.fotos.forEach((f, k) => h += `<figure><img class="${o.perto ? 'perto' : ''}" src="${f}"><figcaption>${(o.legendas || MOMENTOS)[k] || ''}</figcaption></figure>`);
+    h += '</div></div>';
+  }
+  if (a.tipo === 'som') {
+    h += `<p>${a.texto}</p><table><tr><th>Medida</th><th>Valor</th></tr>`;
+    for (const [m, v, c] of a.medidas) h += `<tr><td>${m}</td><td class="${c === 'ok' ? 'ok' : c ? 'alerta' : ''}">${v}</td></tr>`;
+    h += '</table>';
+    for (const [r, f] of a.audios) h += `<div>${r}<audio controls src="${f}"></audio></div>`;
+  }
+  if (a.tipo === 'texto') h += `<p>${a.texto}</p>`;
+  main.innerHTML = h;
+}
+ABAS.forEach((a, i) => { const b = document.createElement('button'); b.textContent = a.nome; b.onclick = () => mostrar(i); nav.appendChild(b); });
+mostrar(0);
+</script>
+</html>

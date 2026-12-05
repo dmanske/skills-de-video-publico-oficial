@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:"Inter",sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;overflow:hidden}
+.foto{position:absolute;inset:0;background:url(assets/img/modelo.jpg) 50% 30%/cover}
+.foto.baixo{top:960px;height:960px;background-position:50% 32%}
+.card-gancho{position:absolute;top:300px;left:90px;right:90px;background:rgba(120,55,30,.94);color:#fff;font-weight:900;font-size:66px;line-height:1.15;text-align:center;border-radius:28px;padding:30px}
+.card-gancho small{font-size:44px;font-weight:800;opacity:.9}
+.tela{background:#f4efe6}
+.topo{position:absolute;top:230px;left:80px;right:80px}
+.chip{display:inline-flex;background:#1f1e1d;border-radius:14px;padding:8px}
+.chip b{background:#c15f3c;color:#fff;font-size:34px;font-weight:900;border-radius:9px;padding:4px 14px}
+.tit{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:92px;color:#1f1e1d;margin-top:22px;line-height:1.05}
+.tit em{color:#c15f3c;font-style:normal}
+.janela{position:absolute;top:560px;left:60px;right:60px;background:#1f1e1d;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.3);overflow:hidden}
+.barra{height:64px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:12px;padding:0 24px}
+.barra i{width:18px;height:18px;border-radius:50%;background:#ff5f57}.barra i:nth-child(2){background:#febc2e}.barra i:nth-child(3){background:#28c840}
+.barra span{color:#aaa;font-size:24px;margin-left:16px}
+.corpo{padding:34px 36px 40px;font:600 40px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#eee;min-height:500px}
+.corpo i{color:#f08a66;font-style:normal} .corpo s{color:#7fd49b;text-decoration:none} .corpo b{color:#f6b38f}
+.ln{white-space:nowrap}
+.faisca{position:absolute;right:60px;top:1195px;width:150px}
+.meia .topo{top:110px} .meia .tit{font-size:72px} .meia .faisca{top:790px;width:150px}
+.meia .janela{top:330px;left:70px;right:70px} .meia .corpo{font-size:30px;min-height:300px;padding:22px 28px}
+.leg{position:absolute;left:0;width:1080px;top:1320px;display:flex;justify-content:center}
+.leg span{background:#1f1e1d;color:#fff;font-weight:900;font-size:52px;line-height:1.2;border-radius:20px;padding:12px 22px;max-width:880px;text-align:center;overflow-wrap:anywhere;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.leg span b{background:#c15f3c;color:#fff;border-radius:10px;padding:0 8px}
+.leg-tela{top:1220px;width:880px} .leg-tela span{max-width:820px}
+.leg-meia{top:820px;width:880px} .leg-meia span{font-size:44px;max-width:820px}
+.marca{position:absolute;top:40px;left:0;width:1080px;text-align:center;color:rgba(255,255,255,.8);font-size:24px;font-weight:700;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="39.83" data-width="1080" data-height="1920">
+<div class="clip cena" id="s1" data-start="0.20" data-duration="3.55" data-track-index="1"><div class="foto" id="s1f"></div><div class="card-gancho" id="s1c">Viu um Reels que bombou?<br>Copia o <u>formato</u> 👀</div></div>
+<div class="clip leg " id="s1g0" data-start="0.20" data-duration="1.22" data-track-index="3"><span>Viu um Reels que <b>bombou</b>?</span></div>
+<div class="clip leg " id="s1g1" data-start="1.42" data-duration="0.96" data-track-index="3"><span>Não <b>copia</b> o vídeo.</span></div>
+<div class="clip leg " id="s1g2" data-start="2.38" data-duration="1.37" data-track-index="3"><span>Copia o <b>formato</b>.</span></div>
+<div class="clip cena tela meia" id="s2" data-start="3.75" data-duration="7.41" data-track-index="1">
+  <div class="topo"><span class="chip"><b>A IDEIA</b></span><div class="tit">O formato é <em>seu</em></div></div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Claude Code · edição-com-ia</span></div><div class="corpo"><div class="ln" id="s2l0">✗ Copiar a fala de alguém</div><div class="ln" id="s2l1"><s>✓</s> Ritmo, cortes e telas</div><div class="ln" id="s2l2"><s>✓</s> Roteiro sobre o <b>seu</b> assunto</div></div></div>
+  <div class="foto baixo" id="s2f"></div><img class="faisca" id="s2m" src="assets/img/faisca.svg"></div>
+<div class="clip leg leg-meia" id="s2g0" data-start="3.75" data-duration="2.03" data-track-index="3"><span>Copiar o vídeo dos outros <b>pega mal</b>.</span></div>
+<div class="clip leg leg-meia" id="s2g1" data-start="5.78" data-duration="2.57" data-track-index="3"><span>Mas o <b>ritmo</b>, os cortes e as telas…</span></div>
+<div class="clip leg leg-meia" id="s2g2" data-start="8.36" data-duration="1.09" data-track-index="3"><span>Isso você <b>pode usar</b>.</span></div>
+<div class="clip leg leg-meia" id="s2g3" data-start="9.45" data-duration="1.71" data-track-index="3"><span>E o <b>Claude</b> faz pra você.</span></div>
+<div class="clip cena tela meia" id="s3" data-start="11.16" data-duration="3.69" data-track-index="1">
+  <div class="topo"><span class="chip"><b>PASSO 1</b></span><div class="tit">Entregue a <em>referência</em></div></div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Claude Code · edição-com-ia</span></div><div class="corpo"><div class="ln" id="s3l0"><i>&gt;</i> Faz um Reels nesse formato:</div><div class="ln" id="s3l1">&nbsp;&nbsp;referencia.mp4</div><div class="ln" id="s3l2">&nbsp;&nbsp;Assunto: <b>minha confeitaria</b></div><div class="ln" id="s3l3"><s>✓</s> Vídeo recebido (62 s)</div></div></div>
+  <div class="foto baixo" id="s3f"></div><img class="faisca" id="s3m" src="assets/img/faisca.svg"></div>
+<div class="clip leg leg-meia" id="s3g0" data-start="11.16" data-duration="1.74" data-track-index="3"><span>Primeiro: baixa o Reels de <b>referência</b>.</span></div>
+<div class="clip leg leg-meia" id="s3g1" data-start="12.90" data-duration="1.96" data-track-index="3"><span>Entrega pro <b>Claude</b> Code.</span></div>
+<div class="clip cena tela meia" id="s4" data-start="14.86" data-duration="6.81" data-track-index="1">
+  <div class="topo"><span class="chip"><b>PASSO 2</b></span><div class="tit">Ele <em>desmonta</em> o vídeo</div></div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Claude Code · edição-com-ia</span></div><div class="corpo"><div class="ln" id="s4l0">Analisando a referência…</div><div class="ln" id="s4l1">Cena 1 · 0–3 s · gancho</div><div class="ln" id="s4l2">Cena 2 · 3–9 s · problema</div><div class="ln" id="s4l3"><s>✓</s> 8 cenas · um corte a cada 3 s</div><div class="ln" id="s4l4">Roteiro: <b>confeitaria</b></div></div></div>
+  <div class="foto baixo" id="s4f"></div><img class="faisca" id="s4m" src="assets/img/faisca.svg"></div>
+<div class="clip leg leg-meia" id="s4g0" data-start="14.86" data-duration="1.31" data-track-index="3"><span>Ele <b>desmonta</b> o vídeo.</span></div>
+<div class="clip leg leg-meia" id="s4g1" data-start="16.17" data-duration="2.73" data-track-index="3"><span>Cada cena, o tempo de cada <b>corte</b>, as legendas.</span></div>
+<div class="clip leg leg-meia" id="s4g2" data-start="18.91" data-duration="0.98" data-track-index="3"><span>E escreve um roteiro <b>novo</b>,</span></div>
+<div class="clip leg leg-meia" id="s4g3" data-start="19.89" data-duration="1.77" data-track-index="3"><span>Sobre o <b>seu</b> assunto.</span></div>
+<div class="clip cena tela meia" id="s5" data-start="21.66" data-duration="6.85" data-track-index="1">
+  <div class="topo"><span class="chip"><b>PASSO 3</b></span><div class="tit">Você <em>aprova</em> antes</div></div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Claude Code · edição-com-ia</span></div><div class="corpo"><div class="ln" id="s5l0">Abrindo a prévia…</div><div class="ln" id="s5l1"><s>✓</s> Enquadramento</div><div class="ln" id="s5l2"><s>✓</s> Legenda</div><div class="ln" id="s5l3"><s>✓</s> Som</div><div class="ln" id="s5l4">Custo: <b>11 créditos</b></div></div></div>
+  <div class="foto baixo" id="s5f"></div><img class="faisca" id="s5m" src="assets/img/faisca.svg"></div>
+<div class="clip leg leg-meia" id="s5g0" data-start="21.66" data-duration="1.38" data-track-index="3"><span>Antes de gastar um <b>crédito</b>,</span></div>
+<div class="clip leg leg-meia" id="s5g1" data-start="23.04" data-duration="2.12" data-track-index="3"><span>Ele te mostra a <b>prévia</b> de cada tela.</span></div>
+<div class="clip leg leg-meia" id="s5g2" data-start="25.16" data-duration="1.50" data-track-index="3"><span>Você <b>aprova</b> o enquadramento,</span></div>
+<div class="clip leg leg-meia" id="s5g3" data-start="26.66" data-duration="1.85" data-track-index="3"><span>A legenda e o <b>som</b>.</span></div>
+<div class="clip cena tela meia" id="s6" data-start="28.51" data-duration="5.64" data-track-index="1">
+  <div class="topo"><span class="chip"><b>PASSO 4</b></span><div class="tit">Pronto pra <em>postar</em></div></div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><span>Claude Code · edição-com-ia</span></div><div class="corpo"><div class="ln" id="s6l0"><s>✓</s> Apresentadora falando</div><div class="ln" id="s6l1"><s>✓</s> Legenda palavra por palavra</div><div class="ln" id="s6l2"><s>✓</s> Som conferido</div><div class="ln" id="s6l3"><s>✓</s> <b>final.mp4</b></div></div></div>
+  <div class="foto baixo" id="s6f"></div><img class="faisca" id="s6m" src="assets/img/faisca.svg"></div>
+<div class="clip leg leg-meia" id="s6g0" data-start="28.51" data-duration="0.94" data-track-index="3"><span>Aprovou?</span></div>
+<div class="clip leg leg-meia" id="s6g1" data-start="29.45" data-duration="1.41" data-track-index="3"><span>Ele gera a <b>apresentadora</b> falando.</span></div>
+<div class="clip leg leg-meia" id="s6g2" data-start="30.86" data-duration="1.48" data-track-index="3"><span>Monta <b>tudo</b> e confere o som.</span></div>
+<div class="clip leg leg-meia" id="s6g3" data-start="32.34" data-duration="1.81" data-track-index="3"><span>E te entrega <b>pronto</b> pra postar.</span></div>
+<div class="clip cena" id="s7" data-start="34.16" data-duration="5.67" data-track-index="1"><div class="foto" id="s7f"></div><div class="card-gancho" id="s7c">A skill é <u>grátis</u> 🎁<br><small>/faisca-reels</small></div></div>
+<div class="clip leg " id="s7g0" data-start="34.16" data-duration="1.52" data-track-index="3"><span>A skill se chama <b>Faísca Reels</b>.</span></div>
+<div class="clip leg " id="s7g1" data-start="35.67" data-duration="0.88" data-track-index="3"><span>E é <b>grátis</b>.</span></div>
+<div class="clip leg " id="s7g2" data-start="36.55" data-duration="0.38" data-track-index="3"><span>Comenta <b>SKILL</b>,</span></div>
+<div class="clip leg " id="s7g3" data-start="36.93" data-duration="2.89" data-track-index="3"><span>Que eu te mando o <b>link</b>.</span></div>
+<div class="clip marca" id="marca" data-start="0" data-duration="39.83" data-track-index="9">ESBOÇO · ela o tempo todo · tema A (Bege Claude) · voz Keren, foto parada (sem crédito Higgsfield)</div>
+<audio id="a1" class="clip" src="assets/audio/l1.mp3" data-start="0.20" data-duration="3.20" data-track-index="4" data-volume="1"></audio>
+<audio id="a2" class="clip" src="assets/audio/l2.mp3" data-start="3.75" data-duration="7.06" data-track-index="4" data-volume="1"></audio>
+<audio id="w2" class="clip" src="assets/audio/whoosh1.mp3" data-start="3.69" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+<audio id="p21" class="clip" src="assets/audio/pin2.mp3" data-start="6.51" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="p22" class="clip" src="assets/audio/pin1.mp3" data-start="8.66" data-duration="0.45" data-track-index="6" data-volume="0.2"></audio>
+<audio id="a3" class="clip" src="assets/audio/l3.mp3" data-start="11.16" data-duration="3.34" data-track-index="4" data-volume="1"></audio>
+<audio id="w3" class="clip" src="assets/audio/whoosh2.mp3" data-start="11.10" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+<audio id="p33" class="clip" src="assets/audio/pin2.mp3" data-start="13.82" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="a4" class="clip" src="assets/audio/l4.mp3" data-start="14.86" data-duration="6.46" data-track-index="4" data-volume="1"></audio>
+<audio id="w4" class="clip" src="assets/audio/whoosh1.mp3" data-start="14.80" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+<audio id="p43" class="clip" src="assets/audio/pin2.mp3" data-start="18.97" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="a5" class="clip" src="assets/audio/l5.mp3" data-start="21.66" data-duration="6.50" data-track-index="4" data-volume="1"></audio>
+<audio id="w5" class="clip" src="assets/audio/whoosh2.mp3" data-start="21.60" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+<audio id="p51" class="clip" src="assets/audio/pin2.mp3" data-start="23.44" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="p52" class="clip" src="assets/audio/pin1.mp3" data-start="24.62" data-duration="0.45" data-track-index="6" data-volume="0.2"></audio>
+<audio id="p53" class="clip" src="assets/audio/pin2.mp3" data-start="25.80" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="a6" class="clip" src="assets/audio/l6.mp3" data-start="28.51" data-duration="5.29" data-track-index="4" data-volume="1"></audio>
+<audio id="w6" class="clip" src="assets/audio/whoosh1.mp3" data-start="28.45" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+<audio id="p60" class="clip" src="assets/audio/pin1.mp3" data-start="29.11" data-duration="0.45" data-track-index="6" data-volume="0.2"></audio>
+<audio id="p61" class="clip" src="assets/audio/pin2.mp3" data-start="30.29" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="p62" class="clip" src="assets/audio/pin1.mp3" data-start="31.46" data-duration="0.45" data-track-index="6" data-volume="0.2"></audio>
+<audio id="p63" class="clip" src="assets/audio/pin2.mp3" data-start="32.63" data-duration="0.45" data-track-index="7" data-volume="0.2"></audio>
+<audio id="a7" class="clip" src="assets/audio/l7.mp3" data-start="34.16" data-duration="4.32" data-track-index="4" data-volume="1"></audio>
+<audio id="w7" class="clip" src="assets/audio/whoosh2.mp3" data-start="34.10" data-duration="0.8" data-track-index="5" data-volume="0.25"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.from("#s1", {opacity: 0, duration: 0.25}, 0.20);
+tl.fromTo("#s1f", {scale: 1.0}, {scale: 1.08, duration: 3.55, ease: "none"}, 0.20);
+tl.from("#s1c", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 0.35);
+tl.from("#s1g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 0.20);
+tl.from("#s1g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 1.42);
+tl.from("#s1g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 2.38);
+tl.from("#s2", {opacity: 0, duration: 0.25}, 3.75);
+tl.from("#s2 .topo", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 3.80);
+tl.from("#s2 .janela", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 3.90);
+tl.fromTo("#s2m", {y: 0}, {y: -16, duration: 0.45, yoyo: true, repeat: 15, ease: "sine.inOut"}, 3.75);
+tl.from("#s2l0", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 4.35);
+tl.from("#s2l1", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 6.51);
+tl.from("#s2l2", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 8.66);
+tl.from("#s2g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 3.75);
+tl.from("#s2g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 5.78);
+tl.from("#s2g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 8.36);
+tl.from("#s2g3 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 9.45);
+tl.from("#s3", {opacity: 0, duration: 0.25}, 11.16);
+tl.from("#s3 .topo", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 11.21);
+tl.from("#s3 .janela", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 11.31);
+tl.fromTo("#s3m", {y: 0}, {y: -16, duration: 0.45, yoyo: true, repeat: 7, ease: "sine.inOut"}, 11.16);
+tl.from("#s3l0", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 11.76);
+tl.from("#s3l1", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 12.45);
+tl.from("#s3l2", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 13.14);
+tl.from("#s3l3", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 13.82);
+tl.from("#s3g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 11.16);
+tl.from("#s3g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 12.90);
+tl.from("#s4", {opacity: 0, duration: 0.25}, 14.86);
+tl.from("#s4 .topo", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 14.91);
+tl.from("#s4 .janela", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 15.01);
+tl.fromTo("#s4m", {y: 0}, {y: -16, duration: 0.45, yoyo: true, repeat: 14, ease: "sine.inOut"}, 14.86);
+tl.from("#s4l0", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 15.46);
+tl.from("#s4l1", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 16.63);
+tl.from("#s4l2", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 17.80);
+tl.from("#s4l3", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 18.97);
+tl.from("#s4l4", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 20.14);
+tl.from("#s4g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 14.86);
+tl.from("#s4g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 16.17);
+tl.from("#s4g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 18.91);
+tl.from("#s4g3 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 19.89);
+tl.from("#s5", {opacity: 0, duration: 0.25}, 21.66);
+tl.from("#s5 .topo", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 21.71);
+tl.from("#s5 .janela", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 21.81);
+tl.fromTo("#s5m", {y: 0}, {y: -16, duration: 0.45, yoyo: true, repeat: 14, ease: "sine.inOut"}, 21.66);
+tl.from("#s5l0", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 22.26);
+tl.from("#s5l1", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 23.44);
+tl.from("#s5l2", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 24.62);
+tl.from("#s5l3", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 25.80);
+tl.from("#s5l4", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 26.98);
+tl.from("#s5g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 21.66);
+tl.from("#s5g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 23.04);
+tl.from("#s5g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 25.16);
+tl.from("#s5g3 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 26.66);
+tl.from("#s6", {opacity: 0, duration: 0.25}, 28.51);
+tl.from("#s6 .topo", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 28.56);
+tl.from("#s6 .janela", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 28.66);
+tl.fromTo("#s6m", {y: 0}, {y: -16, duration: 0.45, yoyo: true, repeat: 11, ease: "sine.inOut"}, 28.51);
+tl.from("#s6l0", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 29.11);
+tl.from("#s6l1", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 30.29);
+tl.from("#s6l2", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 31.46);
+tl.from("#s6l3", {clipPath: "inset(0 100% 0 0)", duration: 0.50, ease: "steps(14)"}, 32.63);
+tl.from("#s6g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 28.51);
+tl.from("#s6g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 29.45);
+tl.from("#s6g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 30.86);
+tl.from("#s6g3 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 32.34);
+tl.from("#s7", {opacity: 0, duration: 0.25}, 34.16);
+tl.fromTo("#s7f", {scale: 1.0}, {scale: 1.08, duration: 5.67, ease: "none"}, 34.16);
+tl.from("#s7c", {y: 60, opacity: 0, duration: 0.45, ease: "power3.out"}, 34.31);
+tl.from("#s7g0 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 34.16);
+tl.from("#s7g1 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 35.67);
+tl.from("#s7g2 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 36.55);
+tl.from("#s7g3 span", {scale: 0.85, opacity: 0, duration: 0.18, ease: "back.out(2)"}, 36.93);
+window.__timelines["main"] = tl;
+</script></body></html>

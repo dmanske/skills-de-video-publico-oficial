@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Cores da Taigh, medidas no logo e nos posts deles */
+      :root { --oliva: #454A38; --oliva2: #535848; --linho: #EDDFCC; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--oliva); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #fundo { position: absolute; inset: 0; background: var(--oliva); }
+      /* Claudinha (trechos do Flow, 720x1280 ampliados para a tela inteira) */
+      .ela { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+
+      <!-- Claudinha falando (som vem da faixa de voz, por isso os vídeos ficam mudos) -->
+      <video id="ela-1" class="clip ela" src="assets/video/c05.mp4" muted playsinline data-start="0" data-duration="2.35" data-media-start="0.50" data-track-index="1"></video>
+      <div id="s-nome" data-composition-id="s-nome" data-composition-src="compositions/s-nome.html" data-start="2.35" data-duration="2.75" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <video id="ela-2" class="clip ela" src="assets/video/c05.mp4" muted playsinline data-start="5.1" data-duration="2.1" data-media-start="5.60" data-track-index="1"></video>
+      <div id="s-aerea" data-composition-id="s-aerea" data-composition-src="compositions/s-aerea.html" data-start="7.2" data-duration="4.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <video id="ela-3" class="clip ela" src="assets/video/c06.mp4" muted playsinline data-start="11.9" data-duration="2.83" data-media-start="5.06" data-track-index="1"></video>
+      <video id="ela-4" class="clip ela" src="assets/video/c07.mp4" muted playsinline data-start="14.73" data-duration="3.87" data-media-start="0.28" data-track-index="1"></video>
+      <div id="s-imoveis" data-composition-id="s-imoveis" data-composition-src="compositions/s-imoveis.html" data-start="18.6" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s-frase" data-composition-id="s-frase" data-composition-src="compositions/s-frase.html" data-start="22.4" data-duration="2.15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s-equipe" data-composition-id="s-equipe" data-composition-src="compositions/s-equipe.html" data-start="24.55" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <video id="ela-5" class="clip ela" src="assets/video/c08.mp4" muted playsinline data-start="27.95" data-duration="0.9" data-media-start="5.55" data-track-index="1"></video>
+      <div id="s-final" data-composition-id="s-final" data-composition-src="compositions/s-final.html" data-start="28.85" data-duration="3.15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- legenda: frases inteiras, no tempo da primeira palavra -->
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="32" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <!-- voz da Claudinha: os 4 trechos do Flow emendados, volume igualado -->
+      <audio id="voz" class="clip" src="assets/audio/voz.wav" data-start="0" data-duration="30.44" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

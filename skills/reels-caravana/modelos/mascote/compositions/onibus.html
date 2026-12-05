@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a0f0a; color: #fff; }
+    #on-video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #on-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,8,4,0.55) 0%, rgba(20,8,4,0.1) 35%, rgba(20,8,4,0) 60%, rgba(10,6,4,0.45) 100%); }
+    .on-bloco { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #on-chip-wrap { top: 300px; }
+    #on-chip { display: inline-block; padding: 12px 28px; border: 3px solid #f2c14e; border-radius: 999px; color: #f2c14e; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.12em; background: rgba(11,11,13,0.45); }
+    #on-titulo-wrap { top: 376px; }
+    #on-titulo { font-family: "Archivo Black", sans-serif; font-size: 74px; line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+  </style>
+  <div id="root" data-composition-id="onibus" data-width="1080" data-height="1920">
+    <video id="on-video" class="clip" src="assets/video/onibus.mp4" muted playsinline data-start="0" data-duration="2.4" data-track-index="0"></video>
+    <div id="on-sombra" data-layout-ignore></div>
+    <div class="on-bloco" id="on-titulo-wrap"><div id="on-titulo">A NOSSA CARAVANA</div></div>
+    <div class="on-bloco" id="on-chip-wrap"><span id="on-chip">SAÍDA: SANTA CATARINA</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#on-titulo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+    tl.fromTo("#on-chip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.2);
+    tl.to(["#on-titulo-wrap", "#on-chip-wrap"], { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 2.1);
+    window.__timelines["onibus"] = tl;
+  </script>
+</template>

@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 0%, #2a1d16, #0f0c0b 60%); color: #f3ece6; font-family: "Poppins", sans-serif; }
+    .vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,6,6,0.62) 0%, rgba(8,6,6,0.08) 38%, rgba(8,6,6,0.08) 62%, rgba(8,6,6,0.5) 100%); }
+    .tit { position: absolute; left: 100px; width: 880px; top: 300px; text-align: center; }
+    .tit small { display: block; font-weight: 800; font-size: 34px; letter-spacing: 0.2em; color: #e8925f; }
+    .tit b { display: block; font-weight: 900; font-size: 112px; line-height: 1; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+    .painel { position: absolute; left: 64px; width: 952px; top: 290px; height: 480px; border-radius: 48px; background: rgba(20,14,12,0.78); border: 2px solid rgba(255,255,255,0.08); padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
+    .bloco { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.07); border-radius: 32px; padding: 20px 28px; }
+    .quadro { position: absolute; left: 64px; width: 952px; top: 800px; height: 1070px; border-radius: 52px; overflow: hidden; border: 2px solid rgba(255,255,255,0.08); }
+    .quadro video { width: 100%; height: 100%; object-fit: cover; }
+    .l { color: #e8925f; }
+  </style>
+  <div id="root" data-composition-id="s6-drone" data-width="1080" data-height="1920">
+    <video id="s6-v" class="clip vid" src="assets/video/c1-drone.mp4" muted playsinline data-start="0" data-duration="1.93" data-track-index="0"></video>
+    <div class="sombra" data-layout-ignore></div>
+    <div class="tit"><b id="s6-b">MENGÃO<br>EM CAMPO</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-b", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.75);
+    window.__timelines["s6-drone"] = tl;
+  </script>
+</template>

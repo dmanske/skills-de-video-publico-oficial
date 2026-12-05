@@ -1,0 +1,52 @@
+[
+  {
+    "tipo": "pessoa",
+    "card": "Quer vender mais bolo<br>no <u>Instagram</u>? 🍰",
+    "legs": ["Quer vender mais <b>bolo</b> no Instagram?", "Você não precisa de <b>truque</b>.", "Precisa de um <b>vídeo</b> que mostre o bolo."]
+  },
+  {
+    "tipo": "pessoa",
+    "card": "",
+    "chip": "A IDEIA",
+    "tit": "Três coisas que <em>vendem</em>",
+    "linhas": ["<s>✓</s> Mostrar o bolo sendo cortado", "<s>✓</s> Dizer o preço na tela", "<s>✓</s> Terminar com o seu WhatsApp"],
+    "legs": ["Primeiro, <b>mostre</b> o bolo sendo cortado.", "Depois, diga o <b>preço</b> na tela.", "E termine com o seu <b>WhatsApp</b>."]
+  },
+  {
+    "tipo": "tela",
+    "chip": "PASSO 1",
+    "tit": "Mostre o <em>recheio</em>",
+    "pedido": "Faz um Reels no formato deste, sobre a minha confeitaria. 📎 referencia.mp4",
+    "linhas": ["<s>✓</s> Recebi o vídeo de referência (45 s).", "Vou desmontar o formato em cenas."],
+    "legs": ["Comece pelo <b>recheio</b>.", "É a parte que dá <b>água na boca</b>."]
+  },
+  {
+    "tipo": "tela",
+    "chip": "PASSO 2",
+    "tit": "Fale do <em>sabor</em>",
+    "pedido": "",
+    "linhas": ["<s>✓</s> Analisei a referência: 7 cenas.", "<s>✓</s> Um corte a cada 3 segundos.", "Agora vou escrever o roteiro da confeitaria."],
+    "legs": ["Conte em <b>uma frase</b> qual é o sabor.", "Sem enrolar: <b>três segundos</b> bastam."]
+  },
+  {
+    "tipo": "tela",
+    "chip": "PASSO 3",
+    "tit": "Mostre o <em>preço</em>",
+    "pedido": "",
+    "linhas": ["Abri a prévia no seu navegador.", "<s>✓</s> Enquadramento", "<s>✓</s> Legenda", "Custo: <b>11 créditos</b>. Posso gerar?"],
+    "legs": ["Mostre o <b>preço</b> grande na tela.", "Quem vê <b>não precisa perguntar</b>."]
+  },
+  {
+    "tipo": "tela",
+    "chip": "PASSO 4",
+    "tit": "Chame para o <em>pedido</em>",
+    "pedido": "Pode gerar.",
+    "linhas": ["<s>✓</s> Apresentadora falando", "<s>✓</s> Legenda palavra por palavra", "Pronto: o <b>final.mp4</b> está na pasta."],
+    "legs": ["No fim, chame para o <b>pedido</b>.", "Coloque o <b>WhatsApp</b> bem visível."]
+  },
+  {
+    "tipo": "pessoa",
+    "card": "Encomende o seu bolo 🎂<br><small>Doce Manhã · WhatsApp na bio</small>",
+    "legs": ["Encomende o seu <b>bolo</b> hoje.", "O <b>WhatsApp</b> está na bio."]
+  }
+]

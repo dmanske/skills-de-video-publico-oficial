@@ -1,0 +1,12 @@
+Testa isso daqui e me agradece depois.
+Primeiro, baixa o aplicativo do Claude e instala no seu computador, pra você ter acesso ao Claude Code.
+Cria uma pasta chamada "Edição com IA" e, dentro dela, cria outras quatro subpastas: bruto, estilo, trabalho e final.
+Agora entra no Claude Code e abre essa pasta.
+Cola esse comando aqui, pedindo pra ele te ajudar a instalar todas as ferramentas que você vai precisar pra editar seus vídeos.
+Agora entra na subpasta de estilo e coloca vídeos de referência e todos os materiais que representam a sua identidade visual.
+Isso vai ajudar o Claude Code a entender como você quer que ele edite os seus vídeos.
+Pede pra ele analisar toda essa pasta de referência e criar um arquivo chamado estilo ponto md, com as regras de edição, corte, legenda, efeitos e toda a identidade visual.
+Coloca o vídeo que você quer editar na pasta bruto e pede esse comando: edite esse vídeo seguindo o arquivo estilo ponto md e salve o resultado na pasta final.
+Depois do Claude Code editar, assiste o vídeo, pede os ajustes e faz o refinamento final. Se precisar de alguma coisa, pede pra ele mesmo corrigir.
+Agora que você já tem o seu formato de edição pronto, pede pra ele transformar isso numa skill, que você vai conseguir reutilizar sempre que quiser editar novos vídeos.
+Quer receber esse tutorial completo? Comenta aqui embaixo a palavra VÍDEO, que eu te mando no direct.

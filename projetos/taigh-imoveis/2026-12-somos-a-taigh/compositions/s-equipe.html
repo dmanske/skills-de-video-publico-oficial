@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 35%, #535848, #454A38); }
+    #eq-rotulo { position: absolute; left: 60px; width: 960px; top: 280px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 50px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDDFCC; }
+    .eq { position: absolute; width: 320px; text-align: center; }
+    .eq img { width: 320px; height: 320px; object-fit: cover; border: 13px solid #EDDFCC; display: block; }
+    .eq b { display: block; margin-top: 12px; font-family: "EB Garamond", serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #EDDFCC; }
+    .eq small { display: block; font-family: "Inter", sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.04em; color: rgba(237,223,204,0.8); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="s-equipe" data-width="1080" data-height="1920">
+    <div id="eq-rotulo">Nossa equipe</div>
+    <div id="eq-1" class="eq" style="left:160px; top:350px"><img src="assets/img/equipe-Pamplona.png" alt="Pamplona"><b>Pamplona</b><small>CRECI 26.907</small></div>
+    <div id="eq-2" class="eq" style="left:520px; top:350px"><img src="assets/img/equipe-RodeDeSa.png" alt="Rode de Sá"><b>Rode de Sá</b><small>CRECI 22.814</small></div>
+    <div id="eq-3" class="eq" style="left:160px; top:790px"><img src="assets/img/equipe-SergioZenJunior.png" alt="Sergio Zen Junior"><b>Sergio Zen Junior</b><small>CRECI 32.646</small></div>
+    <div id="eq-4" class="eq" style="left:520px; top:790px"><img src="assets/img/equipe-VanessaTheiss.png" alt="Vanessa Theiss"><b>Vanessa Theiss</b><small>CRECI 21.036</small></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#eq-rotulo", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.05);
+    ["#eq-1", "#eq-2", "#eq-3", "#eq-4"].forEach((sel, i) => {
+      tl.fromTo(sel, { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.2 + i * 0.45);
+    });
+    window.__timelines["s-equipe"] = tl;
+  </script>
+</template>

@@ -1,0 +1,12 @@
+Try this and thank me later.
+First, download the Claude app and install it on your computer, so you can use Claude Code.
+Create a folder called "AI Editing", and inside it, create four subfolders: raw, style, work and final.
+Now open Claude Code and open that folder.
+Paste this prompt, asking it to help you install all the tools you'll need to edit your videos.
+Now go into the style subfolder and add reference videos and all the materials that represent your visual identity.
+This helps Claude Code understand how you want it to edit your videos.
+Ask it to analyze that whole reference folder and create a file called style dot md, with the rules for editing, cuts, captions, effects and your whole visual identity.
+Put the video you want to edit in the raw folder and give it this prompt: edit this video following the style dot md file and save the result in the final folder.
+After Claude Code edits it, watch the video, ask for tweaks and do the final polish. If anything's off, just ask it to fix it.
+Now that your editing format is ready, ask it to turn this into a skill, so you can reuse it every time you want to edit new videos.
+Want the full tutorial? Comment the word VIDEO below and I'll send it to you in your DMs.

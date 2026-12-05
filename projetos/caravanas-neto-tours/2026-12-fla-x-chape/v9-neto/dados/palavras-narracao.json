@@ -1,0 +1,421 @@
+{
+  "source": "/private/tmp/claude-501/-Users-dmanske-Documents-GitHub-GoFans-Oficial/c24c9c46-720a-4e2d-b363-97cd35865763/scratchpad/narracao/take2.mp3",
+  "source_sig": "369518:1796126652897206653",
+  "source_sha256": "2c5544e0ccf7c36afe6c2289f069258234442ceae93411ed758a3ef9402841c1",
+  "cache_version": 2,
+  "requested_language": "pt",
+  "stem": "take2",
+  "duration": 23.04,
+  "language": "pt",
+  "engine": "mlx-whisper/large-v3-turbo",
+  "words": [
+    {
+      "text": "Bora",
+      "start": 0.0,
+      "end": 0.32,
+      "prob": 0.961
+    },
+    {
+      "text": "pro",
+      "start": 0.32,
+      "end": 0.48,
+      "prob": 0.619
+    },
+    {
+      "text": "Maracanã!",
+      "start": 0.48,
+      "end": 1.06,
+      "prob": 0.989
+    },
+    {
+      "text": "Quarta,",
+      "start": 1.26,
+      "end": 1.68,
+      "prob": 0.954
+    },
+    {
+      "text": "dia",
+      "start": 1.82,
+      "end": 1.88,
+      "prob": 0.998
+    },
+    {
+      "text": "2",
+      "start": 1.88,
+      "end": 2.12,
+      "prob": 0.983
+    },
+    {
+      "text": "de",
+      "start": 2.12,
+      "end": 2.26,
+      "prob": 0.999
+    },
+    {
+      "text": "dezembro,",
+      "start": 2.26,
+      "end": 2.74,
+      "prob": 0.999
+    },
+    {
+      "text": "tem",
+      "start": 2.8,
+      "end": 2.94,
+      "prob": 1.0
+    },
+    {
+      "text": "Flamengo",
+      "start": 2.94,
+      "end": 3.6,
+      "prob": 0.964
+    },
+    {
+      "text": "e",
+      "start": 3.6,
+      "end": 3.7,
+      "prob": 0.987
+    },
+    {
+      "text": "Chapecoense",
+      "start": 3.7,
+      "end": 4.38,
+      "prob": 0.996
+    },
+    {
+      "text": "e",
+      "start": 4.38,
+      "end": 4.66,
+      "prob": 0.841
+    },
+    {
+      "text": "a",
+      "start": 4.66,
+      "end": 4.78,
+      "prob": 0.999
+    },
+    {
+      "text": "nossa",
+      "start": 4.78,
+      "end": 4.96,
+      "prob": 0.999
+    },
+    {
+      "text": "caravana",
+      "start": 4.96,
+      "end": 5.44,
+      "prob": 0.988
+    },
+    {
+      "text": "sai",
+      "start": 5.44,
+      "end": 5.8,
+      "prob": 0.999
+    },
+    {
+      "text": "de",
+      "start": 5.8,
+      "end": 5.96,
+      "prob": 1.0
+    },
+    {
+      "text": "Santa",
+      "start": 5.96,
+      "end": 6.34,
+      "prob": 1.0
+    },
+    {
+      "text": "Catarina.",
+      "start": 6.34,
+      "end": 6.92,
+      "prob": 1.0
+    },
+    {
+      "text": "A",
+      "start": 7.311,
+      "end": 7.38,
+      "prob": 1.0
+    },
+    {
+      "text": "partida",
+      "start": 7.38,
+      "end": 7.74,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 7.74,
+      "end": 7.82,
+      "prob": 0.935
+    },
+    {
+      "text": "em",
+      "start": 7.82,
+      "end": 7.88,
+      "prob": 0.998
+    },
+    {
+      "text": "Blumenau,",
+      "start": 7.88,
+      "end": 8.46,
+      "prob": 0.995
+    },
+    {
+      "text": "com",
+      "start": 8.64,
+      "end": 8.74,
+      "prob": 0.999
+    },
+    {
+      "text": "embarque",
+      "start": 8.74,
+      "end": 9.16,
+      "prob": 0.978
+    },
+    {
+      "text": "em",
+      "start": 9.16,
+      "end": 9.28,
+      "prob": 1.0
+    },
+    {
+      "text": "Gaspar,",
+      "start": 9.28,
+      "end": 9.78,
+      "prob": 1.0
+    },
+    {
+      "text": "Itajaí,",
+      "start": 10.06,
+      "end": 10.68,
+      "prob": 0.98
+    },
+    {
+      "text": "Pissarras,",
+      "start": 10.98,
+      "end": 11.62,
+      "prob": 0.986
+    },
+    {
+      "text": "Joinville",
+      "start": 11.86,
+      "end": 12.4,
+      "prob": 0.996
+    },
+    {
+      "text": "e",
+      "start": 12.4,
+      "end": 12.66,
+      "prob": 1.0
+    },
+    {
+      "text": "Curitiba.",
+      "start": 12.66,
+      "end": 13.223,
+      "prob": 1.0
+    },
+    {
+      "text": "No",
+      "start": 13.683,
+      "end": 13.78,
+      "prob": 1.0
+    },
+    {
+      "text": "Rio,",
+      "start": 13.78,
+      "end": 13.98,
+      "prob": 0.993
+    },
+    {
+      "text": "passeio",
+      "start": 14.1,
+      "end": 14.46,
+      "prob": 0.999
+    },
+    {
+      "text": "pelos",
+      "start": 14.46,
+      "end": 14.66,
+      "prob": 1.0
+    },
+    {
+      "text": "pontos",
+      "start": 14.66,
+      "end": 14.94,
+      "prob": 0.993
+    },
+    {
+      "text": "turísticos.",
+      "start": 14.94,
+      "end": 15.405,
+      "prob": 1.0
+    },
+    {
+      "text": "Depois,",
+      "start": 15.82,
+      "end": 16.14,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 16.4,
+      "end": 16.46,
+      "prob": 0.987
+    },
+    {
+      "text": "Mengão",
+      "start": 16.46,
+      "end": 16.78,
+      "prob": 0.993
+    },
+    {
+      "text": "em",
+      "start": 16.78,
+      "end": 16.92,
+      "prob": 0.973
+    },
+    {
+      "text": "campo,",
+      "start": 16.92,
+      "end": 17.26,
+      "prob": 0.651
+    },
+    {
+      "text": "já",
+      "start": 17.48,
+      "end": 17.68,
+      "prob": 1.0
+    },
+    {
+      "text": "campeão,",
+      "start": 17.68,
+      "end": 18.22,
+      "prob": 1.0
+    },
+    {
+      "text": "na",
+      "start": 18.34,
+      "end": 18.52,
+      "prob": 1.0
+    },
+    {
+      "text": "festa",
+      "start": 18.52,
+      "end": 18.9,
+      "prob": 0.718
+    },
+    {
+      "text": "do",
+      "start": 18.9,
+      "end": 19.06,
+      "prob": 1.0
+    },
+    {
+      "text": "Deca.",
+      "start": 19.06,
+      "end": 19.4,
+      "prob": 0.847
+    },
+    {
+      "text": "Caravana",
+      "start": 19.755,
+      "end": 20.16,
+      "prob": 0.998
+    },
+    {
+      "text": "Neto",
+      "start": 20.16,
+      "end": 20.62,
+      "prob": 0.974
+    },
+    {
+      "text": "Tours,",
+      "start": 20.62,
+      "end": 20.94,
+      "prob": 0.983
+    },
+    {
+      "text": "garanta",
+      "start": 21.18,
+      "end": 21.58,
+      "prob": 0.999
+    },
+    {
+      "text": "sua",
+      "start": 21.58,
+      "end": 21.78,
+      "prob": 0.998
+    },
+    {
+      "text": "vaga",
+      "start": 21.78,
+      "end": 22.04,
+      "prob": 1.0
+    },
+    {
+      "text": "no",
+      "start": 22.04,
+      "end": 22.16,
+      "prob": 1.0
+    },
+    {
+      "text": "Gofans!",
+      "start": 22.16,
+      "end": 22.7,
+      "prob": 0.861
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.06,
+      "text": "Bora pro Maracanã!"
+    },
+    {
+      "start": 1.26,
+      "end": 6.92,
+      "text": "Quarta, dia 2 de dezembro, tem Flamengo e Chapecoense e a nossa caravana sai de Santa Catarina."
+    },
+    {
+      "start": 7.311,
+      "end": 13.223,
+      "text": "A partida é em Blumenau, com embarque em Gaspar, Itajaí, Pissarras, Joinville e Curitiba."
+    },
+    {
+      "start": 13.683,
+      "end": 15.405,
+      "text": "No Rio, passeio pelos pontos turísticos."
+    },
+    {
+      "start": 15.82,
+      "end": 19.4,
+      "text": "Depois, o Mengão em campo, já campeão, na festa do Deca."
+    },
+    {
+      "start": 19.755,
+      "end": 22.7,
+      "text": "Caravana Neto Tours, garanta sua vaga no Gofans!"
+    }
+  ],
+  "prompt": null,
+  "audio": {
+    "channels": 1,
+    "used": "mono",
+    "levels_db": [
+      -17.4
+    ],
+    "noise_db": -23.1,
+    "shortened_gaps": 0
+  },
+  "guard": {
+    "silence": 0,
+    "loop": 0,
+    "known_phrase": 0,
+    "refined_edges": 7
+  },
+  "timing": {
+    "audio_s": 0.11,
+    "whisper_s": 2.34,
+    "total_s": 2.45
+  },
+  "voice_seconds": 20.88
+}

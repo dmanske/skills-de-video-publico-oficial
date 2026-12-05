@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reels "Somos a Taigh": prévia de todas as telas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --oliva:#454A38; --oliva2:#535848; --linho:#EDDFCC; --creme:#F6EFE4; }
+  body { font: 16px/1.5 Inter, system-ui, sans-serif; margin: 0; background: #efeae2; color: #23261d; }
+  main { max-width: 1340px; margin: 0 auto; padding: 28px 24px 64px; }
+  h1 { font: 400 30px/1.2 Marcellus, serif; margin: 0 0 4px; color: var(--oliva); }
+  h2 { font: 400 22px/1.3 Marcellus, serif; margin: 26px 0 6px; color: var(--oliva); }
+  .sub { color: #5b5d52; margin: 0 0 14px; max-width: 980px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; position: sticky; top: 0; background: #efeae2; padding: 8px 0; z-index: 20; }
+  nav button { font: 700 14px Inter, sans-serif; border: 1px solid var(--oliva); background: #fff; color: var(--oliva); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  nav button.on { background: var(--oliva); color: var(--linho); }
+  section { display: none; } section.on { display: block; }
+  .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cena { background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .cena h3 { margin: 8px 2px 2px; font-size: 15px; }
+  .cena p { margin: 0 2px 4px; font-size: 13px; color: #555; }
+  .tempo { font-weight: 800; color: #7a5b1e; font-size: 13px; }
+  .fala { font-size: 13px; color: #23261d; background: var(--creme); border-radius: 8px; padding: 6px 8px; margin-top: 6px; }
+
+  /* quadro de celular 9:16 */
+  .tela { position: relative; width: 100%; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: var(--oliva); container-type: inline-size; }
+  .tela img.fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .grao { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,32,24,.35), transparent 22%, transparent 70%, rgba(30,32,24,.45)); }
+  .zona { position: absolute; left: 0; right: 0; top: 65%; bottom: 0; border-top: 1px dashed rgba(255,255,255,.6); z-index: 9; pointer-events: none; }
+  .zona span { position: absolute; left: 4px; top: 2px; font-size: 7px; color: rgba(255,255,255,.85); }
+  .direita { position: absolute; right: 0; top: 40%; bottom: 0; width: 13%; border-left: 1px dashed rgba(255,255,255,.45); z-index: 9; pointer-events: none; }
+  /* legenda: linho sobre faixa oliva translúcida, acima da área do Instagram */
+  .leg { position: absolute; left: 7%; right: 15%; top: 52.5%; z-index: 8; text-align: center; white-space: normal; overflow-wrap: anywhere;
+         font: 700 5.2cqw/1.2 Inter, sans-serif; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.8); }
+  .leg b { color: var(--linho); }
+  .leg.baixo { top: 57.5%; font-size: 5cqw; }
+  .marca { position: absolute; left: 0; right: 0; text-align: center; color: var(--linho); font-family: Marcellus, serif; letter-spacing: .18em; z-index: 7; }
+  .cartao { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 35%, var(--oliva2), var(--oliva)); }
+  .cartao .brasao { position: absolute; left: 50%; top: 18%; width: 30%; transform: translateX(-50%); aspect-ratio: 72/100; background: url(telas/brasao.png) center / contain no-repeat; filter: brightness(0) invert(92%) sepia(14%) saturate(380%) hue-rotate(340deg); }
+  .cartao .palavra { top: 43%; font-size: 13cqw; }
+  .cartao .glosa { top: 55%; font: 500 5cqw Cormorant Garamond, serif; letter-spacing: .12em; }
+  .moldura { position: absolute; left: 9%; right: 15%; top: 10%; aspect-ratio: 3/2; border: 2.2cqw solid var(--linho); box-shadow: 0 8px 22px rgba(0,0,0,.35); overflow: hidden; }
+  .moldura img { width: 100%; height: 100%; object-fit: cover; }
+  .moldura.m2 { top: 23%; left: 20%; right: 14%; transform: rotate(2deg); }
+  .rotulo { position: absolute; left: 0; right: 0; top: 8%; text-align: center; color: var(--linho); font: 500 4.6cqw/1.2 Cormorant Garamond, serif; letter-spacing: .14em; text-transform: uppercase; z-index: 7; }
+  .time { position: absolute; left: 12%; right: 16%; top: 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .time figure { margin: 0; text-align: center; }
+  .time img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1.2cqw solid var(--linho); }
+  .time figcaption { color: var(--linho); font: 600 3.6cqw/1.15 Cormorant Garamond, serif; margin-top: 1cqw; }
+  .time figcaption small { display: block; font: 500 2.6cqw Inter, sans-serif; opacity: .8; }
+  .fim .logo { position: absolute; left: 12%; right: 12%; top: 26%; aspect-ratio: 3/1; background: url(telas/logo.png) center / contain no-repeat; filter: brightness(0) invert(92%) sepia(14%) saturate(380%) hue-rotate(340deg); }
+  .fim .frase { left: 14%; right: 16%; top: 42%; font: 500 6.2cqw/1.25 Cormorant Garamond, serif; letter-spacing: .04em; }
+  .fim .contato { left: 6%; right: 16%; top: 52%; font: 500 3.8cqw Inter, sans-serif; letter-spacing: .06em; }
+  .titulo-top { position: absolute; left: 6%; right: 6%; top: 3.5%; text-align: center; z-index: 7; color: var(--linho); font: 500 4.2cqw/1.2 Cormorant Garamond, serif; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .titulo-top strong { display: block; font: 400 10cqw/1 Marcellus, serif; letter-spacing: .2em; }
+
+  .bloco { background: #fff; border-radius: 14px; padding: 16px 20px; margin-top: 14px; }
+  .bloco li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+  th { background: var(--oliva); color: var(--linho); font-weight: 700; }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ok { color: #2f6b2f; font-weight: 700; } .atencao { color: #9a5b00; font-weight: 700; }
+  .linha3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 900px; }
+  .linha3 .tela img.fundo.cintura { transform: scale(1.35); transform-origin: 50% 18%; }
+  .linha3 .tela img.fundo.peito { transform: scale(1.8); transform-origin: 50% 20%; }
+  .guia-rosto { position: absolute; left: 0; right: 0; border-top: 1px dashed #ffd84a; border-bottom: 1px dashed #ffd84a; z-index: 9; }
+  .swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+  .sw { width: 150px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); font-size: 13px; }
+  .sw div { height: 70px; }
+  .sw p { margin: 6px 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reels "Somos a Taigh": todas as telas</h1>
+  <p class="sub">Vídeo de apresentação da Taigh, surpresa para o teu amigo. Reels 9:16, ~30 s, com a Claudinha de uniforme (foto 04). Linha tracejada de baixo: área onde o Instagram põe nome e descrição. Faixa da direita: botões de curtir e comentar. Nada importante entra nessas áreas.</p>
+
+  <nav>
+    <button data-aba="telas" class="on">1. Telas</button>
+    <button data-aba="enquadramento">2. Enquadramento</button>
+    <button data-aba="legenda">3. Legenda</button>
+    <button data-aba="elementos">4. Elementos</button>
+    <button data-aba="som">5. Som</button>
+    <button data-aba="custo">6. Custo</button>
+  </nav>
+
+  <!-- 1. TELAS -->
+  <section id="telas" class="on">
+    <h2>As telas, na ordem do vídeo</h2>
+    <div class="grade">
+      <div class="cena"><div class="tela"><img class="fundo" src="telas/claudinha.jpg" alt="Claudinha na recepção"><div class="grao"></div>
+        <div class="leg baixo">Você sabe o que significa <b>Taigh</b>?</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">0–3 s · Claudinha fala</span><h3>Gancho</h3><p>Ela na recepção com jardim vertical, falando para a câmera. Câmera chega devagar.</p>
+        <div class="fala">"Você sabe o que significa Taigh?"</div></div>
+
+      <div class="cena"><div class="tela"><div class="cartao"><div class="brasao"></div><div class="marca palavra">TAIGH</div></div>
+        <div class="leg">Em gaélico, quer dizer <b>casa</b>.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">3–6 s · voz dela, sem imagem dela</span><h3>O nome</h3><p>Fundo oliva, o brasão surge em linho, a chave gira e "abre" para a próxima cena.</p>
+        <div class="fala">"Em gaélico, quer dizer casa."</div></div>
+
+      <div class="cena"><div class="tela"><img class="fundo" src="telas/aerea.jpg" alt="Aérea do litoral" style="object-position:62% 50%"><div class="grao"></div>
+        <div class="rotulo">Blumenau · Litoral de SC</div>
+        <div class="leg">Nós somos a <b>Taigh</b>.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">6–11 s · voz dela</span><h3>Onde estão</h3><p>Aérea do litoral (foto do site), com movimento lento de câmera.</p>
+        <div class="fala">"Nós somos a Taigh. Curadoria imobiliária em Blumenau e no Litoral de Santa Catarina."</div></div>
+
+      <div class="cena"><div class="tela"><img class="fundo" src="telas/claudinha.jpg" alt="Claudinha" style="transform:scale(1.25);transform-origin:50% 12%"><div class="grao"></div>
+        <div class="leg baixo">Não estamos aqui só para fechar negócio.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">11–17 s · Claudinha fala</span><h3>O jeito Taigh</h3><p>Mais perto (da cintura para cima), ela estende a mão no fim da frase.</p>
+        <div class="fala">"Não estamos aqui só para fechar negócio. Queremos estar ao seu lado nas maiores decisões da sua vida."</div></div>
+
+      <div class="cena"><div class="tela"><div class="cartao"></div><div class="rotulo" style="top:4%">Morar ou investir</div>
+        <div class="moldura"><img src="telas/imovel-62.jpg" alt="Prédio de frente para o mar"></div><div class="moldura m2"><img src="telas/imovel-56.jpg" alt="Sala de estar"></div>
+        <div class="leg">Para morar ou para investir, a gente escolhe com cuidado.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">17–20 s · voz dela</span><h3>Imóveis deles</h3><p>Fotos reais do site em moldura linho, trocando a cada ~1 s (5 fotos).</p>
+        <div class="fala">"Para morar ou para investir, a gente escolhe com cuidado."</div></div>
+
+      <div class="cena"><div class="tela"><div class="cartao"></div>
+        <div class="moldura" style="top:22%;left:9%;right:15%"><img src="telas/imovel-67.jpg" alt="Área com vista para o mar"></div>
+        <div class="marca" style="top:12%;left:4%;right:12%;font-size:5.2cqw;letter-spacing:.06em;white-space:nowrap">Sem pressa. Sem pressão.</div>
+        <div class="leg">Sem pressa. Sem pressão.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">20–22 s · voz dela</span><h3>A frase deles</h3><p>A frase que eles mesmos usam no Instagram, em letra serifada.</p>
+        <div class="fala">"Sem pressa. Sem pressão."</div></div>
+
+      <div class="cena"><div class="tela"><div class="cartao"></div><div class="rotulo" style="top:5%">Nossa equipe</div>
+        <div class="time">
+          <figure><img src="telas/equipe-Pamplona.jpg" alt="Pamplona"><figcaption>Pamplona<small>CRECI 26.907</small></figcaption></figure>
+          <figure><img src="telas/equipe-RodeDeSa.jpg" alt="Rode de Sá"><figcaption>Rode de Sá<small>CRECI 22.814</small></figcaption></figure>
+          <figure><img src="telas/equipe-SergioZenJunior.jpg" alt="Sergio Zen Junior"><figcaption>Sergio Zen Junior<small>CRECI 32.646</small></figcaption></figure>
+          <figure><img src="telas/equipe-VanessaTheiss.jpg" alt="Vanessa Theiss"><figcaption>Vanessa Theiss<small>CRECI 21.036</small></figcaption></figure>
+        </div>
+        <div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">22–26 s · voz dela</span><h3>A equipe de verdade</h3><p>Os 4 corretores do site, entrando um por um. Aqui a legenda fica de fora para não cobrir os nomes.</p>
+        <div class="fala">"Por trás de cada escolha, tem gente que cuida de cada detalhe."</div></div>
+
+      <div class="cena"><div class="tela fim"><div class="cartao"></div><div class="logo"></div>
+        <div class="marca frase">Onde moram as melhores histórias.</div><div class="marca contato">@taighimoveis · taigh.com.br</div>
+        <div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+        <span class="tempo">26–30 s · Claudinha fala, depois cartão final</span><h3>Fechamento</h3><p>De 26 a 28 s ela fala "Somos a Taigh." de frente; de 28 a 30 s entra o cartão com o logo.</p>
+        <div class="fala">"Somos a Taigh. Onde moram as melhores histórias."</div></div>
+    </div>
+    <div class="bloco"><b>Efeitos:</b> transições lentas (a chave girando abre a cena 3), brasão surgindo por esmaecimento, câmera chegando devagar nas fotos, grão leve de filme e luz quente. Nada de neon nem cortes bruscos, para combinar com o "luxo discreto" da marca.</div>
+  </section>
+
+  <!-- 2. ENQUADRAMENTO -->
+  <section id="enquadramento">
+    <h2>Enquadramento da Claudinha</h2>
+    <p class="sub">Ela aparece em 3 momentos (0–3 s, 11–17 s e 26–28 s). Faixa amarela: onde fica o rosto. Em todos, cabeça e queixo inteiros, rosto no terço de cima, longe da legenda e da área do Instagram.</p>
+    <div class="linha3">
+      <div class="cena"><div class="tela"><img class="fundo" src="telas/claudinha.jpg" alt=""><div class="guia-rosto" style="top:14%;height:20%"></div><div class="zona"><span>área do Instagram</span></div></div>
+        <span class="tempo">Aberta (joelhos)</span><p><b>0–3 s:</b> mostra a recepção e o jardim vertical. <span class="ok">Rosto inteiro.</span></p></div>
+      <div class="cena"><div class="tela"><img class="fundo cintura" src="telas/claudinha.jpg" alt=""><div class="guia-rosto" style="top:16%;height:26%"></div><div class="zona"><span>área do Instagram</span></div></div>
+        <span class="tempo">Média (cintura)</span><p><b>11–17 s:</b> mais perto para a fala principal. <span class="ok">Cabeça e queixo inteiros.</span></p></div>
+      <div class="cena"><div class="tela"><img class="fundo peito" src="telas/claudinha.jpg" alt=""><div class="guia-rosto" style="top:18%;height:34%"></div><div class="zona"><span>área do Instagram</span></div></div>
+        <span class="tempo">Fechada (peito)</span><p><b>26–28 s:</b> "Somos a Taigh." <span class="atencao">Mais perto que isso, a foto perde nitidez.</span></p></div>
+    </div>
+  </section>
+
+  <!-- 3. LEGENDA -->
+  <section id="legenda">
+    <h2>Legenda: cada pedaço</h2>
+    <p class="sub">Cada pedaço começa com letra maiúscula, termina com pontuação e é uma frase inteira. Entra no tempo da primeira palavra. Fica entre 52% e 64% da altura: abaixo do rosto e do logo do peito, acima da área do Instagram e longe da faixa dos botões.</p>
+    <table>
+      <tr><th>Tempo</th><th>Legenda</th><th>Tela</th></tr>
+      <tr><td class="num">0,0–3,0 s</td><td>Você sabe o que significa Taigh?</td><td>Claudinha</td></tr>
+      <tr><td class="num">3,0–6,0 s</td><td>Em gaélico, quer dizer casa.</td><td>Brasão</td></tr>
+      <tr><td class="num">6,0–7,5 s</td><td>Nós somos a Taigh.</td><td>Aérea</td></tr>
+      <tr><td class="num">7,5–11,0 s</td><td>Curadoria imobiliária em Blumenau e no Litoral de Santa Catarina.</td><td>Aérea</td></tr>
+      <tr><td class="num">11,0–13,5 s</td><td>Não estamos aqui só para fechar negócio.</td><td>Claudinha</td></tr>
+      <tr><td class="num">13,5–17,0 s</td><td>Queremos estar ao seu lado nas maiores decisões da sua vida.</td><td>Claudinha</td></tr>
+      <tr><td class="num">17,0–20,0 s</td><td>Para morar ou para investir, a gente escolhe com cuidado.</td><td>Imóveis</td></tr>
+      <tr><td class="num">20,0–22,0 s</td><td>Sem pressa. Sem pressão.</td><td>Frase</td></tr>
+      <tr><td class="num">22,0–26,0 s</td><td><i>(sem legenda: os nomes da equipe ocupam a tela)</i></td><td>Equipe</td></tr>
+      <tr><td class="num">26,0–28,0 s</td><td>Somos a Taigh.</td><td>Claudinha</td></tr>
+      <tr><td class="num">28,0–30,0 s</td><td><i>(a frase já está no cartão final)</i></td><td>Cartão final</td></tr>
+    </table>
+    <h2>Frase mais comprida, no tamanho real</h2>
+    <div class="linha3"><div class="cena"><div class="tela"><img class="fundo" src="telas/aerea.jpg" alt="" style="object-position:62% 50%"><div class="grao"></div>
+      <div class="leg">Curadoria imobiliária em Blumenau e no Litoral de Santa Catarina.</div><div class="zona"><span>área do Instagram</span></div><div class="direita"></div></div>
+      <p>3 linhas, inteira, sem passar da linha do Instagram.</p></div></div>
+  </section>
+
+  <!-- 4. ELEMENTOS -->
+  <section id="elementos">
+    <h2>Cores e elementos da marca</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:#454A38"></div><p><b>Oliva escuro</b><br>#454A38 · fundos</p></div>
+      <div class="sw"><div style="background:#535848"></div><p><b>Oliva médio</b><br>#535848 · luz do fundo</p></div>
+      <div class="sw"><div style="background:#EDDFCC"></div><p><b>Linho</b><br>#EDDFCC · letras e molduras</p></div>
+    </div>
+    <div class="bloco"><ul>
+      <li><b>Letras:</b> Marcellus (parecida com o "TAIGH" do logo) nos títulos, Cormorant nas frases, Inter na legenda (fica legível no celular).</li>
+      <li><b>Logo e brasão:</b> do site (300 px). No vídeo final redesenho em vetor para ficar nítido em 1080p.</li>
+      <li><b>Fotos dos imóveis:</b> do site, pequenas (500 px de altura). Por isso entram <b>em moldura</b>, sem esticar para a tela inteira.</li>
+      <li><b>Equipe:</b> fotos e CRECI do site taigh.com.br/institucional, com o nome conferido foto por foto.</li>
+      <li><b>Uniforme da Claudinha:</b> a linha pequena embaixo de "TAIGH" saiu embaralhada; fica como está (combinado).</li>
+      <li><b>Nada encostando:</b> legenda a 55%, títulos no topo, cartões com margem de 6–9% nas laterais.</li>
+    </ul></div>
+  </section>
+
+  <!-- 5. SOM -->
+  <section id="som">
+    <h2>Som (plano; medido depois de gravar)</h2>
+    <div class="bloco"><ul>
+      <li><b>Voz:</b> a da própria Claudinha nos trechos do Flow (a mesma do começo ao fim), calma, no ritmo "sem pressa". Se ficar lenta, acelero até 1,2× na montagem.</li>
+      <li><b>Música:</b> piano e violão suaves, sem batida forte, <b>12 a 15 dB abaixo da voz</b>, inclusive nas falas baixas.</li>
+      <li><b>Efeitos:</b> só um, bem leve: a chave girando aos 6 s.</li>
+      <li><b>Volume final:</b> −14 LUFS. Antes de montar, eu mando um trecho de 10 s com e sem música e os números medidos.</li>
+      <li><span class="atencao">Falta saber:</span> como teu amigo pronuncia "Taigh" ("Táig", "Tai" ou "Táigui"). É a primeira palavra do vídeo.</li>
+    </ul></div>
+  </section>
+
+  <!-- 6. CUSTO -->
+  <section id="custo">
+    <h2>Custo</h2>
+    <table>
+      <tr><th>Parte</th><th>Como</th><th>Custo</th></tr>
+      <tr><td>Fotos da Claudinha de uniforme</td><td>Nano Banana no Flow (já feitas)</td><td class="num">0 crédito</td></tr>
+      <tr><td><b>Escolhida (02/12):</b> Claudinha falando o roteiro inteiro, 4 trechos (8 + 10 + 10 + 10 s)</td><td>Google Flow, Omni 1.2 Flash 720p, a partir da foto 04 (tu gera). A voz é a do próprio vídeo, igual em todos os trechos</td><td class="num">~114 créditos do Flow</td></tr>
+      <tr><td>Rascunho barato (opcional)</td><td>Os mesmos 4 trechos em 360p, só para ouvir a voz e o "Taigh"</td><td class="num">~38 créditos</td></tr>
+      <tr><td>Movimento nas fotos, cartões e montagem</td><td>HyperFrames, no Mac</td><td class="num">0</td></tr>
+    </table>
+    <p class="sub" style="margin-top:12px">Escolha do Daniel (02/12/2026): <b>vídeo no Flow</b>. Nas telas sem a Claudinha, entra só o áudio dos trechos dela.</p>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.aba));
+    window.scrollTo({ top: 0 });
+  });
+</script>
+</body>
+</html>
