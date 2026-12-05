@@ -12,13 +12,13 @@ atualizado: 2026-12-02
 
 | Peça | Onde está | Data | Situação | Ferramenta |
 |---|---|---|---|---|
-| Reels "Deixa o Claude Code editar seus vídeos": clone do Reels da @larissagomes.ia (`DgFOtpOhgLT`), 8 passos, painel bege em cima e a modelo falando embaixo, Faísca no canto | `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/` (só no Mac); ficha e código em `dmanske/skills-de-video-oficial`; projeto em `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/trabalho/` | 2026-12-02 | **pronta**: v5 (toda de preta, sem música) em `final/ClaudeCode_EditaVideos_FINAL.mp4` (aprovada: "aprovado, pode botar no final"); v3 a v5 em `rascunhos/`; inglês a fazer | HyperFrames; Higgsfield (GPT Image 2.6, Wan 3.0 480p); ElevenLabs (Keren `33B4UnXyTNbgLmdEDh5P`) |
+| Reels "Deixa o Claude Code editar seus vídeos": clone do Reels da @larissagomes.ia (`DgFOtpOhgLT`), 8 passos, painel bege em cima e a modelo falando embaixo, Faísca no canto | `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/` (só no Mac); ficha e código em `dmanske/skills-de-video-publico-oficial`; projeto em `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/trabalho/` | 2026-12-02 | **pronta**: v5 (toda de preta, sem música) em `final/ClaudeCode_EditaVideos_FINAL.mp4` (aprovada: "aprovado, pode botar no final"); v3 a v5 em `rascunhos/`; inglês a fazer | HyperFrames; Higgsfield (GPT Image 2.6, Wan 3.0 480p); ElevenLabs (Keren `33B4UnXyTNbgLmdEDh5P`) |
 
 ## Para amigos (surpresa)
 
 | Peça | Onde está | Data | Situação | Ferramenta |
 |---|---|---|---|---|
-| Reels "Somos a Taigh": apresentação da TAIGH Curadoria Imobiliária (Blumenau e Litoral SC, @taighimoveis), imobiliária de um amigo do Daniel, com a Claudinha de uniforme da Taigh; surpresa, material público do site e do Instagram | `~/Downloads/Estúdio/Taigh Imóveis/2026-12 Reels Somos a Taigh/` (só no Mac); ficha e código em `dmanske/skills-de-video-oficial:docs/videos/taigh-imoveis/2026-12-somos-a-taigh.md` | 2026-12-02 | **pronta**: com música, `final/12_Taigh_SomosATaigh_FINAL.mp4` ("o final vai ser com a música. Tá pronto, aprovado"); sem música em `rascunhos/11_…` | Google Flow (Nano Banana Pro, 0 crédito; Omni 1.2 Flash 720p, 96 créditos); Higgsfield Sonilo Music (2,19 créditos); HyperFrames |
+| Reels "Somos a Taigh": apresentação da TAIGH Curadoria Imobiliária (Blumenau e Litoral SC, @taighimoveis), imobiliária de um amigo do Daniel, com a Claudinha de uniforme da Taigh; surpresa, material público do site e do Instagram | `~/Downloads/Estúdio/Taigh Imóveis/2026-12 Reels Somos a Taigh/` (só no Mac); ficha e código em `dmanske/skills-de-video-publico-oficial:docs/videos/taigh-imoveis/2026-12-somos-a-taigh.md` | 2026-12-02 | **pronta**: com música, `final/12_Taigh_SomosATaigh_FINAL.mp4` ("o final vai ser com a música. Tá pronto, aprovado"); sem música em `rascunhos/11_…` | Google Flow (Nano Banana Pro, 0 crédito; Omni 1.2 Flash 720p, 96 créditos); Higgsfield Sonilo Music (2,19 créditos); HyperFrames |
 
 ## Prompts
 

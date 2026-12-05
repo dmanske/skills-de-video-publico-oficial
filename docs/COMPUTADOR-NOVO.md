@@ -7,7 +7,7 @@ Resumo: **3 passos**. O resto volta sozinho.
 | O quê | Onde você trabalha | Onde fica a cópia | Volta sozinho? |
 | --- | --- | --- | --- |
 | **Vídeos e acervo**: pastas do Estúdio (finais, rascunhos numerados, prévias, referências, `trabalho/` com as peças de cada vídeo) e o `_Acervo` (Claudinha, Faísca, vozes, fotos) | `~/Downloads/Estúdio` (pasta **local**, no seu Mac) | **iCloud Drive/Estúdio**, atualizada sozinha toda vez que o Claude Code abre | ✅ sim, com o passo 2 |
-| **Regras, skills, padrões, fichas, código** | `~/Documents/GitHub/skills-de-video-oficial` e a vault (`segundo-cerebro-oficial`) | GitHub (privado) | ✅ sim, com o passo 2 |
+| **Regras, skills, padrões, fichas, código** | `~/Documents/GitHub/skills-de-video-publico-oficial` e a vault (`segundo-cerebro-oficial`) | GitHub | ✅ sim, com o passo 2 |
 | **Ferramentas** (Claude Code, editonny, HyperFrames, Higgsfield) | instaladas no Mac | não precisam de cópia: são programas | ✅ sim, com o passo 2 |
 | **Senhas e chaves** (Higgsfield, ElevenLabs) | no Mac (`~/.config/...`) | só anotado **onde** ficam, em `ambientes.md` da vault | ❌ manual (passo 3) |
 
@@ -25,11 +25,11 @@ Finder e vazia no fim de cada vídeo (as peças vão para o `trabalho/` do víde
    ```
    Ele instala as regras, as skills e as ferramentas, e o `ajustar-mac.py` (que roda sozinho toda vez que o Claude Code
    abre) **traz o Estúdio do iCloud para `~/Downloads/Estúdio`** e esconde a bancada da editonny.
-   Depois, para ter este repositório: `gh repo clone dmanske/skills-de-video-oficial ~/Documents/GitHub/skills-de-video-oficial`.
+   Depois, para ter este repositório: `gh repo clone dmanske/skills-de-video-publico-oficial ~/Documents/GitHub/skills-de-video-publico-oficial`.
 3. **Entrar de novo nos serviços**: `higgsfield auth login` e colar a chave da ElevenLabs em
    `~/.config/legendagem-ptbr/elevenlabs.env` (onde pegar: `ambientes.md` da vault).
 
-Pronto: abra o Claude Code em `~/Documents/GitHub/skills-de-video-oficial` e peça o vídeo (ver `COMO-PEDIR.md`).
+Pronto: abra o Claude Code em `~/Documents/GitHub/skills-de-video-publico-oficial` e peça o vídeo (ver `COMO-PEDIR.md`).
 
 ## Google Flow (opcional)
 

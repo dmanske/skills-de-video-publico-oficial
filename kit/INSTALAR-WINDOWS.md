@@ -11,7 +11,7 @@ funcionar direto no Windows. Por isso há dois caminhos:
 
 Comece pelo A. Se aparecer alguma linha de erro no resumo (veja a parte "O que deve aparecer"), siga o B.
 
-Antes, confira que você já baixou a pasta `skills-de-video-oficial` e a colocou em **Documentos** (veja o `LEIA-PRIMEIRO.md`,
+Antes, confira que você já baixou a pasta `skills-de-video-publico-oficial` e a colocou em **Documentos** (veja o `LEIA-PRIMEIRO.md`,
 passo 3).
 
 ## Caminho A: direto no Windows
@@ -30,10 +30,10 @@ O PowerShell é uma janela onde você digita ordens para o computador. Ele já v
 Copie a linha, clique com o botão direito dentro da janela para colar e aperte **Enter**:
 
 ```
-cd $HOME\Documents\skills-de-video-oficial
+cd $HOME\Documents\skills-de-video-publico-oficial
 ```
 
-Se a sua pasta tem outro nome (por exemplo `skills-de-video-oficial-main`), troque o nome na linha.
+Se a sua pasta tem outro nome (por exemplo `skills-de-video-publico-oficial-main`), troque o nome na linha.
 
 ### 3. Rodar o instalador
 
@@ -101,8 +101,8 @@ no PowerShell, a não ser quando dito o contrário.
    Se o `gh` não for encontrado, veja https://github.com/cli/cli/blob/trunk/docs/install_linux.md.
 5. Instale o Claude Code: `npm install -g @anthropic-ai/claude-code`
    (confira o jeito oficial em https://docs.claude.com/en/docs/claude-code/setup).
-6. A pasta que você baixou no Windows aparece no Ubuntu em `/mnt/c/Users/<seu usuário>/Documents/skills-de-video-oficial`.
-   Entre nela: `cd /mnt/c/Users/<seu usuário>/Documents/skills-de-video-oficial`
+6. A pasta que você baixou no Windows aparece no Ubuntu em `/mnt/c/Users/<seu usuário>/Documents/skills-de-video-publico-oficial`.
+   Entre nela: `cd /mnt/c/Users/<seu usuário>/Documents/skills-de-video-publico-oficial`
 7. Instale a Higgsfield: `curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh`
 8. Instale as skills:
 

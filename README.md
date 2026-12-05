@@ -8,7 +8,7 @@ recuperar tudo num computador novo.** Esta página explica tudo; os arquivos em 
 
 ## 1. Como pedir um vídeo (num chat novo)
 
-Abra o Claude Code na pasta **`~/Documents/GitHub/skills-de-video-oficial`**. Ele lê este repositório sozinho (o
+Abra o Claude Code na pasta **`~/Documents/GitHub/skills-de-video-publico-oficial`**. Ele lê este repositório sozinho (o
 `CLAUDE.md`) e já sabe quem é a Claudinha, o Faísca, as regras e onde parou. Depois é só pedir. Exemplos para copiar:
 
 **Vídeo no formato de um Reels que você viu:**
@@ -165,7 +165,7 @@ São **3 passos**; o resto volta sozinho.
    ```
    gh repo clone dmanske/segundo-cerebro-oficial ~/Documents/GitHub/segundo-cerebro-oficial
    python3 ~/Documents/GitHub/segundo-cerebro-oficial/Projetos/regras/configurar-mac.py
-   gh repo clone dmanske/skills-de-video-oficial ~/Documents/GitHub/skills-de-video-oficial
+   gh repo clone dmanske/skills-de-video-publico-oficial ~/Documents/GitHub/skills-de-video-publico-oficial
    ```
    Ele instala as regras, as skills e as ferramentas, **traz o Estúdio do iCloud para `~/Downloads/Estúdio`** e esconde
    a bancada.

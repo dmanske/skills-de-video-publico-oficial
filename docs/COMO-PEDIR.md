@@ -1,6 +1,6 @@
 # Como pedir um vídeo novo (num chat novo)
 
-Abra o Claude Code na pasta **`~/Documents/GitHub/skills-de-video-oficial`**. Assim ele já lê o padrão
+Abra o Claude Code na pasta **`~/Documents/GitHub/skills-de-video-publico-oficial`**. Assim ele já lê o padrão
 ([`PADRAO.md`](PADRAO.md)) e o que está em andamento. Depois é só pedir do seu jeito. Exemplos prontos para copiar:
 
 ## Vídeo no formato de um Reels que você viu

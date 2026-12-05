@@ -45,7 +45,7 @@ roteiro próprio. Modelo de IA (camiseta branca no vídeo inteiro), voz da Keren
 480p, 30,75 créditos; boca de 0 a 0,05 s, o trecho final corrigido em 0,28 s), voz da Keren, sem música, efeitos, tela do
 Claude no estilo do app: `final/FaiscaReels_Divulgacao_Misto_FINAL.mp4` (misto) e
 `final/FaiscaReels_Divulgacao_ElaOTempoTodo_FINAL.mp4` (ela o tempo todo). 36 s, −15,5 LUFS. **Corrigidos em 02/12 (rascunhos 17 e 18):** a boca mexia sem voz no fim de cada trecho e não batia com a voz
-(a Higgsfield estica a fala); agora cada cena acaba junto com a voz e o vídeo da boca segue o ritmo da Keren (ver `docs/correcoes/2026-12-02_boca-mexendo-sem-voz.md` do `skills-de-video-oficial`).
+(a Higgsfield estica a fala); agora cada cena acaba junto com a voz e o vídeo da boca segue o ritmo da Keren (ver `docs/correcoes/2026-12-02_boca-mexendo-sem-voz.md` do `skills-de-video-publico-oficial`).
 
 | Pasta | O que é |
 | --- | --- |
@@ -58,7 +58,7 @@ Claude no estilo do app: `final/FaiscaReels_Divulgacao_Misto_FINAL.mp4` (misto) 
 | `previas/comparar-legendas.png` | a legenda do Reels pronto × a do esboço 06 |
 
 Projeto: `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels faisca-reels/_apoio/trabalho/esboco/` (`python3 gerar.py <misto|falando> <A|B|C>`
-e `npx hyperframes@0.10.4 render`). Código e roteiro também em `dmanske/skills-de-video-oficial`,
+e `npx hyperframes@0.10.4 render`). Código e roteiro também em `dmanske/skills-de-video-publico-oficial`,
 `projetos/claude-code-e-ia/2026-12-faisca-reels-divulgacao/`.
 
 Próximo: o repositório público `faisca-reels-oficial` (montado no Mac, esperando 4 decisões do Daniel) com um destes

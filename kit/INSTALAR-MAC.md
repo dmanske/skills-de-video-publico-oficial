@@ -2,7 +2,7 @@
 
 Tempo: uns 20 a 40 minutos, quase todo esperando. Você só cola um comando.
 
-Antes, confira que você já baixou a pasta `skills-de-video-oficial` e a colocou em **Documentos** (veja o `LEIA-PRIMEIRO.md`,
+Antes, confira que você já baixou a pasta `skills-de-video-publico-oficial` e a colocou em **Documentos** (veja o `LEIA-PRIMEIRO.md`,
 passo 3).
 
 ## 1. Abrir o Terminal
@@ -20,10 +20,10 @@ Vai abrir uma janela branca ou preta, com um texto e um cursor piscando. É ali.
 Copie a linha abaixo, cole no Terminal (**Command + V**) e aperte **Enter**:
 
 ```
-cd ~/Documents/skills-de-video-oficial
+cd ~/Documents/skills-de-video-publico-oficial
 ```
 
-Se a sua pasta tem outro nome (por exemplo `skills-de-video-oficial-main`), troque o nome na linha.
+Se a sua pasta tem outro nome (por exemplo `skills-de-video-publico-oficial-main`), troque o nome na linha.
 
 Se aparecer "No such file or directory", a pasta não está em Documentos. Mova ela para lá e tente de novo.
 
@@ -70,7 +70,7 @@ Feche a janela do Terminal e abra de novo (passo 1). Isso faz o Mac "enxergar" o
 
 ## 5. Entrar nas suas contas (só uma vez)
 
-Entre na pasta de novo (`cd ~/Documents/skills-de-video-oficial`) e faça um de cada vez.
+Entre na pasta de novo (`cd ~/Documents/skills-de-video-publico-oficial`) e faça um de cada vez.
 
 **Claude.** Digite `claude` e aperte Enter. Ele abre o navegador para você entrar com a sua conta do Claude.
 Depois volte ao Terminal. Para sair do Claude, digite `/exit` e Enter.

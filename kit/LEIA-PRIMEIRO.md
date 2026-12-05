@@ -27,7 +27,7 @@ Você não precisa saber programar. Precisa seguir os passos abaixo, na ordem.
 | Higgsfield | imagens e vídeos de IA | https://higgsfield.ai |
 | ElevenLabs | voz e música | https://elevenlabs.io |
 
-**Uma conta no GitHub** (grátis) para aceitar o convite do repositório: https://github.com
+Para baixar o kit não precisa de conta no GitHub. O instalador pede para entrar no GitHub só se você quiser receber as atualizações (opcional).
 
 ### Quanto custa, mais ou menos
 
@@ -43,15 +43,12 @@ Dica: comece pelos planos mais baratos. O Claude sempre mostra o custo antes de 
 
 ## 3. Pegar o repositório (a pasta com tudo)
 
-O repositório se chama `dmanske/skills-de-video-oficial` e é privado. Só entra quem for convidada.
+O repositório se chama `dmanske/skills-de-video-publico-oficial` e é público: qualquer pessoa pode baixar, sem convite.
 
-1. Crie a sua conta no GitHub (https://github.com), se ainda não tem.
-2. Passe o seu nome de usuário do GitHub para quem mantém o repositório e peça o convite.
-3. Você vai receber um e-mail do GitHub. Abra e clique em **Accept invitation** (aceitar convite).
-4. Entre no GitHub com a sua conta e abra https://github.com/dmanske/skills-de-video-oficial
-5. Clique no botão verde **Code** e depois em **Download ZIP**.
-6. Abra o arquivo baixado (clique duas vezes). Vai aparecer uma pasta chamada `skills-de-video-oficial-main`.
-7. Mova essa pasta para **Documentos** e, se quiser, troque o nome para `skills-de-video-oficial`.
+1. Abra https://github.com/dmanske/skills-de-video-publico-oficial
+2. Clique no botão verde **Code** e depois em **Download ZIP**.
+3. Abra o arquivo baixado (clique duas vezes). Vai aparecer uma pasta chamada `skills-de-video-publico-oficial-main`.
+4. Mova essa pasta para **Documentos** e troque o nome para `skills-de-video-publico-oficial` (sem o `-main` no fim).
 
 Pronto. Dentro dela existe a pasta `kit`, que é a que vamos usar.
 

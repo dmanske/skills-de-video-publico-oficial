@@ -120,16 +120,16 @@ Segunda forma de gerar vídeo, além da Higgsfield: `github.com/GTAI-1/flow-mcp`
 próprio logado na **conta Google secundária Pro** do Daniel (créditos do plano, não a API). Auditado antes de rodar
 (só Google/Hugging Face/local; não lê cookie). Instalado em `~/flow-mcp`, ligado em `~/.claude.json` (`mcpServers.flow`),
 sessão em `~/.flow-mcp/chrome-profile`. **O Veo cria a própria voz**: a boca já casa, mas não é a voz da Keren. Passo a
-passo, uso e riscos: `dmanske/skills-de-video-oficial:docs/GOOGLE-FLOW.md`.
+passo, uso e riscos: `dmanske/skills-de-video-publico-oficial:docs/GOOGLE-FLOW.md`.
 **Lições do primeiro vídeo inteiro (02/12, Reels faisca-reels terracota):** pessoa falando = **Omni 1.2 Flash 720p** com a foto
 como primeiro quadro e a duração do tamanho da fala (o Veo trocava o rosto no fim e fala ~2 palavras/s); acelerar 1,2–1,3×;
 o **Daniel gera e baixa na tela do Flow** e eu passo prompt + caminho da foto (o flow-mcp baixou vídeos de outro projeto e
 gerou sem a foto); achar os downloads pela fala (Whisper). Para fixar a voz: clone instantâneo na ElevenLabs do áudio do
-próprio vídeo e alinhar a boca com `alinhar_boca.py` (âncoras ≥ 0,5 s). Montagem: `dmanske/skills-de-video-oficial:projetos/claude-code-e-ia/2026-12-faisca-reels-divulgacao/omni/`.
+próprio vídeo e alinhar a boca com `alinhar_boca.py` (âncoras ≥ 0,5 s). Montagem: `dmanske/skills-de-video-publico-oficial:projetos/claude-code-e-ia/2026-12-faisca-reels-divulgacao/omni/`.
 
 ## Computador novo ou formatado
 
-Tutorial completo: `dmanske/skills-de-video-oficial:docs/COMPUTADOR-NOVO.md`. Em resumo: entrar na conta Apple
+Tutorial completo: `dmanske/skills-de-video-publico-oficial:docs/COMPUTADOR-NOVO.md`. Em resumo: entrar na conta Apple
 (iCloud traz a cópia do Estúdio), rodar o `configurar-mac.py` da vault (regras, skills, ferramentas; o `ajustar-mac.py`
 chama o `espelhar-estudio.sh`, que traz o Estúdio do iCloud para `~/Downloads/Estúdio`) e entrar de novo na Higgsfield
 e na ElevenLabs. No dia a dia, o Daniel trabalha na pasta local e o iCloud é a cópia de segurança espelhada sozinha.
@@ -141,7 +141,7 @@ e na ElevenLabs. No dia a dia, o Daniel trabalha na pasta local e o iCloud é a 
 
 ## Lições e armadilhas
 
-- 2026-12-02 (zoeira "Tá tranquilo"): para pôr a **voz de outra pessoa** num vídeo que já fala (Omni, Higgsfield), usar o **trocador de voz da ElevenLabs** (speech-to-speech, `eleven_multilingual_sts_v2`, clone instantâneo de ~1 min de áudio) **sobre a fala do próprio vídeo**: troca só o timbre e mantém o tempo, então a boca continua certa. Clonar e gerar a fala do zero (texto → voz) ficou "horrível" na Claudinha. Trocar só o trecho da fala, para risadas de fundo não virarem a voz da pessoa. Plano Starter: saída `mp3_44100_128` (a de 192 kbps é recusada). Efeitos sonoros curtos (plim, arranhão, grilos, pancada, caneta) saem da mesma conta (`/v1/sound-generation`, ~15 créditos cada). Modelo: `dmanske/skills-de-video-oficial:projetos/zoeira-e-amigos/2026-12-gremio-ta-tranquilo/`.
+- 2026-12-02 (zoeira "Tá tranquilo"): para pôr a **voz de outra pessoa** num vídeo que já fala (Omni, Higgsfield), usar o **trocador de voz da ElevenLabs** (speech-to-speech, `eleven_multilingual_sts_v2`, clone instantâneo de ~1 min de áudio) **sobre a fala do próprio vídeo**: troca só o timbre e mantém o tempo, então a boca continua certa. Clonar e gerar a fala do zero (texto → voz) ficou "horrível" na Claudinha. Trocar só o trecho da fala, para risadas de fundo não virarem a voz da pessoa. Plano Starter: saída `mp3_44100_128` (a de 192 kbps é recusada). Efeitos sonoros curtos (plim, arranhão, grilos, pancada, caneta) saem da mesma conta (`/v1/sound-generation`, ~15 créditos cada). Modelo: `dmanske/skills-de-video-publico-oficial:projetos/zoeira-e-amigos/2026-12-gremio-ta-tranquilo/`.
 - 2026-12-01: o vídeo do Fabiano não mostra endereços; os oficiais foram achados pelo GitHub (OpenFilm só pelo nome exato `openfilm`). Há cópias e "kits" de terceiros com os mesmos nomes: usar só os da tabela.
 - Ferramenta com geração paga (OpenMontage, Herk com Kie.ai/ElevenLabs): chave só no `.env`, custo mostrado antes de gerar.
 - Vídeo pronto vai para `~/Downloads/Estúdio/<Tema>/<AAAA-MM Vídeo>/` (desde 02/12/2026; antes, `docs/divulgacao/` do projeto) e uma linha no `divulgacao.md` da vault, com o prompt usado.

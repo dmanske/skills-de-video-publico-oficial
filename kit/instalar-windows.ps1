@@ -1,7 +1,7 @@
 ﻿# Instalador do kit de vídeos com IA para Windows (PowerShell).
 # ATENÇÃO: este script não foi testado num Windows de verdade. Veja o INSTALAR-WINDOWS.md.
 # Pode ser rodado de novo: só instala o que falta.
-# Uso (na pasta do repositório skills-de-video-oficial):
+# Uso (na pasta do repositório skills-de-video-publico-oficial):
 #   powershell -ExecutionPolicy Bypass -File kit\instalar-windows.ps1
 
 $ErrorActionPreference = "Continue"

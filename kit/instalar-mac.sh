@@ -1,7 +1,7 @@
 #!/bin/bash
 # Instalador do kit de vídeos com IA para Mac.
 # Pode ser rodado de novo quantas vezes quiser: só instala o que falta e atualiza o resto.
-# Uso: bash kit/instalar-mac.sh   (a partir da pasta do repositório skills-de-video-oficial)
+# Uso: bash kit/instalar-mac.sh   (a partir da pasta do repositório skills-de-video-publico-oficial)
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"
@@ -180,12 +180,12 @@ confere_skill() { # $1 nome da skill, $2 o que fazer
 confere_skill editonny "Rode: cd ~/.local/share/videos-kit/editonny && python3 install.py --target both"
 confere_skill hyperframes "Rode: npx --yes skills add heygen-com/hyperframes -g -y -a claude-code -s '*'"
 confere_skill higgsfield-generate "Rode: npx --yes skills add higgsfield-ai/skills -g -y -a claude-code -s '*'"
-confere_skill reels-clone "Rode este instalador de novo, dentro da pasta skills-de-video-oficial"
+confere_skill reels-clone "Rode este instalador de novo, dentro da pasta skills-de-video-publico-oficial"
 
 if grep -qsF "regras-video.md" "$CLAUDE_DIR/CLAUDE.md" && [ -f "$CLAUDE_DIR/regras-video.md" ]; then
   ok "regras de vídeo ligadas ao Claude"
 else
-  erro "regras de vídeo" "Rode este instalador de novo, dentro da pasta skills-de-video-oficial"
+  erro "regras de vídeo" "Rode este instalador de novo, dentro da pasta skills-de-video-publico-oficial"
 fi
 if [ -d "$HOME/Downloads/Estúdio/_Acervo/Pessoas" ] && [ -d "$HOME/Downloads/Estúdio/_Acervo/Modelos IA" ] && [ -d "$HOME/Downloads/Estúdio/_Acervo/Mascotes" ]; then
   ok "pastas do Estúdio"

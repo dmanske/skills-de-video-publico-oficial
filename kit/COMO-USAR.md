@@ -8,10 +8,10 @@ Este guia mostra como fazer um vídeo, passo a passo. Leia uma vez inteiro e dep
 2. Entre na pasta de trabalho. Copie, cole e aperte Enter:
 
    ```
-   cd ~/Documents/skills-de-video-oficial
+   cd ~/Documents/skills-de-video-publico-oficial
    ```
 
-   No Windows, use `cd $HOME\Documents\skills-de-video-oficial`.
+   No Windows, use `cd $HOME\Documents\skills-de-video-publico-oficial`.
 3. Digite `claude` e aperte Enter.
 4. Espere aparecer uma caixa para você escrever. Agora é só conversar, como numa mensagem de WhatsApp.
 
@@ -96,10 +96,10 @@ Quando houver novidade, você pode baixar o ZIP de novo (veja o `LEIA-PRIMEIRO.m
 
 ```
 gh auth login
-gh repo clone dmanske/skills-de-video-oficial ~/Documents/skills-de-video-oficial-git
+gh repo clone dmanske/skills-de-video-publico-oficial ~/Documents/skills-de-video-publico-oficial-git
 ```
 
-Depois, para pegar novidades: `cd ~/Documents/skills-de-video-oficial-git && git pull`, e rode o instalador de novo
+Depois, para pegar novidades: `cd ~/Documents/skills-de-video-publico-oficial-git && git pull`, e rode o instalador de novo
 (`bash kit/instalar-mac.sh` no Mac).
 
 ## 8. Problemas comuns
