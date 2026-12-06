@@ -4,7 +4,7 @@ Reels (~36–45 s) para divulgar a skill pública **faisca-reels**: copiar o *fo
 roteiro próprio. Modelo de IA (camiseta branca no vídeo inteiro), voz da Keren, Faísca no canto, sem música, com
 "whoosh" nas trocas e "plim" nos ✓.
 
-**Pasta no Estúdio (desde 02/12/2026, uma pasta por versão):** `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels faisca-reels/`
+**Pasta no Estúdio (desde 02/12/2026, uma pasta por versão):** `~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels faisca-reels/`
 (antes "2026-12 Reels divulgação da skill"). O `LEIA-ME.md` de lá tem a tabela de versões.
 
 | Pasta | Final | Situação |
@@ -57,7 +57,7 @@ Claude no estilo do app: `final/FaiscaReels_Divulgacao_Misto_FINAL.mp4` (misto) 
 | `previas/tela-do-claude/` | as 3 opções de como mostrar o Claude trabalhando (escolhida a 3, app do Claude) |
 | `previas/comparar-legendas.png` | a legenda do Reels pronto × a do esboço 06 |
 
-Projeto: `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels faisca-reels/_apoio/trabalho/esboco/` (`python3 gerar.py <misto|falando> <A|B|C>`
+Projeto: `~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels faisca-reels/Bastidores/Projeto Técnico/trabalho/esboco/` (`python3 gerar.py <misto|falando> <A|B|C>`
 e `npx hyperframes@0.10.4 render`). Código e roteiro também em `dmanske/skills-de-video-publico-oficial`,
 `projetos/claude-code-e-ia/2026-12-faisca-reels-divulgacao/`.
 

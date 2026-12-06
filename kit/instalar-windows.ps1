@@ -121,12 +121,12 @@ if (Test-Path $RegrasKit) {
         Write-Host "o CLAUDE.md já importa as regras de vídeo"
     }
 }
-$Acervo = Join-Path $Casa "Downloads\Estúdio\_Acervo"
-foreach ($p in @("Pessoas", "Modelos IA", "Mascotes")) {
+$Acervo = Join-Path $Casa "Downloads\Estúdio\Acervo"
+foreach ($p in @("Pessoas", "Apresentadores IA", "Mascotes")) {
     New-Item -ItemType Directory -Force -Path (Join-Path $Acervo $p) | Out-Null
 }
 New-Item -ItemType Directory -Force -Path (Join-Path $Casa ".config\videos") | Out-Null
-Write-Host "pastas prontas: Downloads\Estúdio\_Acervo e .config\videos"
+Write-Host "pastas prontas: Downloads\Estúdio\Acervo e .config\videos"
 
 # ---------------------------------------------------------------- conferência
 Titulo "7/7 Conferência"

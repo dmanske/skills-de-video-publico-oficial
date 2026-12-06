@@ -133,7 +133,7 @@ ficha da personagem ou no padrão, e nenhum chat pergunta de novo, até você di
 pergunta) e o **formato** (misto ou ela o tempo todo, porque muda o custo) são perguntados a cada vídeo, e só se o
 pedido não disser; dito o formato, sai **só aquele** (e dá para deixar um formato definitivo).
 
-Cada uma tem uma ficha no acervo (`~/Downloads/Estúdio/_Acervo/Modelos IA/<Nome>/FICHA.md`). **Para criar uma
+Cada uma tem uma ficha no acervo (`~/Downloads/Estúdio/Acervo/Apresentadores IA/<Nome>/FICHA.md`). **Para criar uma
 personagem nova**, o Claude mostra 4 rostos numerados (você gera no ChatGPT com os prompts dele, de graça, ou ele gera
 na Higgsfield), 2 ou 3 roupas, 3 ou 4 vozes para ouvir, você escolhe o nome, e ele registra tudo.
 Detalhe: [`docs/PERSONAGENS.md`](docs/PERSONAGENS.md).
@@ -144,16 +144,13 @@ Detalhe: [`docs/PERSONAGENS.md`](docs/PERSONAGENS.md).
 
 ```
 ~/Downloads/Estúdio/                     ← os vídeos (pasta local; cópia no iCloud Drive, atualizada sozinha)
-├── _Acervo/                             ← o que se reaproveita: Claudinha, Neto, Faísca, urubu, vozes, fotos
-├── Claude Code e IA/
-│   └── 2026-12 Reels faisca-reels/      ← vídeo com várias versões: uma pasta por versão
-│       ├── LEIA-ME.md                   ← tabela: versão · arquivo para ver · situação · próximo número
-│       ├── 1 Branca - voz Keren/        ← "FINAL …mp4" em cima + rascunhos/
-│       ├── 3 Terracota - voz dela/      ← "FINAL Terracota.mp4" + trechos/ (T1…T7) + testes/
-│       └── _apoio/                      ← prévias e código (você não precisa abrir)
-│   (vídeo de uma versão só: final/, rascunhos/, previas/, referencia/, material/, trabalho/)
+├── Acervo/                             ← o que se reaproveita: Claudinha, Neto, Faísca, urubu, vozes, fotos
+├── Manda pro Claude/                   ← uma pasta por marca: Marca/, Vídeos/, Redes Sociais/, Imagens/, Documentação/
+│   └── Vídeos/Reels Skills de vídeo/
+│       ├── Reels Skills de vídeo - Final.mp4   ← só o final na frente
+│       └── Bastidores/                  ← Versões/ (V01…, Prévias/), Materiais/, Divulgação/, Projeto Técnico/, Documentação/
 ├── Caravanas Neto Tours/…
-└── Zoeira e Amigos/…
+└── Zoeira e Amigos/…                   ← tema de um tipo só: os trabalhos direto na marca
 ```
 
 | O quê | Onde |

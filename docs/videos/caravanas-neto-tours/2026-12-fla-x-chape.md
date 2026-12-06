@@ -19,7 +19,7 @@ do trajeto, cenas de IA e cartão final com o WhatsApp.
 
 ## Onde está o projeto de trabalho
 
-`~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/` (projetos HyperFrames editáveis: `project/reels-v8-A/` para a v9,
+`~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/` (projetos HyperFrames editáveis: `project/reels-v8-A/` para a v9,
 `project/reels-v7/`, `project/reels-v5/`). Os prompts usados estão em `Projetos/gofans-oficial/divulgacao.md` da vault.
 
 ## Antes de publicar

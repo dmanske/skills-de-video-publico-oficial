@@ -30,7 +30,7 @@ Nada que gaste crédito antes do ok.
 ## 3. Pessoa e mascote
 
 - **A personagem é a Claudinha**: o rosto da modelo de IA com a voz da Keren. Ficha em
-  `~/Downloads/Estúdio/_Acervo/Modelos IA/Claudinha/FICHA.md`. Tem camiseta branca e preta: **sempre perguntar qual** (vale para toda personagem com mais de uma roupa).
+  `~/Downloads/Estúdio/Acervo/Apresentadores IA/Claudinha/FICHA.md`. Tem camiseta branca e preta: **sempre perguntar qual** (vale para toda personagem com mais de uma roupa).
 
 - **Mesma roupa no vídeo inteiro.** Intercalar camiseta preta e branca foi um "erro grave" (v3 do Reels do Claude
   Code); refeito de preta.
@@ -54,27 +54,28 @@ Nada que gaste crédito antes do ok.
 
 ```
 ~/Downloads/Estúdio/   (local; cópia no iCloud Drive/Estúdio, espelhada sozinha; ver COMPUTADOR-NOVO.md)
-├── _Acervo/                     ← o que se reaproveita
+├── Acervo/                     ← o que se reaproveita
 │   ├── Pessoas/<nome>/          ← fotos, vídeos e vozes de pessoas reais (com autorização)
-│   ├── Modelos IA/<nome>/       ← pessoas geradas por IA
+│   ├── Apresentadores IA/<nome>/ ← pessoas geradas por IA
 │   ├── Mascotes/
 │   └── Referências Instagram    → atalho para ~/Downloads/Instagram
-└── <Tema>/<AAAA-MM Nome do vídeo>/
-    ├── LEIA-ME.md               ← o que é, qual é o final, onde está o projeto
-    ├── final/                   ← só o que vai ser postado
-    ├── rascunhos/               ← todas as versões renderizadas, em ordem
-    ├── previas/                 ← as páginas de prévia
-    ├── referencia/              ← o exemplo; no clone, o vídeo original
-    ├── material/                ← fotos e peças usadas (se houver)
-    └── trabalho/                ← as peças para refazer ou mudar o vídeo (falas da IA, áudios, código)
+└── <Marca>/                     ← Marca/, Vídeos/, Redes Sociais/, Imagens/, Materiais Reutilizáveis/, Documentação/
+    └── Vídeos/<Nome do vídeo>/
+        ├── <Nome do vídeo> - Final.mp4  ← só o que vai ser postado (na frente, sozinho)
+        └── Bastidores/
+            ├── Versões/          ← todas as versões renderizadas (V01, V02…) e Prévias/
+            ├── Materiais/        ← fotos e peças usadas; Referências/ (no clone, o vídeo original)
+            ├── Divulgação/       ← thumb, legenda, texto do post
+            ├── Projeto Técnico/  ← as peças para refazer ou mudar o vídeo (falas da IA, áudios, código)
+            └── Documentação/     ← Leia-me.md (o que é, qual é o final), COMO-FOI-FEITO, ficha
 ```
 
 ## 6. Nome dos arquivos
 
-- **Sempre começa por um número de referência** em ordem dentro da pasta do vídeo (`01_`, `02_`…), para dizer
+- **Sempre começa por um número de referência** em ordem dentro do trabalho (`V01`, `V02`…), para dizer
   "gostei do 06" sem confusão; ao mostrar opções, citar o número.
-- Depois: `<Projeto>_<Vídeo>_<OQueMuda>.mp4`, ex.: `NetoTours_FlaxChape_v07_Apresentadora.mp4`.
-- Aprovado (em `final/`): `<Projeto>_<Vídeo>_FINAL.mp4`.
+- Versões (em `Bastidores/Versões/`): `V07 - Apresentadora.mp4`; com versão interna: `V08 - Painel e apresentadora (versão 5).mp4`.
+- Aprovado (na frente): `<Nome do vídeo> - Final.mp4`; post com várias imagens: `<Nome> - 1.jpg`, `- 2.jpg`… ou `- Capa.jpg`.
 - Referência: `Referencia_<perfil>_<código>.mp4`.
 
 ## 7. Neste repositório

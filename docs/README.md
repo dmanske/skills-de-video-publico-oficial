@@ -7,7 +7,7 @@
 - [PADRAO.md](PADRAO.md): como todo vídeo é feito (conferência, som, qualidade, pastas, nomes).
 - [SKILLS.md](SKILLS.md): skills, regras e serviços (cópias em `../skills/` e `regras/`).
 - [../kit/LEIA-PRIMEIRO.md](../kit/LEIA-PRIMEIRO.md): kit para instalar em outro computador (guia leigo, instaladores Mac e Windows, regras só de vídeo, `reels-clone` adaptada). Testado só a sintaxe: falta testar num computador real.
-- [ACERVO.md](ACERVO.md): o que tem em `~/Downloads/Estúdio/_Acervo/` (pessoas, modelos de IA, vozes, mascotes).
+- [ACERVO.md](ACERVO.md): o que tem em `~/Downloads/Estúdio/Acervo/` (pessoas, modelos de IA, vozes, mascotes).
 
 ## Vídeos
 

@@ -98,8 +98,8 @@ para baixar as atualizações do repositório depois.
 
 ## 6. Onde ficam os vídeos
 
-O instalador criou a pasta `Downloads/Estúdio/_Acervo` com três pastas dentro: `Pessoas`, `Modelos IA` e `Mascotes`.
-Os vídeos prontos vão para `Downloads/Estúdio/<Tema>/<Ano-mês Nome do vídeo>/`.
+O instalador criou a pasta `Downloads/Estúdio/Acervo` com três pastas dentro: `Pessoas`, `Apresentadores IA` e `Mascotes`.
+Os vídeos prontos vão para `Downloads/Estúdio/<Marca>/Vídeos/<Nome do vídeo>/` (o final na frente, o resto em `Bastidores/`).
 
 ## Se você quiser instalar à mão
 
@@ -115,7 +115,7 @@ Para quem prefere ver cada passo. O instalador faz tudo isto:
 7. Copia as pastas de `kit/skills/` para `~/.claude/skills/`
 8. Copia `kit/CLAUDE-video.md` para `~/.claude/regras-video.md` e põe a linha `@~/.claude/regras-video.md` no seu
    `~/.claude/CLAUDE.md` (cria o arquivo se não existir; se já existir, não apaga nada).
-9. Cria as pastas `~/Downloads/Estúdio/_Acervo/{Pessoas,Modelos IA,Mascotes}`.
+9. Cria as pastas `~/Downloads/Estúdio/Acervo/{Pessoas,Apresentadores IA,Mascotes}`.
 
 ## Problemas comuns
 

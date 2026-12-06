@@ -23,7 +23,7 @@ Guia de qual formato usar em cada pedido: `Referências/solucoes/edicao-de-video
 
 Aprovada pelo Daniel em 01/12/2026 ("aprovado comita e encerra"). É o v7 com o personagem e a voz trocados; roteiro,
 cenas, mapa, trilha e cartões iguais. 29,5 s, 1080×1920, 30 fps, −13,8 LUFS, pico −4,8 dBTP. Projeto editável:
-`~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v8-A/` (geração em `project/v8-neto/`).
+`~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v8-A/` (geração em `project/v8-neto/`).
 
 - **Personagem:** o Neto em 3D (imagem enviada pelo Daniel, fundo cinza). Colar a foto recortada por cima do v7 não
   serviu: a moça aparecia atrás dele e a pose era sempre a mesma. As 5 cenas foram refeitas no GPT Image 2.6, cada
@@ -45,7 +45,7 @@ cenas, mapa, trilha e cartões iguais. 29,5 s, 1080×1920, 30 fps, −13,8 LUFS,
 
 Aprovada pelo Daniel em 01/12/2026 ("aprovado, salva e encerra"). 29,5 s, 1080×1920, 30 fps, −13,6 LUFS, pico
 −1,0 dBTP. Estilo do Reels do @tiagolemosx: painel escuro com cartões e destaque laranja em cima, apresentadora num quadro
-arredondado embaixo, e momentos em tela cheia. Sem GoFans. Projeto: `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v7/`.
+arredondado embaixo, e momentos em tela cheia. Sem GoFans. Projeto: `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v7/`.
 
 - **Apresentadora:** gerada pelo Daniel no Gemini (não é pessoa real), em 5 fotos (Maracanã, de frente, porta do
   ônibus, fundo verde, Sede Gávea). Cada foto virou vídeo dela falando no Wan 3.0 (Higgsfield, 1080p), com a voz
@@ -64,7 +64,7 @@ arredondado embaixo, e momentos em tela cheia. Sem GoFans. Projeto: `~/Downloads
 
 Aprovada pelo Daniel em 01/12/2026 com a condição "se ficar bom desse jeito, pra mim tá com urubu, aprovado".
 26,5 s, 1080×1920, 30 fps, −14,2 LUFS, pico −1,1 dBTP. Projeto editável:
-`~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v5/` (a versão sem urubu fica em `reels-v5-sem/`).
+`~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v5/` (a versão sem urubu fica em `reels-v5-sem/`).
 
 - **Cenas (estilo "cinema em movimento"):**
   1. Maracanã lotado em vídeo de IA, com escudos e "Quarta · 2/12 · 21h30"
@@ -88,8 +88,8 @@ Reels vertical (9:16, 1080×1920, 30 fps, 25,5 s) de divulgação da caravana da
 Brasileirão no Maracanã, com chamada para o GoFans. Aprovado pelo Daniel em 01/12/2026 ("ficou show de bola").
 
 - **Arquivo:** `reels-fla-chape-v002-final.mp4`. O git ignora `*.mp4` (`.gitignore`), então o vídeo fica só neste
-  Mac. Cópia de trabalho e versão 1 em `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/exports/`.
-- **Projeto editável (HyperFrames):** `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v2/`.
+  Mac. Cópia de trabalho e versão 1 em `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/exports/`.
+- **Projeto editável (HyperFrames):** `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v2/`.
 - **Como foi feito:** animação no HyperFrames. Roteiro tirado da fala do Daniel (`IMG_3641.MOV`) e corrigido pela
   pesquisa: o jogo é **quarta, 2/12, às 21h30**, e não dia 3.
 

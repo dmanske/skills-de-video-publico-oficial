@@ -24,17 +24,17 @@ Quando alguém escrever algo como "instala o repositório dmanske/skills-de-vide
 
 | O Daniel diz | É |
 | --- | --- |
-| **"a Claudinha"** (ou "a modelo", "a Keren", "a Karen") | **a nossa personagem**: a apresentadora gerada por IA (cabelo preto longo, colar dourado, cadeira gamer) **com a voz da Keren**. Ficha completa em `~/Downloads/Estúdio/_Acervo/Modelos IA/Claudinha/FICHA.md` (fotos, voz, como fazer ela falar). Roupas: camiseta branca (`Claudinha_Branca_Base.jpg`) e preta (`Claudinha_Preta_Base.jpg`): **sempre perguntar qual** (vale para toda personagem com mais de uma roupa); mesma roupa no vídeo inteiro |
+| **"a Claudinha"** (ou "a modelo", "a Keren", "a Karen") | **a nossa personagem**: a apresentadora gerada por IA (cabelo preto longo, colar dourado, cadeira gamer) **com a voz da Keren**. Ficha completa em `~/Downloads/Estúdio/Acervo/Apresentadores IA/Claudinha/FICHA.md` (fotos, voz, como fazer ela falar). Roupas: camiseta branca (`Claudinha_Branca_Base.jpg`) e preta (`Claudinha_Preta_Base.jpg`): **sempre perguntar qual** (vale para toda personagem com mais de uma roupa); mesma roupa no vídeo inteiro |
 | "Keren" sozinha | o nome da **voz** da Claudinha na ElevenLabs: id `33B4UnXyTNbgLmdEDh5P`, `eleven_multilingual_v2`, estabilidade 0,5, semelhança 0,8, estilo 0,15, velocidade 1,1. Chave em `~/.config/legendagem-ptbr/elevenlabs.env` (nunca mostrar) |
-| **"o Faísca"** | o mascote (estrelinha laranja de raios com perninhas), `~/Downloads/Estúdio/_Acervo/Mascotes/Faisca.svg`. Só em vídeo sobre o Claude ou tutorial de IA; sempre ao lado da legenda, com a legenda centralizada à esquerda dele |
+| **"o Faísca"** | o mascote (estrelinha laranja de raios com perninhas), `~/Downloads/Estúdio/Acervo/Mascotes/Faisca.svg`. Só em vídeo sobre o Claude ou tutorial de IA; sempre ao lado da legenda, com a legenda centralizada à esquerda dele |
 | **"o Neto"** | dono da Neto Tours (caravanas do Flamengo); personagem 3D e voz clonada (com autorização), só nos vídeos da Neto Tours |
 | **"a minha skill de legenda"** | a skill **`legendagem-ptbr`** (repositório próprio `dmanske/legendagem-ptbr`): cria, traduz, revisa e sincroniza legendas SRT em português (filmes, séries, clipes, entrevistas), sem SDH |
 | **"a skill de Reels" / "faisca-reels"** | `reels-clone` (uso do Daniel) e a versão pública `faisca-reels` (copia o formato de um Reels, roteiro próprio) |
-| **"o Reels pronto" / "o do Claude Code"** | `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/final/ClaudeCode_EditaVideos_FINAL.mp4`: o modelo de visual (bege, painel em cima, modelo embaixo, legenda no bege) |
-| **"o Estúdio"** | `~/Downloads/Estúdio` (pasta **local**; cópia de segurança no **iCloud Drive/Estúdio**, espelhada sozinha): `<Tema>/<AAAA-MM Vídeo>/` (final, rascunhos numerados, prévias, referência, material e **`trabalho/`** com as peças do vídeo) e `_Acervo/` |
+| **"o Reels pronto" / "o do Claude Code"** | `~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels Claude Code edita vídeos/Reels Claude Code edita vídeos - Final.mp4`: o modelo de visual (bege, painel em cima, modelo embaixo, legenda no bege) |
+| **"o Estúdio"** | `~/Downloads/Estúdio` (pasta **local**; cópia de segurança no **iCloud Drive/Estúdio**, espelhada sozinha): `<Tema>/<AAAA-MM Vídeo>/` (final, rascunhos numerados, prévias, referência, material e **`trabalho/`** com as peças do vídeo) e `Acervo/` |
 
 **Personagem nova** ("quero criar uma personagem"): seguir `docs/PERSONAGENS.md` (rosto em 4 opções numeradas, roupa padrão,
-voz em 3–4 amostras, nome, teste curto opcional, ficha no `_Acervo`). As que já existem estão lá também.
+voz em 3–4 amostras, nome, teste curto opcional, ficha no `Acervo`). As que já existem estão lá também.
 
 ## Skills para cada pedido
 

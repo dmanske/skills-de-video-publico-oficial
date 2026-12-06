@@ -35,5 +35,5 @@ pico −1,8; boca com atraso de 0 a 0,05 s; fala inteira conferida pela transcri
 
 ## Onde está o projeto de trabalho
 
-`~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/trabalho/`. O `LEIA-ME.md` de lá tem o passo a passo, as vozes e os custos.
+`~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels Claude Code edita vídeos/Bastidores/Projeto Técnico/`. O `LEIA-ME.md` de lá tem o passo a passo, as vozes e os custos.
 A v4 fica em `04-versoes/v4-faisca/projeto/` e a v5 em `04-versoes/v5-preta/projeto/` (trechos novos em `04-versoes/v4-faisca/gerar-preta/`). Os prompts estão em `Referências/divulgacao-avulsa.md` da vault.

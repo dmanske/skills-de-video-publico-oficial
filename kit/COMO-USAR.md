@@ -87,7 +87,7 @@ Para ver quantos créditos você tem: peça `Quantos créditos eu tenho na Higgs
 
 - Vídeos prontos: `Downloads/Estúdio/<Tema>/<Ano-mês Nome do vídeo>/final/`
 - Versões de teste: na pasta `rascunhos/` do mesmo vídeo.
-- Fotos de modelos de IA, pessoas e mascotes que você quer reaproveitar: `Downloads/Estúdio/_Acervo/`
+- Fotos de modelos de IA, pessoas e mascotes que você quer reaproveitar: `Downloads/Estúdio/Acervo/`
 - Projetos de trabalho (arquivos grandes): `Downloads/editonny/`
 
 ## 7. Atualizar o kit (opcional)

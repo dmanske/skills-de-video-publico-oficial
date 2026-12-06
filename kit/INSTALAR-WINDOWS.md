@@ -116,7 +116,7 @@ no PowerShell, a não ser quando dito o contrário.
    cp -R kit/skills/. ~/.claude/skills/
    cp kit/CLAUDE-video.md ~/.claude/regras-video.md
    echo '@~/.claude/regras-video.md' >> ~/.claude/CLAUDE.md
-   mkdir -p ~/Downloads/Estúdio/_Acervo/Pessoas "$HOME/Downloads/Estúdio/_Acervo/Modelos IA" ~/Downloads/Estúdio/_Acervo/Mascotes
+   mkdir -p ~/Downloads/Estúdio/Acervo/Pessoas "$HOME/Downloads/Estúdio/Acervo/Apresentadores IA" ~/Downloads/Estúdio/Acervo/Mascotes
    bash kit/guardar-chave-elevenlabs.sh
    ```
 

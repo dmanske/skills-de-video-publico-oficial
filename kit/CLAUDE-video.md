@@ -70,17 +70,20 @@ O molde está na skill `reels-clone` (`modelos/conferencia/`).
 
 ```
 ~/Downloads/Estúdio/
-├── _Acervo/                    ← o que se reaproveita
-│   ├── Pessoas/<nome>/         ← fotos, vídeos e vozes de pessoas reais (com autorização)
-│   ├── Modelos IA/<nome>/      ← pessoas geradas por IA
-│   └── Mascotes/
-└── <Tema>/<AAAA-MM Nome do vídeo>/
-    ├── LEIA-ME.md              ← o que é, qual é o final, onde está o projeto
-    ├── final/                  ← só o que vai ser postado
-    ├── rascunhos/              ← todas as versões renderizadas, em ordem
-    ├── previas/                ← as páginas de prévia
-    ├── referencia/             ← o exemplo; no clone, o vídeo original
-    └── material/               ← fotos e peças usadas
+├── Acervo/                     ← o que se reaproveita
+│   ├── Pessoas/<nome>/          ← fotos, vídeos e vozes de pessoas reais (com autorização)
+│   ├── Apresentadores IA/<nome>/ ← pessoas geradas por IA
+│   ├── Mascotes/
+│   └── Referências Instagram    → atalho para ~/Downloads/Instagram
+└── <Marca>/                     ← Marca/, Vídeos/, Redes Sociais/, Imagens/, Materiais Reutilizáveis/, Documentação/
+    └── Vídeos/<Nome do vídeo>/
+        ├── <Nome do vídeo> - Final.mp4  ← só o que vai ser postado (na frente, sozinho)
+        └── Bastidores/
+            ├── Versões/          ← todas as versões renderizadas (V01, V02…) e Prévias/
+            ├── Materiais/        ← fotos e peças usadas; Referências/ (no clone, o vídeo original)
+            ├── Divulgação/       ← thumb, legenda, texto do post
+            ├── Projeto Técnico/  ← as peças para refazer ou mudar o vídeo (falas da IA, áudios, código)
+            └── Documentação/     ← Leia-me.md (o que é, qual é o final), COMO-FOI-FEITO, ficha
 ```
 
 Nomes dos arquivos:

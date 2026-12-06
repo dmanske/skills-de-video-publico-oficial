@@ -1,7 +1,7 @@
 # Código do Reels "Somos a Taigh"
 
 Projeto HyperFrames (telas, legenda, voz) e o script que fecha o som. Vídeos, fotos, voz e música não vêm junto (ficam no
-Mac, em `~/Downloads/Estúdio/Taigh Imóveis/2026-12 Reels Somos a Taigh/`). Para renderizar de novo, copiar esta pasta
+Mac, em `~/Downloads/Estúdio/Taigh Imóveis/Vídeos/Reels Somos a Taigh/`). Para renderizar de novo, copiar esta pasta
 para `trabalho/project/reels/` de lá, que já tem `assets/`.
 
 - `index.html` + `compositions/`: as cenas (brasão, aérea, imóveis, frase, equipe, cartão final) e a legenda.

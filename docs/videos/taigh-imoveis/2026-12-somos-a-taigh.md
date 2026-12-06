@@ -7,7 +7,7 @@ da Taigh, nas cores da marca. **Surpresa:** nada foi pedido a eles; todo o mater
 **Situação:** pronto. Aprovado pelo Daniel em 02/12/2026, **com música** ("o final vai ser com a música. Tá pronto,
 aprovado").
 
-## O que tem em cada pasta (`~/Downloads/Estúdio/Taigh Imóveis/2026-12 Reels Somos a Taigh/`)
+## O que tem em cada pasta (`~/Downloads/Estúdio/Taigh Imóveis/Vídeos/Reels Somos a Taigh/`)
 
 | Pasta | O que é |
 | --- | --- |
@@ -24,7 +24,7 @@ aprovado").
   (parecido com o do logo), frases em EB Garamond, legenda em Inter. Logo em 901 px (imagem de compartilhamento do site),
   pintado de linho.
 - **Claudinha de uniforme:** Nano Banana Pro no Flow (0 crédito), com 3 referências: o **recorte só do rosto**
-  (`_Acervo/Modelos IA/Claudinha/referencia-rosto/01_…`), o peito da polo da equipe (`02_Uniforme_Taigh_Polo.jpg`) e o
+  (`Acervo/Apresentadores IA/Claudinha/referencia-rosto/01_…`), o peito da polo da equipe (`02_Uniforme_Taigh_Polo.jpg`) e o
   logo. A foto inteira dela como referência fez a IA copiar a cadeira gamer; o Daniel parou ("não combina com nada com o
   mundo corporativo"). Ela fica em pé, mostrando o ambiente. A linha pequena embaixo de "TAIGH" na camisa sai embaralhada
   (o Daniel: "pode ignorar").

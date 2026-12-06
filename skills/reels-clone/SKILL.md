@@ -7,7 +7,7 @@ description: Clona um Reels de referência do Instagram (outra pessoa ou perfil)
 
 Escreva em português do Brasil, curto, sem termo técnico. Valem as regras gerais de vídeo (transcrever antes; prévia
 antes de gastar crédito) e a skill `hyperframes` para montar. Caso feito e aprovado: Reels "Deixa o Claude Code editar
-seus vídeos" (clone da @larissagomes.ia, 01/12/2026), tudo em `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/trabalho/`
+seus vídeos" (clone da @larissagomes.ia, 01/12/2026), tudo em `~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels Claude Code edita vídeos/Bastidores/Projeto Técnico/`
 (`LEIA-ME.md`); índice e prompts em `Referências/divulgacao-avulsa.md` da vault. Moldes em `modelos/` desta pasta.
 
 - **A boca não pode mexer sem voz:** a Higgsfield recebe cada fala completada com silêncio até segundo inteiro e, nesse

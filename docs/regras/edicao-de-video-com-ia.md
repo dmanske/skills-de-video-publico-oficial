@@ -18,7 +18,7 @@ Fazer e editar vídeo de divulgação (Reels, anúncio, aula, vídeo do produto)
 | (todos, global) | `editonny` 1.1.0 instalada e atualizada sozinha em todo Mac (`atualizar-editonny.sh`); por baixo usa o HyperFrames 0.8.179 | 2026-12-01 | `Projetos/regras/atualizar-editonny.sh` | em uso |
 | (todos, global) | Skills do HyperFrames (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `slideshow`) e a skill `openfilm`, pelo `npx skills` (os outros Macs instalam sozinhos) | 2026-12-01 | `Projetos/regras/skills/skill-lock.json` | instalado |
 | MacBook Air | App **OpenFilm 0.5.2** em Aplicativos (GitHub `openfilm/openfilm`, resumo SHA-256 igual ao publicado, assinado e aprovado pela Apple). Outros Macs: baixar `OpenFilm-arm64.dmg` (Apple) ou `OpenFilm-x64.dmg` (Intel) das versões do GitHub | 2026-12-01 | `/Applications/OpenFilm.app` | instalado |
-| GoFans Oficial | Reels de caravana completo: narração (ElevenLabs), mascote falando (Higgsfield Wan 3.0), cenas em vídeo de IA, mapa de satélite animado, legenda palavra por palavra, prévia de todas as telas antes de montar | 2026-12-01 | `dmanske/gofans-oficial:docs/divulgacao/reels-fla-chape-2026-12/README.md` e `docs/design/opcoes-reels-caravana/` (prévias); projeto HyperFrames em `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v5/` | em uso |
+| GoFans Oficial | Reels de caravana completo: narração (ElevenLabs), mascote falando (Higgsfield Wan 3.0), cenas em vídeo de IA, mapa de satélite animado, legenda palavra por palavra, prévia de todas as telas antes de montar | 2026-12-01 | `dmanske/gofans-oficial:docs/divulgacao/reels-fla-chape-2026-12/README.md` e `docs/design/opcoes-reels-caravana/` (prévias); projeto HyperFrames em `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v5/` | em uso |
 | MacBook Air | **Herk Edit Kit** (`10511e5`, 11 de 11 testes ok) e **OpenMontage** (`2e003e6`, Python 3.10 próprio em `.venv`, voz offline Piper; 36 de 164 ferramentas prontas sem chave, o resto pede chave de serviço pago) em `~/Documents/Video-IA/`, instalados pelo Daniel com o bloco do Claude (a trava de segurança barrou o Claude). Outros Macs: mesmo bloco (`git clone --depth 1` + `npm ci && npm run setup` no Herk; `make setup` no OpenMontage) | 2026-12-01 | `~/Documents/Video-IA/` | instalado |
 
 ## As ferramentas (conferido em 01/12/2026)
@@ -43,7 +43,7 @@ Fazer e editar vídeo de divulgação (Reels, anúncio, aula, vídeo do produto)
 **Atalho:** a skill `reels-caravana` (`/reels-caravana`) faz tudo isto com os moldes prontos.
 
 Todos em `dmanske/gofans-oficial:docs/divulgacao/reels-fla-chape-2026-12/` (README com o passo a passo de cada um) e
-projetos HyperFrames em `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/` (só no MacBook Air). Escolher pelo pedido:
+projetos HyperFrames em `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/` (só no MacBook Air). Escolher pelo pedido:
 
 | Pedido do Daniel | Formato | Versão-modelo | Custo aproximado |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ música só 6 dB abaixo da voz, e isso só apareceu no vídeo pronto). Molde e s
 2. **Legenda.** `frases-longas.py compositions/legendas.html` lista as frases mais compridas e dá o `--at` para
    fotografá-las. Legenda na emenda de duas metades tampa a cabeça; no bege, centralizar no espaço à esquerda do
    mascote (`width` menor no `.lg`). Embaixo, no peito, cai na área que o Instagram cobre.
-3. **Elementos.** Mascote só quando combina com o tema: o **Faísca** (mascote da Central, `Estúdio/_Acervo/Mascotes/Faisca.svg`) em vídeo sobre o Claude ou tutorial de IA; o urubu na caravana da Neto Tours. Não é padrão de todo vídeo (Daniel, 02/12/2026). Foto de perto (`snapshot --zoom x,y,w,h`) do mascote, da logo e da tela final.
+3. **Elementos.** Mascote só quando combina com o tema: o **Faísca** (mascote da Central, `Estúdio/Acervo/Mascotes/Faisca.svg`) em vídeo sobre o Claude ou tutorial de IA; o urubu na caravana da Neto Tours. Não é padrão de todo vídeo (Daniel, 02/12/2026). Foto de perto (`snapshot --zoom x,y,w,h`) do mascote, da logo e da tela final.
 4. **Som.** `medir-som.sh <narração> <trilha> <volume no projeto>` mede voz e música (total e em trechos de 3 s) e diz
    o volume certo para a música ficar 14 dB abaixo da voz. Meta: 12 a 15 dB abaixo, inclusive na fala mais baixa.
 5. **Custo:** o que é local e o que gasta crédito.
@@ -153,7 +153,7 @@ e na ElevenLabs. No dia a dia, o Daniel trabalha na pasta local e o iCloud é a 
 - 2026-12-01 (Reels do GoFans): **Higgsfield no plano Starter:** Seedance 2.5 exige o Pro; o Wan 3.0 faz personagem falando com áudio de referência, mas aceita no máximo uns 15 s de áudio (dividir em partes, cortando na pausa); no máximo 2 gerações ao mesmo tempo; imagem 1,5–2 créditos, vídeo de 5 s em 1080p uns 15. Pedido que falha não cobra.
 - **Recorte de personagem de IA:** o `remove-background` do HyperFrames é treinado para pessoas e faz um mascote de desenho "piscar" (partes semitransparentes que vão e voltam). Gerar o personagem em fundo cinza liso e recortar pela diferença para esse cinza (ffmpeg `geq` + limiar), juntando com o recorte da IA, deixa firme e com as asas inteiras.
 - **Logo na roupa do personagem:** a IA redesenha a logo (letras erradas) e no vídeo ela treme. Pôr a logo verdadeira na tela, ao lado.
-- **Cuidado com time:** "camisa listrada vermelha e preta + taça" virou o Milan, com "Emirates" e Adidas. Cena com jogadores: foto real do clube (a Neto Tours tem as fotos em `~/Downloads/Estúdio/Caravanas Neto Tours/_Marca Neto Tours/jogadores/`).
+- **Cuidado com time:** "camisa listrada vermelha e preta + taça" virou o Milan, com "Emirates" e Adidas. Cena com jogadores: foto real do clube (a Neto Tours tem as fotos em `~/Downloads/Estúdio/Caravanas Neto Tours/Materiais Reutilizáveis/Arte de jogo/Jogadores/`).
 - **Troca de voz (ElevenLabs Speech to Speech):** mantém o ritmo, então a boca bate. A chave precisa da permissão ligada, e a voz trocada volta uns 10 dB mais baixa: normalizar antes de mixar. Cortar na pausa certa, porque cortar 0,4 s antes comeu o "Pi" de "Piçarras".
 - **Mapa:** satélite real de graça pelo `export` do ArcGIS (Esri World Imagery, em EPSG:4326, casando com a projeção do mapa), com uma imagem detalhada da região que a câmera aproxima e créditos "Esri, Maxar, Earthstar Geographics" na tela.
 
@@ -169,7 +169,7 @@ e na ElevenLabs. No dia a dia, o Daniel trabalha na pasta local e o iCloud é a 
   sai parecido, não igual. O áudio **sem tratamento** (sem tirar ruído nem normalizar) ficou mais parecido, e o
   `eleven_multilingual_v2` copia o timbre melhor que o `eleven_v3`. Para ficar igual: 1–2 min de fala.
 - **Trocar a voz de um vídeo montado:** passar cada tempo (cenas, pinos, títulos, efeitos) da palavra da voz antiga
-  para a mesma palavra da nova, por interpolação: `retemporizar_v8.py` em `~/Downloads/Estúdio/Caravanas Neto Tours/2026-12 Reels Fla x Chape/trabalho/project/reels-v8/dados/`.
+  para a mesma palavra da nova, por interpolação: `retemporizar_v8.py` em `~/Downloads/Estúdio/Caravanas Neto Tours/Vídeos/Reels Fla x Chape/trabalho/project/reels-v8/dados/`.
   Cortar a legenda na troca de cena (senão fica em cima de fundo claro e a conferência acusa contraste).
 - **Volume:** voz clonada veio mais alta (−9,6 LUFS no render); medir sempre e normalizar no fim. Ritmo de uma frase
   (ex.: final mais pausado): gerar cada parte separada e juntar com silêncio; mostrar 3 ritmos.
@@ -179,7 +179,7 @@ e na ElevenLabs. No dia a dia, o Daniel trabalha na pasta local e o iCloud é a 
   saiu da lista das **mais usadas** da biblioteca (`/v1/shared-voices?...&sort=usage_character_count_1y`): Keren
   `33B4UnXyTNbgLmdEDh5P`. Fala no **Wan 3.0 em 480p** (0,75 crédito/s, 1/4 do 1080p). Qualidade aprovada pelo Daniel (02/12: "ficou ótimo assim"). **Mesma roupa no vídeo inteiro:** intercalar
   camiseta preta e branca a cada trecho foi chamado de "erro grave" (02/12); refeito tudo de preta. Animações presas à palavra falada, sempre
-  procurando a palavra a partir da tela certa. Caso completo: `~/Downloads/Estúdio/Claude Code e IA/2026-12 Reels Claude Code edita vídeos/trabalho/LEIA-ME.md`.
+  procurando a palavra a partir da tela certa. Caso completo: `~/Downloads/Estúdio/Manda pro Claude/Vídeos/Reels Claude Code edita vídeos/Bastidores/Projeto Técnico/LEIA-ME.md`.
 
 ## Ver também
 

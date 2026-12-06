@@ -23,7 +23,7 @@ todas as telas antes de montar) e a skill `hyperframes` para montar.
 - **Formato** (tabela abaixo). Com GoFans no final ou só Neto Tours.
 - Fixo, não perguntar: "o que inclui" (ônibus leito master, passeio na Gávea, ingresso do jogo, tour pelo RJ),
   WhatsApp (47) 99999-9999, lema "Realizando sonhos, criando histórias", logo atual em
-  `~/Downloads/Estúdio/Caravanas Neto Tours/_Marca Neto Tours/atual/logo-netotours-atual.png`.
+  `~/Downloads/Estúdio/Caravanas Neto Tours/Marca/Logo atual/logo-netotours-atual.png`.
 
 | Formato | Quando | Custo aproximado (Higgsfield) |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Mostrar o roteiro e esperar o ok.
   verde chroma key** para o mapa). Pedir camisa sem patrocinador, se o Daniel quiser evitar marca de terceiro.
 - Cenas: torcida na frente do ônibus, festa no Maracanã, Maracanã aéreo à noite, ônibus de drone; interior do ônibus
   leito e ingresso na mão (para o "o que inclui").
-- **Jogadores: só foto real do clube** (pasta `~/Downloads/Estúdio/Caravanas Neto Tours/_Marca Neto Tours/jogadores/`). Pedir
+- **Jogadores: só foto real do clube** (pasta `~/Downloads/Estúdio/Caravanas Neto Tours/Materiais Reutilizáveis/Arte de jogo/Jogadores/`). Pedir
   "jogadores comemorando" à IA desenhou o Milan com "Emirates".
 
 ## 5. Prévia (obrigatória, antes de gastar crédito)

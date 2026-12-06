@@ -8,7 +8,7 @@ vídeos, e não tem relação com o jogo de Mac "Matteo pelo Mundo".
 **Sequência 2** (C06–C08) aprovada com a **trilha 2** ("a trilha 2 ficou melhor"): `final/MatteoPeloMundo_EP01_Seq02_FINAL.mp4`
 (= rascunho 08) e a versão junta `final/MatteoPeloMundo_EP01_Seq01+02_FINAL.mp4` (= rascunho 10, 77,1 s). As cenas seguintes ainda vão ser animadas por ele no Google Flow.
 
-## Onde está (`~/Downloads/Estúdio/Matteo pelo Mundo/2026-12 EP01 A construção da Estátua da Liberdade/`)
+## Onde está (`~/Downloads/Estúdio/Matteo pelo Mundo/Vídeos/EP01 - A construção da Estátua da Liberdade/`)
 
 | Pasta | O que é |
 | --- | --- |

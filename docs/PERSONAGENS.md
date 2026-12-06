@@ -2,7 +2,7 @@
 
 Personagem = **um nome + um rosto + uma ou mais roupas + uma voz**, sempre juntos. Quando o Daniel diz o nome, é ela
 inteira, e nenhum chat troca rosto, voz ou roupa sem ele pedir. **Mais de uma roupa: sempre perguntar qual antes de gerar ou montar** (vale para todas as personagens; pedido do Daniel, 02/12/2026); a roupa escolhida fica no vídeo inteiro. Cada uma tem uma ficha em
-`~/Downloads/Estúdio/_Acervo/Modelos IA/<Nome>/FICHA.md` (pessoa real, como o Neto, fica em `_Acervo/Pessoas/`).
+`~/Downloads/Estúdio/Acervo/Apresentadores IA/<Nome>/FICHA.md` (pessoa real, como o Neto, fica em `Acervo/Pessoas/`).
 
 **Escolhas definitivas:** voz (em cada idioma) e visual escolhidos uma vez ficam gravados na ficha e não se
 perguntam de novo, até o Daniel pedir para trocar. A roupa (se houver mais de uma) e o formato são perguntados a cada
@@ -12,10 +12,10 @@ vídeo.
 
 | Nome | O que é | Voz | Ficha |
 | --- | --- | --- | --- |
-| **Claudinha** | apresentadora gerada por IA (também criada no **Google Flow**, projeto "Claudinha - video 18", a partir da foto de branco) (cabelo preto longo, colar dourado, cadeira gamer); roupas: camiseta branca, camiseta preta e tricô terracota (Flow; perguntar qual); **uniforme de empresa** em pé mostrando o ambiente (Reels da Taigh, polo oliva com brasão), gerado com o recorte só do rosto `referencia-rosto/01_…` (a foto inteira traz a cadeira gamer) | Keren (ElevenLabs); no Flow (Omni), a voz do próprio vídeo (o clone dela na ElevenLabs foi reprovado em 02/12) | `_Acervo/Modelos IA/Claudinha/FICHA.md` |
-| **Neto** | pessoa real (dono da Neto Tours), em personagem 3D; só nos vídeos da Neto Tours | clone da voz dele (autorizado) | `_Acervo/Pessoas/Neto/` |
-| **Faísca** (mascote) | estrelinha laranja de raios com perninhas; só em vídeo sobre o Claude ou tutorial de IA, ao lado da legenda | não fala | `_Acervo/Mascotes/Faisca.svg` |
-| **Urubu** (mascote) | urubu com camisa listrada rubro-negra; só na caravana da Neto Tours | não fala | `_Acervo/Mascotes/Urubu_Caravana.png` |
+| **Claudinha** | apresentadora gerada por IA (também criada no **Google Flow**, projeto "Claudinha - video 18", a partir da foto de branco) (cabelo preto longo, colar dourado, cadeira gamer); roupas: camiseta branca, camiseta preta e tricô terracota (Flow; perguntar qual); **uniforme de empresa** em pé mostrando o ambiente (Reels da Taigh, polo oliva com brasão), gerado com o recorte só do rosto `referencia-rosto/01_…` (a foto inteira traz a cadeira gamer) | Keren (ElevenLabs); no Flow (Omni), a voz do próprio vídeo (o clone dela na ElevenLabs foi reprovado em 02/12) | `Acervo/Apresentadores IA/Claudinha/FICHA.md` |
+| **Neto** | pessoa real (dono da Neto Tours), em personagem 3D; só nos vídeos da Neto Tours | clone da voz dele (autorizado) | `Acervo/Pessoas/Neto/` |
+| **Faísca** (mascote) | estrelinha laranja de raios com perninhas; só em vídeo sobre o Claude ou tutorial de IA, ao lado da legenda | não fala | `Acervo/Mascotes/Faisca.svg` |
+| **Urubu** (mascote) | urubu com camisa listrada rubro-negra; só na caravana da Neto Tours | não fala | `Acervo/Mascotes/Urubu_Caravana.png` |
 
 ## Como criar uma personagem nova (o Daniel pede "quero criar uma personagem")
 
@@ -35,7 +35,7 @@ Sempre pelo nosso padrão: opções numeradas, o Daniel escolhe, nada pago antes
 5. **Nome:** o Daniel escolhe (posso sugerir uma lista).
 6. **Teste curto (opcional, ~4 créditos):** 5 s dela falando na Higgsfield (Wan 3.0, 480p) para ver rosto e voz
    juntos antes de usar num vídeo.
-7. **Registrar:** pasta `_Acervo/Modelos IA/<Nome>/` com as fotos base (`<Nome>_<Roupa>_Base.jpg`) e a `FICHA.md`
+7. **Registrar:** pasta `Acervo/Apresentadores IA/<Nome>/` com as fotos base (`<Nome>_<Roupa>_Base.jpg`) e a `FICHA.md`
    (molde abaixo); uma linha na tabela acima; uma linha em "Quem é quem" do `CLAUDE.md`; a decisão na vault
    (`Projetos/skills-de-video-oficial/decisões.md`) e a memória.
 

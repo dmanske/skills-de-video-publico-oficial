@@ -7,9 +7,11 @@ description: Faz a arte de divulgação de jogo da Neto Tours Viagens para o Ins
 
 Escreva em português do Brasil, curto, sem termo técnico.
 
-**Pasta da marca:** `~/Downloads/Estúdio/Caravanas Neto Tours/_Marca Neto Tours/` (dentro do Estúdio, com cópia no iCloud; desde 03/12/2026. Se mudar de lugar, trocar o caminho
-aqui, na `reels-caravana` e nas notas que citam a pasta). Lá ficam `MANUAL-DE-MARCA.md`, `MODELO-DA-ARTE.md`,
-`FICHA-DO-JOGO.md`, `mestras/`, `aprovadas/`, `fontes/`. **Ler o `MANUAL-DE-MARCA.md` e o `MODELO-DA-ARTE.md`
+**Pasta da marca:** `~/Downloads/Estúdio/Caravanas Neto Tours/` (Estúdio V2.0 desde 05/12/2026, com cópia no iCloud. Se
+mudar de lugar, trocar o caminho aqui, na `reels-caravana` e nas notas que citam a pasta). Lá ficam: `Marca/Manual da marca.md`,
+`Marca/Logo atual/`, `Marca/Fontes/`; em `Materiais Reutilizáveis/Arte de jogo/`: `Modelo da arte.md`, `Ficha do jogo.md`,
+`Artes mestras/`, `Jogadores/`, `Peças/`, `Fundos Higgsfield/`; e as entregues em `Redes Sociais/Artes de jogos aprovadas/`.
+**Ler o `Manual da marca.md` e o `Modelo da arte.md`
 antes de gerar**: eles têm as cores, as regras e os prompts completos.
 
 **Ferramenta:** GPT Image 2.6 (`gpt_image_2_6`, o gerador do ChatGPT) pelo CLI `higgsfield`, qualidade alta,
@@ -41,39 +43,39 @@ antes de gerar**: eles têm as cores, as regras e os prompts completos.
 ## Passo a passo
 
 1. **Dados do jogo.** O Daniel manda o que muda (times, campeonato, data, preço, saídas). Faltando algo, perguntar
-   pela `FICHA-DO-JOGO.md`. Não inventar data nem preço. Saídas, se ele disser "as de sempre": Blumenau, Gaspar,
+   pela `Ficha do jogo.md`. Não inventar data nem preço. Saídas, se ele disser "as de sempre": Blumenau, Gaspar,
    Ilhota, Itajaí, Balneário Camboriú, Piçarras, Joinville, Curitiba.
 2. **Pesquisa** (WebSearch; fonte oficial primeiro: federação, CBF, site do clube):
    - nome oficial do campeonato, fase/rodada, data ou janela de datas, estádio e mando;
-   - se a logo oficial do campeonato já saiu (se sim, baixar para `pecas/` e mandar como imagem de referência).
+   - se a logo oficial do campeonato já saiu (se sim, baixar para `Peças/` e mandar como imagem de referência).
    Mostrar a fonte de cada informação ao Daniel.
 3. **Fotos do jogador.** Buscar 3 ou 4 fotos recentes do time da casa:
    - **Flamengo:** o site oficial guarda as fotos em `storage.googleapis.com/crf-strapi-media-prd/`, achadas nas
      notícias de `flamengo.com.br/noticias/futebol`;
    - **outros clubes:** o site oficial ou notícias.
-   Salvar em `jogadores/<AAAA-MM> <Casa x Visitante>/`, abrir no Pré-Visualização (`open`) e **esperar a escolha**.
+   Salvar em `Jogadores/<AAAA-MM> <Casa x Visitante>/`, abrir no Pré-Visualização (`open`) e **esperar a escolha**.
    Dizer a qualidade de cada uma (resolução, se dá para recortar).
 4. **Feed primeiro: duas artes, uma com jogador e uma sem** (pedido do Daniel). Gerar as duas em paralelo:
-   - **com jogador:** `mestras/mestra-feed-jogador.png` + a foto escolhida;
-   - **sem jogador:** `mestras/mestra-feed.png` (com nomes) ou `mestras/mestra-feed-so-escudos.png`, conforme o Daniel.
+   - **com jogador:** `Artes mestras/mestra-feed-jogador.png` + a foto escolhida;
+   - **sem jogador:** `Artes mestras/mestra-feed.png` (com nomes) ou `Artes mestras/mestra-feed-so-escudos.png`, conforme o Daniel.
    Conferir (passo 6), abrir as duas e **esperar o Daniel definir** qual segue.
 5. **Story só quando o Daniel pedir** ("vamos gerar sempre do feed; se precisar para as próximas, a gente pede",
-   01/12/2026). Não oferecer nem gerar por conta própria. Quando pedir: `mestras/mestra-story.png` ou
-   `mestras/mestra-story-so-escudos.png`; com jogador, mandar também a foto e pedir o jogador no meio, fora das
+   01/12/2026). Não oferecer nem gerar por conta própria. Quando pedir: `Artes mestras/mestra-story.png` ou
+   `Artes mestras/mestra-story-so-escudos.png`; com jogador, mandar também a foto e pedir o jogador no meio, fora das
    faixas de cima e de baixo.
 6. **Conferir cada imagem** com `scripts/arte.sh conferir`, que corta faixas ampliadas, e ler cada faixa (Read):
    times, escudos no lado certo (casa à esquerda), bandeiras, campeonato, data, preço com ",00", os 4 itens fixos
    (sem dois-pontos sobrando), cidades com acento, telefone dígito por dígito, rodapé, logo da Neto Tours igual,
    área segura do story. Erro: pedir uma edição **só daquele ponto** ("Change ONLY the text X to Y. Keep absolutely
    everything else identical."). O "J" de "RJ" com perninha é o desenho da letra, não erro.
-7. **Entregar** com `scripts/arte.sh entregar` em `aprovadas/<AAAA-MM> <Casa x Visitante>/` (1080×1350 e
-   1080×1920), abrir a pasta, acrescentar o jogo no "Histórico" do `MODELO-DA-ARTE.md` e guardar os prompts usados
+7. **Entregar** com `scripts/arte.sh entregar` em `Artes de jogos aprovadas/<AAAA-MM> <Casa x Visitante>/` (1080×1350 e
+   1080×1920), abrir a pasta, acrescentar o jogo no "Histórico" do `Modelo da arte.md` e guardar os prompts usados
    num `prompts.txt` na pasta do jogo. Dizer os créditos gastos.
 
 ## Prompt de edição (base)
 
 Inglês para as instruções, português entre aspas para o que vai escrito. Sempre terminar mandando manter o resto.
-Os prompts completos (só data/preço, jogo novo, jogador, correção pontual) estão no `MODELO-DA-ARTE.md`. Jogo novo:
+Os prompts completos (só data/preço, jogo novo, jogador, correção pontual) estão no `Modelo da arte.md`. Jogo novo:
 
 ```
 Edit this exact poster for a new match. Change ONLY:
@@ -90,7 +92,7 @@ Keep absolutely everything else identical: layout, Neto Tours logo, "O QUE INCLU
 ```
 
 Escudo de clube menos conhecido pode sair errado: comparar com o escudo oficial. Se errar, colar o oficial por cima
-(baixar do Wikimedia Commons para `pecas/escudo-<clube>.png`).
+(baixar do Wikimedia Commons para `Peças/escudo-<clube>.png`).
 
 ## Script
 
@@ -103,7 +105,7 @@ Escudo de clube menos conhecido pode sair errado: comparar com o escudo oficial.
 
 ## Cuidados
 
-- Não apagar nem sobrescrever `mestras/`. Arte nova que o Daniel quiser como base vira mestra nova, com outro nome.
+- Não apagar nem sobrescrever `Artes mestras/`. Arte nova que o Daniel quiser como base vira mestra nova, com outro nome.
 - Trabalhos do Higgsfield que não foram lançados nesta conversa (aparecem em `higgsfield generate list`) não são
   meus: não baixar nem mexer.
 - Não publicar no Instagram nem mandar para ninguém: entregar os arquivos ao Daniel.

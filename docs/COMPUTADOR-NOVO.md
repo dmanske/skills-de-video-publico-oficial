@@ -6,7 +6,7 @@ Resumo: **3 passos**. O resto volta sozinho.
 
 | O quê | Onde você trabalha | Onde fica a cópia | Volta sozinho? |
 | --- | --- | --- | --- |
-| **Vídeos e acervo**: pastas do Estúdio (finais, rascunhos numerados, prévias, referências, `trabalho/` com as peças de cada vídeo) e o `_Acervo` (Claudinha, Faísca, vozes, fotos) | `~/Downloads/Estúdio` (pasta **local**, no seu Mac) | **iCloud Drive/Estúdio**, atualizada sozinha toda vez que o Claude Code abre | ✅ sim, com o passo 2 |
+| **Vídeos e acervo**: pastas do Estúdio (finais na frente, e em `Bastidores/` as versões numeradas, prévias, referências e o `Projeto Técnico/` com as peças de cada vídeo) e o `Acervo` (Claudinha, Faísca, vozes, fotos) | `~/Downloads/Estúdio` (pasta **local**, no seu Mac) | **iCloud Drive/Estúdio**, atualizada sozinha toda vez que o Claude Code abre | ✅ sim, com o passo 2 |
 | **Regras, skills, padrões, fichas, código** | `~/Documents/GitHub/skills-de-video-publico-oficial` e a vault (`segundo-cerebro-oficial`) | GitHub | ✅ sim, com o passo 2 |
 | **Ferramentas** (Claude Code, editonny, HyperFrames, Higgsfield) | instaladas no Mac | não precisam de cópia: são programas | ✅ sim, com o passo 2 |
 | **Senhas e chaves** (Higgsfield, ElevenLabs) | no Mac (`~/.config/...`) | só anotado **onde** ficam, em `ambientes.md` da vault | ❌ manual (passo 3) |

@@ -7,7 +7,7 @@ No meio, o vídeo do imóvel gravado no celular, com textos na tela e legenda qu
 **Situação:** pronto. Aprovado pelo Daniel em 02/12/2026, do jeito que está, com o Pamplona em 360p ("deixa assim
 aprovado"). Antes de postar: o Pamplona aprova, e o post leva a etiqueta "feito com IA".
 
-## Onde está (`~/Downloads/Estúdio/Taigh Imóveis/2026-12 Reels Apartamento a venda/`)
+## Onde está (`~/Downloads/Estúdio/Taigh Imóveis/Vídeos/Reels Apartamento à venda/`)
 
 | Pasta | O que é |
 | --- | --- |

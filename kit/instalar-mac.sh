@@ -151,10 +151,10 @@ if [ -f "$KIT/CLAUDE-video.md" ]; then
   fi
 fi
 
-mkdir -p "$HOME/Downloads/Estúdio/_Acervo/Pessoas" "$HOME/Downloads/Estúdio/_Acervo/Modelos IA" "$HOME/Downloads/Estúdio/_Acervo/Mascotes"
+mkdir -p "$HOME/Downloads/Estúdio/Acervo/Pessoas" "$HOME/Downloads/Estúdio/Acervo/Apresentadores IA" "$HOME/Downloads/Estúdio/Acervo/Mascotes"
 mkdir -p "$HOME/.config/videos"
 chmod 700 "$HOME/.config/videos" 2>/dev/null || true
-echo "pastas prontas: ~/Downloads/Estúdio/_Acervo e ~/.config/videos"
+echo "pastas prontas: ~/Downloads/Estúdio/Acervo e ~/.config/videos"
 
 # ---------------------------------------------------------------- conferência
 titulo "8/8 Conferência"
@@ -187,10 +187,10 @@ if grep -qsF "regras-video.md" "$CLAUDE_DIR/CLAUDE.md" && [ -f "$CLAUDE_DIR/regr
 else
   erro "regras de vídeo" "Rode este instalador de novo, dentro da pasta skills-de-video-publico-oficial"
 fi
-if [ -d "$HOME/Downloads/Estúdio/_Acervo/Pessoas" ] && [ -d "$HOME/Downloads/Estúdio/_Acervo/Modelos IA" ] && [ -d "$HOME/Downloads/Estúdio/_Acervo/Mascotes" ]; then
+if [ -d "$HOME/Downloads/Estúdio/Acervo/Pessoas" ] && [ -d "$HOME/Downloads/Estúdio/Acervo/Apresentadores IA" ] && [ -d "$HOME/Downloads/Estúdio/Acervo/Mascotes" ]; then
   ok "pastas do Estúdio"
 else
-  erro "pastas do Estúdio" "Crie as pastas Pessoas, Modelos IA e Mascotes dentro de Downloads/Estúdio/_Acervo"
+  erro "pastas do Estúdio" "Crie as pastas Pessoas, Apresentadores IA e Mascotes dentro de Downloads/Estúdio/Acervo"
 fi
 
 titulo "Resumo"
