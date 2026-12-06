@@ -112,12 +112,36 @@ if tem git; then
 fi
 
 # ---------------------------------------------------------------- skills de terceiros
-titulo "6/8 Skills de terceiros (HyperFrames e Higgsfield)"
+titulo "6/8 Ferramentas de terceiros (HyperFrames, Higgsfield e VoiceStudio)"
 if tem npx; then
   npx --yes skills add heygen-com/hyperframes -g -y -a claude-code -s '*' || echo "aviso: não consegui instalar as skills do HyperFrames"
   npx --yes skills add higgsfield-ai/skills -g -y -a claude-code -s '*' || echo "aviso: não consegui instalar as skills da Higgsfield"
 else
   echo "aviso: o npx não existe; pulei as skills de terceiros"
+fi
+
+# VoiceStudio: vozes no próprio Mac, de graça (a voz "Portuguese Explainer" dos Reels sem personagem).
+# É o app de código aberto github.com/debpalash/VoiceStudio; conhecemos pelo Reels "9 assinaturas que têm versão grátis
+# no GitHub" do @danielolli.web. Baixa a versão certa para o processador, confere o SHA256 e só instala se não existir.
+if [ -d "/Applications/VoiceStudio.app" ]; then
+  echo "VoiceStudio: já está em Aplicativos"
+else
+  case "$(uname -m)" in arm64) VS_ARQ="mac-arm64" ;; *) VS_ARQ="mac-x64" ;; esac
+  VS_TMP="$(mktemp -d)"
+  VS_URL="$(curl -fsSL https://api.github.com/repos/debpalash/VoiceStudio/releases/latest | grep -o "https://[^\"]*-${VS_ARQ}\.zip" | head -1)"
+  VS_SOMAS="$(curl -fsSL https://api.github.com/repos/debpalash/VoiceStudio/releases/latest | grep -o 'https://[^"]*SHA256SUMS.txt' | head -1)"
+  if [ -n "$VS_URL" ] && curl -fsSL -o "$VS_TMP/vs.zip" "$VS_URL" && curl -fsSL -o "$VS_TMP/somas.txt" "$VS_SOMAS"; then
+    VS_ESPERADO="$(grep "$(basename "$VS_URL")\$" "$VS_TMP/somas.txt" | awk '{print $1}')"
+    VS_TEM="$(shasum -a 256 "$VS_TMP/vs.zip" | awk '{print $1}')"
+    if [ -n "$VS_ESPERADO" ] && [ "$VS_ESPERADO" = "$VS_TEM" ]; then
+      (cd "$VS_TMP" && unzip -q vs.zip && cp -R VoiceStudio.app /Applications/) && echo "VoiceStudio instalado em Aplicativos (abra uma vez para ele baixar a voz)"
+    else
+      echo "aviso: o VoiceStudio baixado não bateu com o SHA256 oficial; não instalei"
+    fi
+  else
+    echo "aviso: não consegui baixar o VoiceStudio (instale à mão: github.com/debpalash/VoiceStudio, página Releases)"
+  fi
+  rm -rf "$VS_TMP"
 fi
 
 # ---------------------------------------------------------------- skills do kit e regras
@@ -180,6 +204,7 @@ confere_skill() { # $1 nome da skill, $2 o que fazer
 confere_skill editonny "Rode: cd ~/.local/share/videos-kit/editonny && python3 install.py --target both"
 confere_skill hyperframes "Rode: npx --yes skills add heygen-com/hyperframes -g -y -a claude-code -s '*'"
 confere_skill higgsfield-generate "Rode: npx --yes skills add higgsfield-ai/skills -g -y -a claude-code -s '*'"
+if [ -d "/Applications/VoiceStudio.app" ]; then ok "VoiceStudio (vozes no Mac)"; else erro "VoiceStudio (vozes no Mac)" "Baixe em github.com/debpalash/VoiceStudio (Releases): -mac-arm64.zip em Mac M1/M2/M3, -mac-x64.zip em Mac Intel"; fi
 confere_skill reels-clone "Rode este instalador de novo, dentro da pasta skills-de-video-publico-oficial"
 
 if grep -qsF "regras-video.md" "$CLAUDE_DIR/CLAUDE.md" && [ -f "$CLAUDE_DIR/regras-video.md" ]; then

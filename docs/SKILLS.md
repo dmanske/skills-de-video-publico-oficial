@@ -40,3 +40,9 @@ todas no `~/.claude/skills/`.
 - **ElevenLabs:** vozes (Keren, Carla, Matheus), clone de voz (Neto, com autorização), música e efeitos. Chave em
   `~/.config/legendagem-ptbr/` (nunca neste repositório).
 - **Whisper local** (`large-v3-turbo`, da `editonny`) para transcrever; **ffmpeg** para som e recortes.
+- **VoiceStudio** (de graça, roda no Mac): a voz "Portuguese Explainer" dos Reels sem personagem
+  (`voicestudio speak --voice dd6acdcd --language pt --seed 7`, depois 1,3×). App de código aberto de
+  `debpalash/VoiceStudio` (GitHub, página Releases: `-mac-arm64.zip` no Mac M1/M2/M3, `-mac-x64.zip` no Mac Intel).
+  Conhecemos pelo Reels "9 assinaturas que têm versão grátis no GitHub" do **@danielolli.web** (05/11/2026). O
+  `kit/instalar-mac.sh` já instala. O modelo de voz (OmniVoice, 2,4 GB, baixado ao abrir pela 1ª vez) é só para uso
+  **não comercial**: Reels de venda vão pela ElevenLabs.

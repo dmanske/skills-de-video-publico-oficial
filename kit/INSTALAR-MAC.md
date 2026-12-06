@@ -112,6 +112,10 @@ Para quem prefere ver cada passo. O instalador faz tudo isto:
 4. `curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh` (o programa da Higgsfield)
 5. `git clone https://github.com/soumatheusgomes/editonny` e, dentro da pasta, `python3 install.py --target both`
 6. `npx skills add heygen-com/hyperframes -g -y -a claude-code -s '*'` e o mesmo com `higgsfield-ai/skills`
+   e baixa o **VoiceStudio** (vozes de graça no próprio Mac, de github.com/debpalash/VoiceStudio, que conhecemos pelo
+   Reels "9 assinaturas que têm versão grátis no GitHub" do @danielolli.web): pega o arquivo certo para o seu Mac
+   (`-mac-arm64.zip` no M1/M2/M3, `-mac-x64.zip` no Intel), confere o SHA256 oficial e põe em Aplicativos. Abra o app
+   uma vez para ele baixar a voz (2,4 GB). A voz é só para uso não comercial.
 7. Copia as pastas de `kit/skills/` para `~/.claude/skills/`
 8. Copia `kit/CLAUDE-video.md` para `~/.claude/regras-video.md` e põe a linha `@~/.claude/regras-video.md` no seu
    `~/.claude/CLAUDE.md` (cria o arquivo se não existir; se já existir, não apaga nada).
