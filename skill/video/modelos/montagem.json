@@ -1,0 +1,10 @@
+{
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 24,
+  "som": "5 - Som e legenda/som final.wav",
+  "cenas": [
+    { "video": "4 - Cenas geradas/01 - Encontro - V02.mp4", "de": 0.5, "ate": 3.5 },
+    { "video": "4 - Cenas geradas/02 - Rosto - V01.mp4", "de": 0, "ate": 3, "velocidade": 1 }
+  ]
+}

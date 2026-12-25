@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus vídeos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f2f33;color:#f6ecd4;font:17px/1.5 Avenir Next,Avenir,Segoe UI,sans-serif;overflow-wrap:anywhere;padding:clamp(20px,4vw,56px)}main{max-width:1240px;margin:auto}h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.1 Didot,"Bodoni 72",Georgia,serif;margin:0 0 .6em}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 28px;align-items:start}.filme{color:inherit;text-decoration:none;display:block}.filme img,.filme i{width:100%;font-style:normal;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;display:block;border-radius:6px;background:#1d4348}.filme i{display:grid;place-items:center;color:#b9c6bd}.filme b{display:block;font:400 1.6rem/1.15 Didot,Georgia,serif;margin-top:14px}.filme span{color:#e9c37a;font-weight:600}.filme p{margin:.3em 0 0}.filme:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.filme:focus-visible{outline:3px solid #e9c37a;outline-offset:6px;border-radius:6px}
+.topo{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-bottom:clamp(24px,4vw,44px)}.topo h1{margin:0}button{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;color:#0f2f33;background:#e9c37a;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}button:hover{background:#f3d79c}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fffaf0;color:#22302f}dialog::backdrop{background:#061517cc}.cx{padding:clamp(20px,4vw,36px)}dialog h2{font:400 2rem/1.15 Didot,"Bodoni 72",Georgia,serif;margin:0 0 .5em}dialog ol{padding-left:1.3em;margin:0 0 1.2em}dialog li{margin:.45em 0}dialog pre{white-space:pre-wrap;background:#f0e5cc;border-radius:6px;padding:16px;margin:0 0 16px;font:15px/1.5 ui-monospace,Menlo,monospace;user-select:all}.bts{display:flex;flex-wrap:wrap;gap:12px}.sec{background:#e4d8bb}.sec:hover{background:#d8c9a8}
+h2{font:400 clamp(1.7rem,3vw,2.3rem)/1.15 Didot,"Bodoni 72",Georgia,serif;margin:0 0 .7em;padding-top:.7em;border-top:1px solid #45615f}h2 small{font:400 1rem Avenir Next,Avenir,sans-serif;color:#b9c6bd}section+section{margin-top:clamp(40px,5vw,64px)}dialog h2{border:0;padding:0}
+</style><main><div class="topo"><h1>Meus vídeos</h1><button id="abre">Como atualizar esta página</button></div>{{CARTOES}}</main>
+<dialog id="d" aria-labelledby="tt"><div class="cx"><h2 id="tt">Atualizar esta página</h2>
+<p>Use quando você puser vídeos novos nesta pasta, juntar os de outro computador ou levar tudo para um HD.</p>
+<ol><li>Deixe os projetos nas pastas dos tipos (Clipes, Filmes, Reels), junto deste arquivo.</li><li>Abra o Claude Code neste computador.</li><li>Copie o texto abaixo e cole lá.</li><li>Quando ele terminar, recarregue esta página.</li></ol>
+<pre id="p"></pre><div class="bts"><button id="copia">Copiar o texto</button><button class="sec" id="fecha">Fechar</button></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s),d=$('#d');let c=decodeURIComponent(location.pathname);if(/^\/[A-Za-z]:/.test(c))c=c.slice(1);c=c.replace(/\/[^/]*$/,'');
+$('#p').textContent=`Use a skill video e atualize a página dos meus vídeos desta pasta:
+${c}
+
+Ache todos os vídeos que estão nela, mesmo dentro de subpastas, atualize a página de cada um e refaça o arquivo "Ver meus vídeos.html". Não apague nada e não mude nenhum vídeo de lugar.
+
+Se a skill video não estiver instalada neste computador, instale por {{REPO}}.
+
+No fim, me diga quantos vídeos achou e se algum ficou de fora.`;
+$('#abre').onclick=()=>d.showModal();$('#fecha').onclick=()=>d.close();
+$('#copia').onclick=async e=>{const t=$('#p').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const r=document.createRange();r.selectNodeContents($('#p'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+e.target.textContent=ok?'Copiado':'Selecionei o texto: aperte Cmd+C';setTimeout(()=>e.target.textContent='Copiar o texto',2500)};
+</script></html>
