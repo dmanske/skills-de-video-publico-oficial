@@ -126,6 +126,8 @@ class Geral:
                     elif any((p / g).is_dir() for g in GAVETAS + ["Documentos", "Materiais"]):  # um projeto dentro de outro (ex.: Projetos de Apps/FavX)
                         fotos = self.fotos(p, True)
                         c.append(self.cartao(["Projetos"], p.name, marca.name, self.icone(p.name) or (self.mini(fotos[0]) if fotos else ""), "", "", (f'<button class="p ver">Ver {len(fotos)}</button>' if fotos else "") + self.pasta_botao(p), fotos))
+                        papel = p / "Papel de parede"; l = self.fotos(papel) if papel.is_dir() else []  # também na aba Papel de parede, onde se procura
+                        if l: c.append(self.cartao(["Papel de parede"], f"{p.name}: papel de parede", marca.name, self.mini(l[0]), "", "", f'<button class="p ver">Ver {len(l)}</button>' + self.pasta_botao(papel), l))
                     else: c += self.imagens(marca, p.name, "Outros")  # ex.: fotos de pessoas, uma pasta por cartão
             pastas = "".join(f'<a target="_blank" href="{self.liga(p, "/")}">{self.e(p.name)}</a>' for p in subpastas(marca))
             k = len(secoes)

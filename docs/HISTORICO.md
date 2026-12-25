@@ -2,6 +2,7 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 1.2.2 | 25/12/2026 | Papel de parede de um projeto que fica dentro de outra pasta também aparece na aba Papel de parede. |
 | 1.2.1 | 25/12/2026 | A página geral mostra programas prontos com o ícone e junta num cartão os projetos que ficam dentro de outra pasta. |
 | 1.2.0 | 25/12/2026 | Quem trabalha para várias marcas pode guardar por marca, com vídeos, carrosséis, logos e papéis de parede. A página geral ganha filtro, busca e galeria. O final toca direto na página, sem cópia, quando já é H.264. |
 | 1.1.1 | 25/12/2026 | A comparação ganhou uma página completa: todas as cenas numa tela só e cada folha inteira, com botão na página do vídeo. |
