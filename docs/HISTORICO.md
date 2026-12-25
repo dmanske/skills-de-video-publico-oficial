@@ -2,6 +2,7 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 1.3.1 | 25/12/2026 | README novo: o que dá para pedir, o primeiro vídeo sem gastar, cada receita explicada, os programas de conferência e o que tem em cada pasta. |
 | 1.3.0 | 25/12/2026 | Quatro receitas prontas: editar gravação (cortar pausa e erro, legendar), carrossel em código, animação sem gravação e formato de um Reels de referência. Programas de conferência de volume, imagem, boca e legenda, e transcrição com o tempo das palavras. |
 | 1.2.2 | 25/12/2026 | Papel de parede de um projeto que fica dentro de outra pasta também aparece na aba Papel de parede. |
 | 1.2.1 | 25/12/2026 | A página geral mostra programas prontos com o ícone e junta num cartão os projetos que ficam dentro de outra pasta. |

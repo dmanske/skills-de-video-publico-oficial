@@ -2,9 +2,25 @@
 
 Você diz "vamos fazer um vídeo" ao [Claude Code](https://claude.com/claude-code), e ele conduz: roteiro, referências, ensaio em 3D, cenas, som e montagem. Uma etapa por vez, e a próxima só começa com o seu ok.
 
-Serve para filme, clipe, cena refeita, história inventada e Reels. Também corta e legenda uma gravação sua, anima números e telas e monta carrossel. **Você usa os geradores que já tem** (Muse, Flow, Higgsfield, Kling, ElevenLabs ou outros): a skill pergunta na primeira vez e adapta os pedidos.
+**Não precisa saber editar nem programar.** Você conversa, aprova e escolhe. O Claude Code faz o trabalho no seu computador.
 
 ![Ensaio em 3D do exemplo: dois manequins se encontram e apertam as mãos, em três planos](docs/ensaio-exemplo.jpg)
+
+**Neste README:** [o que dá para fazer](#o-que-dá-para-fazer) · [instalar](#instalar) · [seu primeiro vídeo](#seu-primeiro-vídeo-sem-gastar-nada) · [as nove etapas](#as-nove-etapas-de-um-filme) · [as receitas](#as-receitas-uma-por-uma) · [conferência](#os-programas-que-conferem-o-vídeo) · [o que tem em cada pasta](#o-que-tem-em-cada-pasta) · [quanto custa](#quanto-custa) · [cuidados](#usar-com-cuidado)
+
+## O que dá para fazer
+
+| Você fala | O que sai | Precisa de gerador pago? |
+| --- | --- | --- |
+| "Corta os erros e põe legenda nesse vídeo" | a sua gravação sem pausa nem erro, com legenda | não |
+| "Faz um carrossel sobre tal assunto" | até 10 imagens de 1080×1350, com a sua marca | não |
+| "Um vídeo com os números do mês" | títulos, números e telas animadas, sem câmera | não |
+| "Quero um no jeito desse Reels, comigo" | o mesmo ritmo, com outro texto, outra pessoa e outra voz | sim |
+| "Quero refazer aquela cena do filme, comigo" | a cena com as mesmas câmeras, com quem topou participar | sim |
+| "Vamos fazer um clipe dessa música" | um clipe que segue o tempo da música | sim |
+| "Tive uma ideia: meus amigos numa luta de brincadeira" | um filme do zero, com roteiro criado junto | sim |
+
+**Você usa os geradores que já tem** (Muse, Flow, Higgsfield, Kling, ElevenLabs ou outros). A skill pergunta na primeira vez, guarda a resposta e adapta os pedidos.
 
 ## Por que ela existe
 
@@ -32,17 +48,20 @@ bash instalar.sh
 
 O instalador liga a skill e mostra o que falta no computador. Não apaga nem substitui nada seu. Detalhes em [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
-## Usar
+## Seu primeiro vídeo, sem gastar nada
 
-Abra uma conversa nova e conte a ideia:
+Comece pelo mais simples: cortar e legendar uma gravação sua.
 
-| Você fala | Ela entende |
-| --- | --- |
-| "Quero refazer aquela cena do filme, comigo" | refazer cena: o original manda no tempo |
-| "Vamos fazer um clipe dessa música" | clipe: a música manda |
-| "Tive uma ideia: meus amigos numa luta de brincadeira" | do zero: vocês criam o roteiro |
+1. Grave no celular 1 ou 2 minutos falando e passe o vídeo para o computador.
+2. Abra uma conversa nova no Claude Code e escreva: "corta os erros e põe legenda no vídeo que está em Downloads".
+3. Ele transcreve a fala e mostra a lista do que quer cortar, com a frase de cada corte. Você aprova ou muda.
+4. Ele corta, legenda, confere e entrega um arquivo novo. **O seu original não é alterado.**
 
-## O passo a passo
+Para um filme, é só contar a ideia: "tive uma ideia de vídeo". Ele diz o que entendeu e começa pelo roteiro.
+
+## As nove etapas de um filme
+
+Filme, clipe e cena passam por aqui. Uma etapa por vez, sempre com o seu ok.
 
 | Etapa | O que acontece | O que você faz | Gasta? |
 | --- | --- | --- | --- |
@@ -56,20 +75,47 @@ Abra uma conversa nova e conte a ideia:
 | 8. Som | voz, efeitos, música, legenda | escolhe a voz | pode |
 | 9. Montagem | final, revisão, documentação e limpeza | aprova | não |
 
-## Receitas prontas
+## As receitas, uma por uma
 
-Para pedidos que não precisam das nove etapas:
+Pedidos comuns não precisam das nove etapas. Cada receita tem o passo a passo num arquivo só.
 
-| Você fala | Receita | Gasta? |
-| --- | --- | --- |
-| "Corta os erros e põe legenda nesse vídeo" | [editar gravação](skill/video/receitas/editar-gravacao/RECEITA.md): tira pausas e erros, legenda e confere | não |
-| "Faz um carrossel sobre tal assunto" | [carrossel](skill/video/receitas/carrossel/RECEITA.md): telas em HTML fotografadas, com a marca num arquivo só | não |
-| "Um vídeo com os números do mês" | [animação](skill/video/receitas/animacao/RECEITA.md): títulos, números e telas com HyperFrames | não |
-| "Faz um igual a esse Reels, comigo" | [formato de referência](skill/video/receitas/clonar-reels/RECEITA.md): o mesmo ritmo, com outro texto, outra pessoa e outra voz | o gerador de vídeo |
+**[Editar gravação](skill/video/receitas/editar-gravacao/RECEITA.md).** Transcreve tudo, propõe tirar as pausas de mais de 0,6 s e as frases repetidas, espera o seu ok, corta e põe legenda. Você ajusta a altura da legenda para não cobrir o rosto.
 
-Em `skill/video/conferencia/` ficam os [programas que conferem o vídeo](skill/video/conferencia/LEIA-ME.md): volume, quadro preto, imagem parada, boca fora da voz e legenda comprida.
+**[Carrossel](skill/video/receitas/carrossel/RECEITA.md).** As telas são feitas em HTML e fotografadas no Chrome, então o texto sai sem erro de grafia e mudar uma palavra é rápido. Nome, logo, cores e fontes ficam num arquivo só, o `marca.js`. O molde vem com uma padaria inventada.
 
-## Onde fica cada coisa
+**[Animação](skill/video/receitas/animacao/RECEITA.md).** Vídeo sem gravação: títulos que entram, números que sobem, telas de um sistema com zoom no botão certo. Usa o [HyperFrames](https://github.com/heygen-com/hyperframes).
+
+**[Formato de um Reels](skill/video/receitas/clonar-reels/RECEITA.md).** Você traz um Reels de que gostou. A skill anota a ordem das cenas, o ritmo e onde fica cada coisa, e faz um sobre o **seu** assunto. Copia o formato; nunca a marca, o texto por inteiro, o rosto ou a voz de quem fez.
+
+## Os programas que conferem o vídeo
+
+Rodam no seu computador, sem custo. Os comandos estão no [LEIA-ME da conferência](skill/video/conferencia/LEIA-ME.md).
+
+| Programa | O defeito que ele pega |
+| --- | --- |
+| `conferir-final.py` | volume errado, quadro preto, imagem parada, trecho mudo |
+| `medir-som.sh` e `nivelar-som.sh` | música cobrindo a voz; vídeo baixo ou alto demais |
+| `medir_pulsacao.py` | cena de IA que pisca de leve |
+| `frases-longas.py` | legenda comprida demais para ler |
+| `conferir-atraso.py` e `alinhar_boca.py` | boca fora da voz: um mede, o outro acerta |
+| `conferir_boca_muda.py` | cena que continua mexendo depois que a fala acabou |
+| `conferir-pedido.py` | pedido de vídeo incompleto: recusa antes de gastar crédito |
+
+Eles medem. Quem olha e ouve no fim é você.
+
+## O que tem em cada pasta
+
+| Pasta | O que é |
+| --- | --- |
+| `skill/video/` | o que o Claude lê: a ordem, as regras e os moldes |
+| `skill/video/receitas/` | as quatro receitas de cima |
+| `skill/video/conferencia/` | os programas que conferem |
+| `skill/video/modelos/` | moldes em branco: roteiro, pedidos de imagem, "como foi feito", página do vídeo |
+| `programas/` | o ensaio em 3D com manequins, a medida da câmera e a montagem |
+| `docs/` | instalação, perguntas, histórico e de onde veio cada regra |
+| `instalar.sh` | liga a skill ao Claude Code |
+
+## Onde ficam os seus vídeos
 
 ```
 Projetos Vídeos/
@@ -102,6 +148,10 @@ Quando você diz "terminamos", a skill mostra a lista do que não serve mais e, 
 - Um gerador de imagem e um de vídeo, com a sua conta. Sem eles, dá para ir até o ensaio em 3D, editar gravação, animar e fazer carrossel.
 
 Feito e testado em Mac com chip Apple. Os programas têm caminho para Linux, **ainda sem teste**. No Windows, só pelo WSL, também sem teste.
+
+## Quanto custa
+
+A skill é de graça. Você paga o Claude Code e os geradores que usar. Editar gravação, carrossel, animação e o ensaio em 3D não gastam crédito de gerador. Num filme, conte de duas a três vezes os segundos do vídeo final, porque teste e correção entram na conta. O custo aparece antes de cada cena, e nada é gerado sem o seu ok.
 
 ## Usar com cuidado
 
