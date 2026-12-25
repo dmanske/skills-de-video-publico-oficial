@@ -1,6 +1,6 @@
 ---
 name: video
-description: Faz vídeo com IA do começo ao fim - filme, clipe, cena refeita, história criada do zero ou Reels. Descobre pelo contexto o que a pessoa quer, confere e instala os programas que faltam, se adapta aos geradores que ela usa, junta as referências antes de criar imagem, ensaia em 3D antes de gastar crédito e cuida da pasta, da página e da limpeza de cada projeto. Use quando a pessoa digitar /video ou disser "vamos fazer um vídeo", "vamos fazer um filme", "vamos fazer um clipe", "quero refazer essa cena comigo", "tive uma ideia de vídeo", "faz um Reels", "atualiza meus projetos", "atualiza a página dos meus vídeos" ou "terminamos o vídeo".
+description: Faz vídeo com IA do começo ao fim - filme, clipe, cena refeita, história criada do zero ou Reels - e também corta e legenda gravação, anima números e telas, monta carrossel e refaz o formato de um Reels de referência. Descobre pelo contexto o que a pessoa quer, confere e instala os programas que faltam, se adapta aos geradores que ela usa, junta as referências antes de criar imagem, ensaia em 3D antes de gastar crédito e cuida da pasta, da página e da limpeza de cada projeto. Use quando a pessoa digitar /video ou disser "vamos fazer um vídeo", "vamos fazer um filme", "vamos fazer um clipe", "quero refazer essa cena comigo", "tive uma ideia de vídeo", "faz um Reels", "faz igual a esse Reels", "corta e legenda esse vídeo", "faz um carrossel", "atualiza meus projetos", "atualiza a página dos meus vídeos" ou "terminamos o vídeo".
 ---
 
 # Vídeo
@@ -18,10 +18,24 @@ Descobrir pelo que ela disse e contar em uma linha o que entendeu ("Entendi: ví
 | Conta uma ideia, sem original | Do zero | o roteiro que ela aprovar |
 | Quer um vídeo curto para postar, falando ou explicando | Reels | a fala |
 | Já gravou e quer cortar ou pôr legenda | Edição | a gravação |
+| Mostra um Reels e quer um no mesmo jeito | Formato de referência | o ritmo da referência |
+| Números, telas ou títulos, sem gravação | Animação | o roteiro que ela aprovar |
+| Várias imagens para deslizar no feed | Carrossel | não é vídeo |
 
 - "Igual àquele" pode ser a mesma cena ou o mesmo jeito. Se ela contou uma ideia própria, é o jeito.
-- **Edição** não passa pelas 9 etapas: transcrever, propor os cortes, mostrar, cortar com ffmpeg, legendar, conferir.
+- **Edição, Animação e Carrossel** não passam pelas 9 etapas: seguir a receita.
 - **Reels** usa as etapas 1, 2, 3, 7, 8 e 9; o ensaio em 3D só entra se houver câmera em movimento.
+
+## Receitas prontas: olhar primeiro
+
+Pedido que cai numa linha: ler o `RECEITA.md` inteiro e seguir. Os caminhos de cada receita partem da pasta dela.
+
+| Ela pede | Receita |
+| --- | --- |
+| "Faz igual a esse Reels, comigo" | `receitas/clonar-reels/RECEITA.md` |
+| "Faz um carrossel" | `receitas/carrossel/RECEITA.md` |
+| "Corta os erros e põe legenda" | `receitas/editar-gravacao/RECEITA.md` |
+| "Um vídeo com os números", "mostra como a função trabalha" | `receitas/animacao/RECEITA.md` |
 
 ## 2. A ordem
 
@@ -44,10 +58,16 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 ## 3. Antes da etapa 1
 
 1. **Programas da pessoa:** `programas-da-pessoa.md`. Na primeira vez, perguntar com que ela trabalha e guardar. Em computador novo, `bash conferir-programas.sh` diz o que falta; com um ok só, `bash conferir-programas.sh --instalar`.
-2. **Pasta do vídeo:** `pasta-e-limpeza.md`. Criar a pasta inteira, com `video.json` e `COMO-FOI-FEITO.md` dos `modelos/`.
+2. **Qual ferramenta:** primeiro a receita. Se ela tiver uma skill própria para o serviço (`editonny` para editar, `hyperframes` para animar, uma de legenda para traduzir), oferecer. Dúvida entre duas: dizer as duas com um exemplo e a recomendação.
+3. **Pasta do vídeo:** `pasta-e-limpeza.md`. Criar a pasta inteira, com `video.json` e `COMO-FOI-FEITO.md` dos `modelos/`.
 
 ## 4. Regras que valem sempre
 
+- **Transcrever a fala inteira primeiro** (`python3 transcrever.py <video> palavras.json`), inclusive a do vídeo de referência, antes de cortar ou escrever. Usar o que foi falado em vez de perguntar de novo.
+- **Formato já dito: fazer só aquele.** Sem formato, perguntar. Mais de uma roupa: perguntar qual, e a mesma no vídeo inteiro.
+- **Texto** (fala, legenda, tela): frase inteira, maiúscula no começo, pontuação no fim, uma voz só. Com `stop-slop` e `humanizer` instaladas, passar as duas, menos em legenda traduzida.
+- **Prévia de todas as telas antes de gastar ou renderizar:** `conferencia/previa-conferencia.html`, com enquadramento, legenda, elementos, som e custo.
+- **Som:** música 12 a 15 dB abaixo da voz; final perto de −14 LUFS, pico abaixo de −1.
 - **Sem referência não se pede imagem.** Perguntar antes o que ela tem (`banco-de-referencia.md`).
 - **Rosto de pessoa real só a partir de foto real, e só de quem topou.** Não inventar expressão. Menor de idade só com a autorização dos responsáveis, em cena leve e com a própria roupa da foto; nunca em luta, nudez, perigo ou situação que constranja.
 - **Nunca** fazer vídeo sexual, de humilhação, de crime ou de fala inventada de pessoa real, nem que se passe por gravação verdadeira. Imitação de famoso é aviso claro de IA e uso em casa. Postou, dizer que é IA.
@@ -57,6 +77,10 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 - **Defeito se gera de novo,** só no trecho ruim, e se mostra o trecho sozinho.
 - **Material de terceiros** (filme, música, voz de ator): o vídeo fica em casa. Não clonar voz sem autorização do dono dela.
 - **Chave e senha** nunca no chat, no repositório nem na pasta do vídeo.
+
+## Antes de mostrar o vídeo pronto
+
+`python3 conferencia/conferir-final.py <video.mp4>`: volume, pico, quadro preto, imagem parada e trecho mudo. Corrigir ou explicar cada aviso, olhar fotos de 5 momentos e transcrever. Os outros programas (boca, legenda, piscada, música) estão em `conferencia/LEIA-ME.md`.
 
 ## 5. Durante e depois
 
@@ -76,3 +100,5 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 | `pasta-e-limpeza.md` | etapa 1 e fim |
 | `tecnica.md` | quando for usar os programas de `programas/` |
 | `modelos/` | moldes prontos |
+| `receitas/` | carrossel, edição, animação e formato de referência |
+| `conferencia/` | programas que medem som, boca e legenda |

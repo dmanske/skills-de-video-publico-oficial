@@ -1,6 +1,6 @@
 # Técnica: os programas de `programas/`
 
-A pasta `programas/` vem junto do repositório. O endereço dela fica em `~/.config/video/programas.json`, na chave `programas` (o instalador grava).
+A pasta `programas/` vem junto do repositório, duas pastas acima da pasta real da skill (`<skill>/../../programas`).
 
 ## Ensaio em 3D
 

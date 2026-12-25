@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000}
+  .s{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--texto);font-family:var(--fonte-texto);overflow-wrap:anywhere;
+    background:radial-gradient(900px 900px at 70% 60%,var(--brilho) 0%,var(--fundo) 62%)}
+  .cab{position:absolute;left:70px;right:70px;top:70px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-weight:800;font-size:28px}
+  .eu{display:flex;align-items:center;gap:16px;min-width:0}
+  .logo{flex:none;width:62px;height:62px;border-radius:50%;object-fit:cover;background:var(--destaque);color:var(--sobre);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  .cont{color:var(--apoio);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .meio{position:absolute;left:70px;right:70px;top:180px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+  .rot{font-weight:800;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--destaque);margin-bottom:-12px}
+  h2{font-family:var(--fonte-titulo);font-weight:900;font-size:96px;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+  em{font-style:normal;color:var(--destaque)}
+  p{font-size:38px;font-weight:600;line-height:1.32}
+  .card,.cx{background:var(--cartao);border:2px solid var(--borda);border-radius:28px;padding:28px 32px}
+  .card{display:flex;gap:28px;align-items:center}
+  .card div:last-child{min-width:0}
+  .ic{flex:none;min-width:96px;height:96px;padding:0 14px;border-radius:22px;background:var(--destaque);color:var(--sobre);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:42px;white-space:nowrap}
+  h3{font-size:36px;margin-bottom:6px}
+  .card p{font-size:28px;color:var(--apoio)}
+  .cx b{display:block;font-size:24px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;color:var(--apoio)}
+  .cx.bom{border-color:var(--destaque)} .cx.bom b{color:var(--destaque)}
+  .nota{font-size:28px;color:var(--apoio)}
+  .num{font-family:var(--fonte-titulo);font-size:220px;font-weight:900;line-height:1;color:var(--destaque);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .img{width:100%;height:420px;object-fit:cover;border-radius:28px}
+  .botao{align-self:flex-start;background:var(--destaque);color:var(--sobre);font-weight:800;font-size:34px;border-radius:999px;padding:20px 40px}
+  .pe{position:absolute;left:70px;right:70px;bottom:62px;text-align:right;font-weight:800;font-size:26px;white-space:nowrap}
+  .capa .meio h2{font-size:120px}
+  .capa .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .capa .veu{position:absolute;inset:0;background:linear-gradient(0deg,var(--fundo) 30%,transparent 90%)}
+  .capa .meio.comfoto{justify-content:flex-end}
+  .final .meio{align-items:center;text-align:center} .final .botao{align-self:center}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script src="marca.js"></script>
+<script src="telas.js"></script>
+<script>
+  const M = window.MARCA, T = window.TELAS;
+  const n = Math.min(T.length, Math.max(1, +(new URLSearchParams(location.search).get("s") || 1))), c = T[n - 1];
+  for (const [k, v] of Object.entries(M.cores)) document.documentElement.style.setProperty("--" + k, v);
+  document.documentElement.style.setProperty("--fonte-titulo", M.fontes.titulo);
+  document.documentElement.style.setProperty("--fonte-texto", M.fontes.texto);
+  const rico = (t = "") => t.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  const logo = M.logo ? `<img class="logo" src="${M.logo}" alt="">` : `<div class="logo">${M.nome[0]}</div>`;
+  const cab = `<div class="cab"><div class="eu">${logo}<span>${M.perfil}</span></div><div class="cont">${n} / ${T.length}</div></div>`;
+  const pe = n < T.length ? `<div class="pe">Arraste para o lado <em>&rarr;</em></div>` : "";
+  const topo = `${c.rotulo ? `<div class="rot">${c.rotulo}</div>` : ""}<h2>${rico(c.titulo)}</h2>`;
+  const corpo = {
+    capa: () => `${topo}<p>${rico(c.texto)}</p>${c.botao ? `<div class="botao">${c.botao}</div>` : ""}`,
+    lista: () => topo + c.itens.map(([i, h, p]) => `<div class="card"><div class="ic">${i}</div><div><h3>${rico(h)}</h3><p>${rico(p)}</p></div></div>`).join(""),
+    comparacao: () => `${topo}<div class="cx"><b>&#10005; ${c.ruim[0]}</b><p>${rico(c.ruim[1])}</p></div><div class="cx bom"><b>&#10003; ${c.bom[0]}</b><p>${rico(c.bom[1])}</p></div>${c.nota ? `<div class="nota">${rico(c.nota)}</div>` : ""}`,
+    prova: () => `${topo}${c.imagem ? `<img class="img" src="${c.imagem}" alt="">` : ""}${c.numero ? `<div class="num">${c.numero}</div>` : ""}<p>${rico(c.legenda)}</p>`,
+    final: () => `${logo.replace('class="logo"', 'class="logo" style="width:220px;height:220px;font-size:100px"')}${topo}<p>${rico(c.texto)}</p><div class="botao">${c.botao}</div>`,
+  }[c.tipo]();
+  const foto = c.tipo === "capa" && c.foto ? `<img class="foto" src="${c.foto}" alt=""><div class="veu"></div>` : "";
+  document.getElementById("raiz").innerHTML = `<div class="s ${c.tipo}" id="s">${foto}${c.tipo === "capa" || c.tipo === "final" ? "" : cab}<div class="meio${foto ? " comfoto" : ""}">${corpo}</div>${pe}</div>`;
+  document.body.dataset.total = T.length;
+  Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => (document.body.dataset.falta = i.getAttribute("src"))))])
+    .then(() => (document.body.dataset.pronto = "1"));
+</script>
+</body>
+</html>

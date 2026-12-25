@@ -60,6 +60,8 @@
 - Música 12 a 15 dB abaixo da voz; final em −14 LUFS.
 - Legenda: começa com maiúscula, termina com pontuação, frase inteira, no tempo da primeira palavra.
 
+**Boca e legenda:** os programas de medir estão em `conferencia/LEIA-ME.md`.
+
 ## 9. Montagem
 
 - Uma lista só de cortes (`montagem.json`) e o `montar.py`. Mudou um corte, muda uma linha.

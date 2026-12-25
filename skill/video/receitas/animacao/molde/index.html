@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  /* cores num lugar só */
+  :root { --fundo: #14201c; --cartao: #1c2b25; --destaque: #e0a526; --texto: #f4f1e8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fundo); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--fundo); color: var(--texto); font-family: "Inter", sans-serif; }
+  .cena { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 48px; padding: 260px 200px 420px 120px; text-align: center; overflow-wrap: anywhere; }
+  h1 { font-size: 100px; line-height: 1.08; font-weight: 900; margin: 0 40px; }
+  em { font-style: normal; color: var(--destaque); }
+  .num { font-size: 260px; font-weight: 900; color: var(--destaque); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  p { font-size: 52px; line-height: 1.3; font-weight: 600; }
+  .item { background: var(--cartao); border-radius: 32px; padding: 40px; font-size: 52px; font-weight: 700; text-align: left; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <section id="titulo" class="clip cena" data-start="0" data-duration="3" data-track-index="1">
+    <h1 id="t1">Três números da <em>nossa semana</em></h1>
+  </section>
+  <section id="numero" class="clip cena" data-start="3" data-duration="3" data-track-index="1">
+    <div class="num" id="n1">0</div>
+    <p id="n2">pães assados por dia (exemplo)</p>
+  </section>
+  <section id="passos" class="clip cena" data-start="6" data-duration="4" data-track-index="1">
+    <div class="item">1. Massa descansada</div>
+    <div class="item">2. Forno bem quente</div>
+    <div class="item">3. Pão na vitrine às 7h</div>
+  </section>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const conta = { v: 0 };
+  tl.from("#t1", { y: 80, scale: 0.94, duration: 0.6, ease: "power3.out" }, 0); // já aparece no quadro 0, que é a capa
+  tl.to(conta, { v: 120, duration: 1.6, ease: "power2.out", onUpdate: () => (document.getElementById("n1").textContent = Math.round(conta.v)) }, 3.1);
+  tl.from("#n2", { opacity: 0, duration: 0.4 }, 3.5);
+  tl.from(".item", { x: -90, opacity: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 6.1);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

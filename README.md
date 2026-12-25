@@ -2,7 +2,7 @@
 
 Você diz "vamos fazer um vídeo" ao [Claude Code](https://claude.com/claude-code), e ele conduz: roteiro, referências, ensaio em 3D, cenas, som e montagem. Uma etapa por vez, e a próxima só começa com o seu ok.
 
-Serve para filme, clipe, cena refeita, história inventada e Reels. **Você usa os geradores que já tem** (Muse, Flow, Higgsfield, Kling, ElevenLabs ou outros): a skill pergunta na primeira vez e adapta os pedidos.
+Serve para filme, clipe, cena refeita, história inventada e Reels. Também corta e legenda uma gravação sua, anima números e telas e monta carrossel. **Você usa os geradores que já tem** (Muse, Flow, Higgsfield, Kling, ElevenLabs ou outros): a skill pergunta na primeira vez e adapta os pedidos.
 
 ![Ensaio em 3D do exemplo: dois manequins se encontram e apertam as mãos, em três planos](docs/ensaio-exemplo.jpg)
 
@@ -56,6 +56,19 @@ Abra uma conversa nova e conte a ideia:
 | 8. Som | voz, efeitos, música, legenda | escolhe a voz | pode |
 | 9. Montagem | final, revisão, documentação e limpeza | aprova | não |
 
+## Receitas prontas
+
+Para pedidos que não precisam das nove etapas:
+
+| Você fala | Receita | Gasta? |
+| --- | --- | --- |
+| "Corta os erros e põe legenda nesse vídeo" | [editar gravação](skill/video/receitas/editar-gravacao/RECEITA.md): tira pausas e erros, legenda e confere | não |
+| "Faz um carrossel sobre tal assunto" | [carrossel](skill/video/receitas/carrossel/RECEITA.md): telas em HTML fotografadas, com a marca num arquivo só | não |
+| "Um vídeo com os números do mês" | [animação](skill/video/receitas/animacao/RECEITA.md): títulos, números e telas com HyperFrames | não |
+| "Faz um igual a esse Reels, comigo" | [formato de referência](skill/video/receitas/clonar-reels/RECEITA.md): o mesmo ritmo, com outro texto, outra pessoa e outra voz | o gerador de vídeo |
+
+Em `skill/video/conferencia/` ficam os [programas que conferem o vídeo](skill/video/conferencia/LEIA-ME.md): volume, quadro preto, imagem parada, boca fora da voz e legenda comprida.
+
 ## Onde fica cada coisa
 
 ```
@@ -85,8 +98,8 @@ Quando você diz "terminamos", a skill mostra a lista do que não serve mais e, 
 ## O que precisa ter
 
 - Claude Code.
-- ffmpeg, Node, Google Chrome e Python 3. O `bash skill/video/conferir-programas.sh --instalar` instala o que dá.
-- Um gerador de imagem e um de vídeo, com a sua conta. Sem eles, dá para ir até o ensaio em 3D.
+- ffmpeg, Node, Google Chrome e Python 3. Para transcrever e legendar, também o Whisper. O `bash skill/video/conferir-programas.sh --instalar` instala o que dá.
+- Um gerador de imagem e um de vídeo, com a sua conta. Sem eles, dá para ir até o ensaio em 3D, editar gravação, animar e fazer carrossel.
 
 Feito e testado em Mac com chip Apple. Os programas têm caminho para Linux, **ainda sem teste**. No Windows, só pelo WSL, também sem teste.
 
@@ -94,6 +107,7 @@ Feito e testado em Mac com chip Apple. Os programas têm caminho para Linux, **a
 
 - Ponha no vídeo só quem topou. Menor de idade, só com os responsáveis, em cena leve.
 - Filme, música e voz de outras pessoas: o vídeo fica em casa.
+- De um Reels de referência, só o formato e o ritmo: nunca a marca, o texto por inteiro ou a pessoa.
 - Ao postar, diga que foi feito com IA.
 
 ## Documentos
