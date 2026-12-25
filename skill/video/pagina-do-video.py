@@ -172,7 +172,9 @@ class Pagina:
 
     def comparacao(self):
         """Folhas de comparar-final.py: original, ensaio em 3D e final de cada plano."""
-        return self.grade(arquivos(self.b / "6 - Versões/Comparação final", IMG))
+        pasta = self.b / "6 - Versões/Comparação final"
+        folhas = self.grade(arquivos(pasta, IMG)); completa = pasta / "Comparação completa.html"
+        return (f'<p><a class="botao" href="{self.rel(completa)}">Ver a comparação completa</a></p>' if completa.exists() else "") + folhas
 
     def nao_usadas(self):
         """Cenas geradas que não entraram no final: ficam guardadas para outro vídeo."""

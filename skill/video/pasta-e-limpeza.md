@@ -52,7 +52,7 @@ Todo vídeo que teve ensaio em 3D termina com ela: uma folha por plano, com o or
 3. **Olhar as folhas:** as três colunas têm de mostrar o mesmo momento. Fora do compasso, acertar o tempo e refazer.
 4. **Na limpeza,** as comparações do caminho saem e fica **só a definitiva**. O final mudou depois: refazer.
 
-A página do vídeo mostra as folhas em "Original, 3D e final".
+O programa monta também a `Comparação completa.html`, com o vídeo inteiro de cima a baixo: escrever em `texto` o que acontece em cada plano. A página do vídeo mostra tudo em "Original, 3D e final". **Abrir a completa na tela da pessoa ao terminar.**
 
 ## Cenas geradas que não entraram
 
