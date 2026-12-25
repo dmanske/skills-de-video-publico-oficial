@@ -36,11 +36,32 @@ Projetos Vídeos <Nome da pessoa>/
 - Na frente, só o final e o atalho. As fotos reais das pessoas valem para vários vídeos: sugerir uma pasta `Pessoas/` na pasta geral, fora de qualquer repositório.
 - **`Chegando/`:** como o pedido entra e como a imagem aprovada vai para o lugar certo, em `programas-da-pessoa.md`.
 
+## Quem guarda por marca
+
+Serve para quem faz vídeo, carrossel, logo e papel de parede para mais de uma marca. A pasta geral ganha um andar: a **marca primeiro, as gavetas dentro**.
+
+```
+Projetos <Nome da pessoa>/
+├── Ver meus projetos.html
+└── <Marca>/
+    ├── Vídeos/<Assunto>/          as pastas numeradas de cima
+    ├── Carrosséis/<Assunto>/      idem; na frente, só as telas aprovadas, numeradas
+    ├── Papel de parede/  Artes e banners/  Logo e marca/  Ideias/
+    ├── Materiais/                 o que se repete: final padrão, kit, sons
+    └── Documentos/                guias e estratégia
+```
+
+- Só as gavetas que a marca usa. Ideia que não foi escolhida vai para `Ideias/`, não para o lixo.
+- **O mesmo assunto tem o mesmo nome** em `Vídeos/` e `Carrosséis/`: na página vira um cartão com os dois botões.
+- O `--projetos` percebe as marcas sozinho e faz o `Ver meus projetos.html` (`pagina_geral.py`), com filtro por marca e por tipo e busca.
+- **Situação de cada peça** (em andamento, aprovado, publicado): campo `situacao` do `video.json`, no vídeo e no carrossel. Mudou, atualizar no mesmo dia.
+- O que existe só numa nuvem ou num HD entra em `Guardado em outro lugar.json`, na pasta geral (formato no começo do `pagina_geral.py`).
+
 ## Guardar, juntar e atualizar
 
 - **Guardar num HD ou numa nuvem:** arrastar a pasta do filme. Antes, `python3 pagina-do-video.py --nomes "<pasta>" --arrumar`: nome com acento gravado do jeito errado some em HD exFAT.
 - **Juntar filmes de vários computadores:** pôr as pastas dos filmes na mesma pasta geral. Dois filmes com o mesmo nome: perguntar antes, nunca pôr um por cima do outro.
-- **"Atualiza meus projetos", "atualiza a documentação dos meus projetos", "refaz a página dos filmes":** rodar `python3 pagina-do-video.py --projetos "<pasta geral>"` no lugar que a pessoa disser (sem dizer, a pasta geral deste computador). Ele acha todos os filmes, mesmo em subpastas, atualiza a página de cada um e refaz o `Ver meus vídeos.html`. Dizer quantos achou e quais ficaram sem ficha.
+- **"Atualiza meus projetos", "atualiza a documentação dos meus projetos", "refaz a página dos filmes":** rodar `python3 pagina-do-video.py --projetos "<pasta geral>"` no lugar que a pessoa disser (sem dizer, a pasta geral deste computador). Ele acha todos os filmes, mesmo em subpastas, atualiza a página de cada um e refaz a página geral. Dizer quantos achou e quais ficaram sem ficha.
 - Ao criar um filme e ao fim de cada etapa, rodar o `--projetos` na pasta geral em vez de só a página do filme.
 
 ## Original, 3D e final: uma comparação só, a definitiva

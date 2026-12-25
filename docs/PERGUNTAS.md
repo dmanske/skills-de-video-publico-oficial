@@ -16,6 +16,6 @@
 
 **A página mostra a miniatura e diz que o original não está no computador.** O arquivo foi movido ou está em outro disco. Traga de volta ou diga "atualiza meus projetos".
 
-**Passei os vídeos para um HD. E a página?** Abra o `Ver meus vídeos.html` do HD e clique em "Como atualizar esta página". O texto para colar no Claude já vem com o caminho certo.
+**Passei os vídeos para um HD. E a página?** Abra o `Ver meus vídeos.html` (ou `Ver meus projetos.html`) do HD e clique em "Como atualizar esta página". O texto para colar no Claude já vem com o caminho certo.
 
 **Posso usar em outro assistente que não o Claude Code?** Os textos e os programas são arquivos comuns. A instalação automática é só para o Claude Code.

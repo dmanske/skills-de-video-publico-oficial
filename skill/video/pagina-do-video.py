@@ -2,7 +2,8 @@
 """Página de cada vídeo e a página geral, montadas a partir das pastas.
 
 Uso:  python3 pagina-do-video.py --projetos "<pasta geral>"   acha todos os vídeos, atualiza cada página e refaz o "Ver meus vídeos.html",
-            separado por tipo. Serve em qualquer lugar: a pasta do computador, um HD externo, uma nuvem.
+            separado por tipo. Pasta guardada por marca (Padaria/Vídeos/..., Padaria/Carrosséis/...) ganha o "Ver meus projetos.html",
+            de pagina_geral.py. Serve em qualquer lugar: a pasta do computador, um HD externo, uma nuvem.
       python3 pagina-do-video.py "<pasta do vídeo>"           só a página de um
       python3 pagina-do-video.py --nomes "<pasta>" [--arrumar]   acha nome com acento gravado do jeito que o HD exFAT não abre
 Rodar ao fim de cada etapa. Só lê as pastas; escreve em pagina-do-video/, no atalho "Abrir a página do vídeo.html" e na página geral.
@@ -77,7 +78,7 @@ class Pagina:
         self.cfg = json.loads(cfg.read_text(encoding="utf-8")) if cfg.exists() else {}
         if not cfg.exists():  # projeto sem ficha: não inventar a etapa
             tem = any(self.filme.glob("*Final*.mp4"))
-            self.cfg = {"etapa": 10 if tem else 0, "situacao": "Pronto" if tem else "Etapa não informada"}
+            self.cfg = {"etapa": 10 if tem else 0, "situacao": "Pronto" if tem else "Sem final aprovado"}
         self.fila, self.usadas, self.n = [], set(), 0
         self.legendas = {}
 
@@ -205,6 +206,11 @@ class Pagina:
         final = (self.doc / caminho).resolve() if caminho else next(iter(sorted(self.filme.glob("*Final*.mp4"))), None)
         alvo = self.saida / "filme.mp4"
         marca = self.saida / "filme.origem"
+        self.tocar = "filme.mp4"
+        if final and final.exists() and not alvo.exists() and FF and final.suffix.lower() == ".mp4":
+            if "Video: h264" in subprocess.run([FF, "-i", str(final)], capture_output=True, text=True).stderr:
+                self.tocar = self.rel(final); self.final = final
+                return True
         if final and final.exists() and FF:
             chave = f"{final.name} {final.stat().st_size}"
             if not alvo.exists() or not marca.exists() or marca.read_text(encoding="utf-8") != chave:
@@ -215,7 +221,7 @@ class Pagina:
 
     def capa(self):
         """capa_segundo no video.json escolhe o quadro do filme; senão, a Capa do final.jpg."""
-        s, filme, c = self.cfg.get("capa_segundo"), self.saida / "filme.mp4", self.doc / "Capa do final.jpg"
+        s, filme, c = self.cfg.get("capa_segundo"), getattr(self, "final", self.saida / "filme.mp4"), self.doc / "Capa do final.jpg"
         if s is not None and filme.exists() and FF:
             nome = f"capa-{s}.jpg"
             if not (self.saida / "mini" / nome).exists():
@@ -228,12 +234,12 @@ class Pagina:
         nome = self.cfg.get("nome", self.filme.name)
         etapa = int(self.cfg.get("etapa", 1)); pronto = etapa > 9
         tem_filme, capa = self.filme_leve(), self.capa()
-        if tem_filme and not capa: capa = self.mini(self.saida / "filme.mp4")
+        if tem_filme and not capa: capa = self.mini(getattr(self, "final", self.saida / "filme.mp4"))
         partes = [("Referências", self.referencias()), ("Pedidos de imagem", self.pedidos()), ("Ensaio em 3D", self.ensaio()), ("Original, 3D e final", self.comparacao()), ("Cenas não usadas", self.nao_usadas()), ("Versões", self.versoes()), ("Documentos", self.documentos())]
         vazio = {"Referências": "Nenhuma referência ainda. Elas entram na etapa 2: fotos, lugar, roupa, objetos, estilo e som.", "Pedidos de imagem": "Nenhum pedido ainda.", "Ensaio em 3D": "Nenhum ensaio ainda. Ele entra na etapa 4.", "Versões": "Nenhum vídeo ainda."}
         ids = {"Referências": "ref", "Pedidos de imagem": "ped", "Ensaio em 3D": "ens", "Original, 3D e final": "cmp", "Cenas não usadas": "nao", "Versões": "ver", "Documentos": "doc"}
         trilha = "".join(f'<li class="{"feito" if i < etapa else "agora" if i == etapa else ""}"><b>{i}</b>{e(n)}{"<em>agora</em>" if i == etapa else ""}</li>' for i, n in enumerate(ETAPAS, 1))
-        topo = f'<video controls playsinline preload="metadata" src="filme.mp4" poster="{capa}"></video>' if tem_filme else ""
+        topo = f'<video controls playsinline preload="metadata" src="{self.tocar}" poster="{capa}"></video>' if tem_filme else ""
         partes = [(t, h) for t, h in partes if h or t not in ("Original, 3D e final", "Cenas não usadas")]
         corpo = "".join(f'<section id="{ids[t]}"><h2>{t}</h2>{h or "<p>" + vazio.get(t, "Nada ainda.") + "</p>"}</section>' for t, h in partes)
         menu = "".join(f'<a href="#{ids[t]}">{t}</a>' for t, _ in partes)
@@ -299,7 +305,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == "--projetos":
         if not Path(a[1]).expanduser().is_dir(): sys.exit(f"não achei a pasta {a[1]}")
-        todos(Path(a[1]).expanduser().resolve())
+        import pagina_geral
+        raiz = Path(a[1]).expanduser().resolve()
+        if pagina_geral.tem_marcas(raiz): pagina_geral.Geral(raiz, sys.modules[__name__]).montar()
+        else: todos(raiz)
     elif len(a) in (2, 3) and a[0] == "--nomes": nomes(Path(a[1]).expanduser(), "--arrumar" in a)
     elif len(a) == 1 and not a[0].startswith("-"): Pagina(a[0]).montar()
     else: sys.exit(__doc__)

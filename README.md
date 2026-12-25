@@ -74,6 +74,8 @@ Projetos Vídeos/
         └── Chegando/                   o que a IA acabou de entregar, até você aprovar
 ```
 
+Faz vídeo e carrossel para mais de uma marca? Ponha uma pasta por marca, com `Vídeos/`, `Carrosséis/` e `Logo e marca/` dentro. A página geral vira `Ver meus projetos.html`, com filtro por marca e por tipo.
+
 Cada vídeo tem a própria página, atualizada ao fim de cada etapa, com as imagens, os pedidos, as versões e os documentos. Ela funciona sem internet, e a pasta pode ir inteira para um HD.
 
 ![Página geral, com os vídeos separados por tipo](docs/pagina-exemplo.jpg)
