@@ -170,11 +170,19 @@ class Pagina:
             grupos.setdefault(" / ".join(p.relative_to(raiz).parts[:-1]) or "O filme com os bonecos", []).append(p)
         return "".join(f"<h3>{e(g)} <small>{len(l)}</small></h3>" + self.grade(l) for g, l in sorted(grupos.items(), key=lambda x: (not any(p.suffix.lower() in VID for p in x[1]), ordem(x[0]))))
 
+    def comparacao(self):
+        """Folhas de comparar-final.py: original, ensaio em 3D e final de cada plano."""
+        return self.grade(arquivos(self.b / "6 - Versões/Comparação final", IMG))
+
+    def nao_usadas(self):
+        """Cenas geradas que não entraram no final: ficam guardadas para outro vídeo."""
+        return self.grade(arquivos(self.b / "4 - Cenas geradas/Não usadas", VID | IMG))
+
     def versoes(self):
         raiz, grupos = self.b / "6 - Versões", {}
         for p in arquivos(raiz, VID):
             partes = p.relative_to(raiz).parts
-            if partes[0] not in ("Conferências", "Montagem"):
+            if partes[0] not in ("Conferências", "Montagem", "Comparação final"):
                 grupos.setdefault(partes[0] if len(partes) > 1 else "Outras", []).append(p)
         return "".join(f"<h3>{e(g)} <small>{len(l)}</small></h3>" + self.grade(l) for g, l in sorted(grupos.items(), key=lambda x: ["Filme inteiro", "Trechos e testes", "Comparações"].index(x[0]) if x[0] in ("Filme inteiro", "Trechos e testes", "Comparações") else 9))
 
@@ -219,11 +227,12 @@ class Pagina:
         etapa = int(self.cfg.get("etapa", 1)); pronto = etapa > 9
         tem_filme, capa = self.filme_leve(), self.capa()
         if tem_filme and not capa: capa = self.mini(self.saida / "filme.mp4")
-        partes = [("Referências", self.referencias()), ("Pedidos de imagem", self.pedidos()), ("Ensaio em 3D", self.ensaio()), ("Versões", self.versoes()), ("Documentos", self.documentos())]
+        partes = [("Referências", self.referencias()), ("Pedidos de imagem", self.pedidos()), ("Ensaio em 3D", self.ensaio()), ("Original, 3D e final", self.comparacao()), ("Cenas não usadas", self.nao_usadas()), ("Versões", self.versoes()), ("Documentos", self.documentos())]
         vazio = {"Referências": "Nenhuma referência ainda. Elas entram na etapa 2: fotos, lugar, roupa, objetos, estilo e som.", "Pedidos de imagem": "Nenhum pedido ainda.", "Ensaio em 3D": "Nenhum ensaio ainda. Ele entra na etapa 4.", "Versões": "Nenhum vídeo ainda."}
-        ids = {"Referências": "ref", "Pedidos de imagem": "ped", "Ensaio em 3D": "ens", "Versões": "ver", "Documentos": "doc"}
+        ids = {"Referências": "ref", "Pedidos de imagem": "ped", "Ensaio em 3D": "ens", "Original, 3D e final": "cmp", "Cenas não usadas": "nao", "Versões": "ver", "Documentos": "doc"}
         trilha = "".join(f'<li class="{"feito" if i < etapa else "agora" if i == etapa else ""}"><b>{i}</b>{e(n)}{"<em>agora</em>" if i == etapa else ""}</li>' for i, n in enumerate(ETAPAS, 1))
         topo = f'<video controls playsinline preload="metadata" src="filme.mp4" poster="{capa}"></video>' if tem_filme else ""
+        partes = [(t, h) for t, h in partes if h or t not in ("Original, 3D e final", "Cenas não usadas")]
         corpo = "".join(f'<section id="{ids[t]}"><h2>{t}</h2>{h or "<p>" + vazio.get(t, "Nada ainda.") + "</p>"}</section>' for t, h in partes)
         menu = "".join(f'<a href="#{ids[t]}">{t}</a>' for t, _ in partes)
         modelo = (AQUI / "modelos/pagina-do-video.html").read_text(encoding="utf-8")

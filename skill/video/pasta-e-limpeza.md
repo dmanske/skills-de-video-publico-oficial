@@ -43,25 +43,44 @@ Projetos Vídeos <Nome da pessoa>/
 - **"Atualiza meus projetos", "atualiza a documentação dos meus projetos", "refaz a página dos filmes":** rodar `python3 pagina-do-video.py --projetos "<pasta geral>"` no lugar que a pessoa disser (sem dizer, a pasta geral deste computador). Ele acha todos os filmes, mesmo em subpastas, atualiza a página de cada um e refaz o `Ver meus vídeos.html`. Dizer quantos achou e quais ficaram sem ficha.
 - Ao criar um filme e ao fim de cada etapa, rodar o `--projetos` na pasta geral em vez de só a página do filme.
 
+## Original, 3D e final: uma comparação só, a definitiva
+
+Todo vídeo que teve ensaio em 3D termina com ela: uma folha por plano, com o original (se houver), o boneco e o final lado a lado, no começo, no meio e no fim do plano. Mostra de onde a cena veio e como ficou.
+
+1. **Durante o trabalho,** comparar à vontade; essas folhas vão para `6 - Versões/Comparações/`.
+2. **Aprovado o final,** escrever `6 - Versões/Comparação final/comparacao.json` (um item por plano; os tempos do 3D vêm do ensaio, e os do final, da lista de cortes) e rodar `python3 comparar-final.py "<comparacao.json>" "<pasta Comparação final>"`.
+3. **Olhar as folhas:** as três colunas têm de mostrar o mesmo momento. Fora do compasso, acertar o tempo e refazer.
+4. **Na limpeza,** as comparações do caminho saem e fica **só a definitiva**. O final mudou depois: refazer.
+
+A página do vídeo mostra as folhas em "Original, 3D e final".
+
+## Cenas geradas que não entraram
+
+Custaram crédito e podem servir a outro vídeo: **não são lixo.** Na limpeza, mover para `4 - Cenas geradas/Não usadas/`, com o nome da cena e o pedido que a gerou (`<cena> - V01.mp4` e `<cena> - V01 - pedido.txt`). A página mostra em "Cenas não usadas". Ao começar um vídeo novo, olhar essas pastas antes de gerar. Cópia processada (boca refeita, emenda, guia do 3D) de cena que não entrou sai na limpeza.
+
 ## Quando o filme acaba
 
 **Como saber:** "finalizado", "fim", "concluímos", "acabou", "tá pronto", "pode encerrar" ou parecido, sobre o **filme inteiro**. Se puder ser só a etapa ou a cena ("essa cena acabou"), perguntar em uma linha.
 
 1. **Conferir o final:** existe, abre, tem a duração certa e som. Sem isso, não limpar nada.
-2. **Separar pelo uso, não pela data:** abrir a lista de cortes e anotar cada cena, som e imagem que entra no final.
-3. **Mostrar a lista** do que sai, em grupos, com quantidade, tamanho e exemplo. O que der dúvida vai para "fica".
-4. **Esperar o ok.** Só então mandar para a **Lixeira**, nunca apagar direto nem esvaziar a Lixeira.
-5. **Arrumar:** nomes, pastas vazias, arquivos soltos no lugar certo.
-6. **Provar que dá para remontar:** todo arquivo citado na lista de cortes ainda existe.
-7. **Nomes prontos para HD:** rodar o `--nomes ... --arrumar` na pasta do filme.
-8. **Registrar:** `Versões/O que foi para a Lixeira (<data>).md`, com nome e motivo; `etapa: 10` no `video.json`; rodar a página de novo e abrir na tela.
-9. **Dizer** quanto vai liberar ao esvaziar a Lixeira.
+2. **Fazer a comparação definitiva** e guardar as cenas não usadas (seções acima).
+3. **Separar pelo uso, não pela data:** abrir a lista de cortes e anotar cada cena, som e imagem que entra no final.
+4. **Mostrar a lista** do que sai, em grupos, com quantidade, tamanho e exemplo. O que der dúvida vai para "fica".
+5. **Esperar o ok.** Só então mandar para a **Lixeira**, nunca apagar direto nem esvaziar a Lixeira.
+6. **Arrumar:** nomes, pastas vazias, arquivos soltos no lugar certo.
+7. **Provar que dá para remontar:** todo arquivo citado na lista de cortes ainda existe.
+8. **Nomes prontos para HD:** rodar o `--nomes ... --arrumar` na pasta do filme.
+9. **Registrar:** `Versões/O que foi para a Lixeira (<data>).md`, com nome e motivo; `etapa: 10` no `video.json`; rodar a página de novo e abrir na tela.
+10. **Dizer** quanto vai liberar ao esvaziar a Lixeira.
 
 | Fica sempre | Sai |
 | --- | --- |
 | o final e a página | versões antigas do filme inteiro e o que sobrou em `Chegando/` |
-| referências, catálogo e pedidos | cenas geradas que não entraram |
+| referências, catálogo e pedidos | trechos de teste |
 | cenas, sons e imagens usados no final | cópias repetidas e testes |
+| cenas geradas que não entraram, em `Não usadas/` | cópias processadas delas e guias do 3D |
+| a comparação definitiva: original, 3D e final | as comparações e folhas feitas no caminho |
+| o último ensaio em 3D aprovado | os ensaios anteriores |
 | lista de cortes, programas e ensaio em 3D | renders brutos, quadros soltos e temporários |
 | documentação e conferências citadas nela | pasta vazia |
 

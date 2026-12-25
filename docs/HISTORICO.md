@@ -2,4 +2,5 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 1.1.0 | 25/12/2026 | Todo vídeo com ensaio termina com uma comparação por plano (original, 3D e final). Cenas geradas que não entraram ficam em `Não usadas`, com o pedido, para outro vídeo. |
 | 1.0.0 | 25/12/2026 | Primeira versão pública: nove etapas, escolha dos programas da pessoa, ensaio em 3D com manequins, ficha medida, travas, montagem por lista, página de cada vídeo e limpeza no fim. |

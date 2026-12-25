@@ -65,4 +65,4 @@
 - Uma lista só de cortes (`montagem.json`) e o `montar.py`. Mudou um corte, muda uma linha.
 - Não emendar a pessoa com ela mesma sem outra imagem no meio.
 - Antes de mostrar: duração, som, começo, fim e uma folha de quadros do vídeo inteiro.
-- Aprovado: o final na frente da pasta, documentação completa e a limpeza.
+- Aprovado: o final na frente da pasta, a comparação definitiva (original, 3D e final), as cenas não usadas guardadas, a documentação completa e a limpeza (`pasta-e-limpeza.md`).

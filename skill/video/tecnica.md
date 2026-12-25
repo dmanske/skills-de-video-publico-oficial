@@ -24,6 +24,7 @@ Os quatro primeiros precisam do `npm run dev` ligado. Porta ocupada: `npx vite -
 | --- | --- |
 | `bash scripts/folha-de-quadros.sh "<video.mp4>" "<folha.jpg>"` | 8 quadros por segundo, para conferir |
 | `bash scripts/gerar-higgsfield.sh "<pasta do pedido>" V01 <segundos> <saldo mínimo>` | gera pelo Higgsfield, com trava do pedido, do ensaio e do saldo |
+| `python3 scripts/comparar-final.py "<comparacao.json>" "<pasta>"` | folha por plano: original, 3D e final |
 | `python3 scripts/montar.py "<pasta do vídeo>" "V01 - <nome>.mp4"` | monta pela lista `6 - Versões/Montagem/montagem.json` |
 
 Transcrição com o tempo das palavras: `whisper-cli -m <modelo> -l <língua> -ml 1 -oj <audio.wav>` (whisper.cpp) ou o que a pessoa usar.
