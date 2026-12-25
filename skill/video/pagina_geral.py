@@ -21,6 +21,11 @@ def subpastas(p):
     return sorted((x for x in p.iterdir() if x.is_dir() and not x.name.startswith(".")), key=lambda x: x.name.lower()) if p.is_dir() else []
 
 
+def programa(p):
+    """Pasta com um programa pronto: app de Mac, instalador, zip ou extensão do navegador."""
+    return (p / "manifest.json").is_file() or any(x.suffix.lower() in {".app", ".pkg", ".dmg", ".zip", ".exe", ".msi"} for x in p.iterdir())
+
+
 class Geral:
     def __init__(self, raiz, base):
         self.raiz, self.base = raiz, base  # base: o módulo pagina-do-video
@@ -53,6 +58,13 @@ class Geral:
         abre = f'<a class="capa" href="{pagina}">{img}</a>' if pagina else f'<button class="capa ver" aria-label="Ver {self.e(nome)}">{img}</button>' if fotos else f'<div class="capa">{img}</div>'
         return (f'<article class="c" data-t="{"|".join(tipos)}" data-b="{self.e((nome + " " + marca + " " + resumo).lower())}"' + (f' data-f="{dados}"' if dados else "") + f'>{abre}<h3>{self.e(nome)}</h3>'
                 + (f'<span class="s">{situacao}</span>' if situacao else "") + (f"<p>{resumo}</p>" if resumo else "") + f'<div class="bt">{botoes}</div></article>')
+
+    def icone(self, nome):
+        """Ícone de um app: a imagem de "Logo e marca" do projeto de mesmo nome."""
+        l = [f for d in self.raiz.glob(f"*/{nome}/Logo e marca") for f in self.fotos(d)]
+        if not l:  # extensão: o maior ícone que vem dentro dela
+            l = sorted((f for d in self.raiz.glob(f"*/{nome}/ico*") if d.is_dir() for f in self.fotos(d)), key=lambda f: -f.stat().st_size)
+        return self.mini(l[0]) if l else ""
 
     def mini(self, p):
         return ".pagina-geral/" + self.m.mini(p)
@@ -108,8 +120,13 @@ class Geral:
         for marca in marcas:
             c = self.videos_e_carrosseis(marca)
             for g in GAVETAS[2:]: c += self.imagens(marca, g, g)
-            if not any((marca / g).is_dir() for g in GAVETAS):  # marca sem gavetas (ex.: fotos de pessoas): uma pasta por cartão
-                for p in subpastas(marca): c += self.imagens(marca, p.name, "Outros")
+            if not any((marca / g).is_dir() for g in GAVETAS):  # sem gavetas próprias
+                for p in subpastas(marca):
+                    if programa(p): c.append(self.cartao(["Aplicativos"], p.name, marca.name, self.icone(p.name), "", "", self.pasta_botao(p)))
+                    elif any((p / g).is_dir() for g in GAVETAS + ["Documentos", "Materiais"]):  # um projeto dentro de outro (ex.: Projetos de Apps/FavX)
+                        fotos = self.fotos(p, True)
+                        c.append(self.cartao(["Projetos"], p.name, marca.name, self.icone(p.name) or (self.mini(fotos[0]) if fotos else ""), "", "", (f'<button class="p ver">Ver {len(fotos)}</button>' if fotos else "") + self.pasta_botao(p), fotos))
+                    else: c += self.imagens(marca, p.name, "Outros")  # ex.: fotos de pessoas, uma pasta por cartão
             pastas = "".join(f'<a target="_blank" href="{self.liga(p, "/")}">{self.e(p.name)}</a>' for p in subpastas(marca))
             k = len(secoes)
             secoes.append((-len(c), marca.name, f'<section class="m" id="m{k}"><h2>{self.e(marca.name)} <small>{len(c)}</small></h2><div class="pastas">{pastas}</div><div class="lista">{"".join(c)}</div></section>', f'<a href="#m{k}">{self.e(marca.name)}</a>'))
@@ -117,7 +134,7 @@ class Geral:
         menu = [x[3] for x in secoes]
         falhas = self.m.fazer_minis(); fora = self.fora()
         if fora: menu.append('<a href="#fora">Guardado em outro lugar</a>')
-        tipos = [t for t in GAVETAS + ["Outros"] if self.n.get(t)]
+        tipos = [t for t in GAVETAS + ["Aplicativos", "Projetos", "Outros"] if self.n.get(t)]
         chips = '<button data-t="" aria-pressed="true">Tudo</button>' + "".join(f'<button data-t="{t}" aria-pressed="false">{t} <small>{self.n[t]}</small></button>' for t in tipos)
         alvo = self.raiz / "Ver meus projetos.html"
         troca = {"REPO": self.base.REPO, "MENU": "".join(menu), "TIPOS": chips, "CORPO": "".join(x[2] for x in secoes) + fora}
