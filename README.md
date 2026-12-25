@@ -6,7 +6,7 @@ Você diz "vamos fazer um vídeo" ao [Claude Code](https://claude.com/claude-cod
 
 ![Ensaio em 3D do exemplo: dois manequins se encontram e apertam as mãos, em três planos](docs/ensaio-exemplo.jpg)
 
-**Neste README:** [o que dá para fazer](#o-que-dá-para-fazer) · [instalar](#instalar) · [seu primeiro vídeo](#seu-primeiro-vídeo-sem-gastar-nada) · [as nove etapas](#as-nove-etapas-de-um-filme) · [as receitas](#as-receitas-uma-por-uma) · [conferência](#os-programas-que-conferem-o-vídeo) · [o que tem em cada pasta](#o-que-tem-em-cada-pasta) · [quanto custa](#quanto-custa) · [cuidados](#usar-com-cuidado)
+**Neste README:** [o que dá para fazer](#o-que-dá-para-fazer) · [instalar](#instalar) · [seu primeiro vídeo](#seu-primeiro-vídeo-sem-gastar-nada) · [as nove etapas](#as-nove-etapas-de-um-filme) · [as receitas](#as-receitas-uma-por-uma) · [conferência](#os-programas-que-conferem-o-vídeo) · [o que tem em cada pasta](#o-que-tem-em-cada-pasta) · [os programas](#os-programas-que-ela-usa) · [quanto custa](#quanto-custa) · [cuidados](#usar-com-cuidado)
 
 ## O que dá para fazer
 
@@ -46,7 +46,7 @@ cd video-oficial-publica
 bash instalar.sh
 ```
 
-O instalador liga a skill e mostra o que falta no computador. Não apaga nem substitui nada seu. Detalhes em [docs/INSTALACAO.md](docs/INSTALACAO.md).
+O instalador liga a skill e mostra o que falta no computador. Não apaga nem substitui nada seu. Para pôr todos os programas de uma vez, veja [os programas que ela usa](#os-programas-que-ela-usa). Detalhes em [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 ## Seu primeiro vídeo, sem gastar nada
 
@@ -141,11 +141,56 @@ Cada vídeo tem a própria página, atualizada ao fim de cada etapa, com as imag
 
 Quando você diz "terminamos", a skill mostra a lista do que não serve mais e, com o seu ok, manda para a Lixeira.
 
-## O que precisa ter
+## Os programas que ela usa
 
-- Claude Code.
-- ffmpeg, Node, Google Chrome e Python 3. Para transcrever e legendar, também o Whisper. O `bash skill/video/conferir-programas.sh --instalar` instala o que dá.
-- Um gerador de imagem e um de vídeo, com a sua conta. Sem eles, dá para ir até o ensaio em 3D, editar gravação, animar e fazer carrossel.
+Você não instala um por um. Dentro da pasta baixada, um destes comandos resolve no Mac:
+
+```
+bash skill/video/conferir-programas.sh              mostra o que você já tem e o que falta
+bash skill/video/conferir-programas.sh --instalar   instala a base que falta
+bash skill/video/conferir-programas.sh --tudo       instala a base e os complementos
+```
+
+Ou peça ao Claude: "instala tudo o que a skill de vídeo precisa". Ele mostra a lista e espera o seu ok. O que você já tem não é mexido.
+
+### Base
+
+| Programa | Para que serve aqui | Preço | Instala sozinho? |
+| --- | --- | --- | --- |
+| [Claude Code](https://claude.com/claude-code) | é com ele que você conversa | plano pago do Claude | não, vem antes |
+| [Homebrew](https://brew.sh) | instala os outros no Mac | grátis | não: siga o site |
+| [git](https://git-scm.com) | baixa a skill e as atualizações | grátis | sim |
+| [ffmpeg](https://ffmpeg.org) | corta, junta e mede vídeo e som | grátis | sim |
+| [Whisper](https://github.com/ggml-org/whisper.cpp) (whisper.cpp) | escreve a fala, com o tempo de cada palavra | grátis | sim |
+| Modelo de voz do Whisper (488 MB) | sem ele o Whisper não transcreve | grátis | sim |
+| [Node](https://nodejs.org) 22 ou mais novo | ensaio em 3D, carrossel e animação | grátis | sim |
+| [Google Chrome](https://www.google.com/chrome) | mostra e fotografa as telas | grátis | sim |
+| Python 3 | montagem e conferência | grátis | no Mac, vem com as ferramentas da Apple |
+| [three.js](https://threejs.org) | desenha os manequins do ensaio | grátis | sim, dentro de `programas/` |
+
+### Complementos
+
+A skill funciona sem eles. Cada um melhora uma parte.
+
+| Programa | O que você ganha | Preço |
+| --- | --- | --- |
+| [editonny](https://github.com/soumatheusgomes/editonny) | edição completa de gravação: cortes, legenda e cenas animadas | grátis |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | mais modelos de animação, gráficos e legendas em movimento | grátis |
+| [Higgsfield](https://github.com/higgsfield-ai/cli), programa e skills | gera imagem e vídeo sem sair da conversa | grátis para instalar; gerar gasta crédito da sua conta |
+| [VoiceStudio](https://github.com/debpalash/VoiceStudio) | voz narrada no próprio computador | grátis; confira a licença da voz: a padrão não é para uso comercial |
+| [uv](https://docs.astral.sh/uv/) | a editonny usa para rodar | grátis |
+
+### Contas
+
+Entrar nas contas é sempre com você. A skill não pede nem guarda senha.
+
+| Conta | Para quê | É obrigatória? |
+| --- | --- | --- |
+| Claude | conversar com o Claude Code | sim |
+| Um gerador de imagem (Muse, Flow, ChatGPT ou outro) | lugar, roupa e a imagem de abertura | só para filme e clipe |
+| Um gerador de vídeo (Higgsfield, Kling, Flow ou outro) | as cenas em movimento | só para filme e clipe |
+| ElevenLabs, ou outra voz | narração e efeitos | não: dá para gravar no celular |
+| GitHub | nada aqui exige | não |
 
 Feito e testado em Mac com chip Apple. Os programas têm caminho para Linux, **ainda sem teste**. No Windows, só pelo WSL, também sem teste.
 

@@ -12,7 +12,7 @@
    bash instalar.sh
    bash skill/video/conferir-programas.sh --instalar
    ```
-   O primeiro liga a skill. O segundo instala os programas que faltam; no Mac, usa o [Homebrew](https://brew.sh).
+   O primeiro liga a skill. O segundo instala a base que falta; no Mac, usa o [Homebrew](https://brew.sh). Com `--tudo` no lugar de `--instalar`, entram também os complementos: editonny, HyperFrames, Higgsfield e VoiceStudio. A lista com o que cada um faz está no [README](../README.md#os-programas-que-ela-usa).
 4. Abra uma conversa nova no Claude Code e diga "vamos fazer um vídeo".
 
 O que só você faz: criar e entrar nas contas dos geradores. A skill não guarda senha nem chave.

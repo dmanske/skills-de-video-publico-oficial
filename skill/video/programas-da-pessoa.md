@@ -23,6 +23,7 @@ A pessoa só diz "vamos fazer um vídeo". Antes da etapa 1, sem ela pedir:
 
 1. Rodar `bash conferir-programas.sh`. Tudo certo: seguir sem comentar.
 2. Falta algo: dizer numa linha o que é e para que serve, pedir **um ok só** e rodar `bash conferir-programas.sh --instalar`.
+   Complementos (editonny, HyperFrames, Higgsfield, VoiceStudio) são opcionais: dizer o que cada um melhora no pedido dela e perguntar; com o ok, `--tudo`.
 3. Entregar a lista curta do que só ela faz: entrar nas contas (GitHub, gerador de imagem, gerador de vídeo, voz) e instalar o que o comando não conseguiu.
 4. Começar pelo roteiro e pelas referências enquanto o resto instala: as etapas 1 a 3 quase não dependem de programa.
 5. **As fotos das pessoas não vêm com a skill.** Conferir se estão neste computador; se não, pedir que ela copie (HD, cabo, nuvem).

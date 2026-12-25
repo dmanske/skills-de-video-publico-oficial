@@ -2,6 +2,7 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| 1.3.2 | 25/12/2026 | Lista de todos os programas no README. `conferir-programas.sh --tudo` instala também os complementos (editonny, HyperFrames, Higgsfield, VoiceStudio); a base passa a incluir o git e o modelo de voz do Whisper, que faltava. |
 | 1.3.1 | 25/12/2026 | README novo: o que dá para pedir, o primeiro vídeo sem gastar, cada receita explicada, os programas de conferência e o que tem em cada pasta. |
 | 1.3.0 | 25/12/2026 | Quatro receitas prontas: editar gravação (cortar pausa e erro, legendar), carrossel em código, animação sem gravação e formato de um Reels de referência. Programas de conferência de volume, imagem, boca e legenda, e transcrição com o tempo das palavras. |
 | 1.2.2 | 25/12/2026 | Papel de parede de um projeto que fica dentro de outra pasta também aparece na aba Papel de parede. |
