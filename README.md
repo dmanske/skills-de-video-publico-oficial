@@ -61,7 +61,7 @@ Para um filme, é só contar a ideia: "tive uma ideia de vídeo". Ele diz o que 
 
 ## As nove etapas de um filme
 
-Filme, clipe e cena passam por aqui. Uma etapa por vez, sempre com o seu ok.
+Toda cena criada por IA passa por aqui, com ou sem pessoa real: filme, clipe, cena refeita ou inventada. Uma etapa por vez, sempre com o seu ok. No Claude Code, dois programas guardam a ordem: `etapas.py` anota cada ok com as suas palavras e não deixa pular etapa, e `conferir-etapa.py` barra pedido de imagem ou de vídeo fora de ordem.
 
 | Etapa | O que acontece | O que você faz | Gasta? |
 | --- | --- | --- | --- |
@@ -100,6 +100,8 @@ Rodam no seu computador, sem custo. Os comandos estão no [LEIA-ME da conferênc
 | `conferir-atraso.py` e `alinhar_boca.py` | boca fora da voz: um mede, o outro acerta |
 | `conferir_boca_muda.py` | cena que continua mexendo depois que a fala acabou |
 | `conferir-pedido.py` | pedido de vídeo incompleto: recusa antes de gastar crédito |
+| `etapas.py` | etapa pulada ou sem o seu ok: mostra onde o vídeo está e o que falta |
+| `conferir-etapa.py` | pedido fora de ordem, rosto sem as 8 posições, lente diferente da medida no ensaio |
 
 Eles medem. Quem olha e ouve no fim é você.
 

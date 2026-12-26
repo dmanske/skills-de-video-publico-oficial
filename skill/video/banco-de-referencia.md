@@ -27,7 +27,7 @@ Numa mensagem só, com exemplo em cada linha. O que já se sabe, não perguntar 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1, encarada | Ana, perfil esquerdo | brava | ringue, lado da porta | calção azul | cadeado | falta a foto brava de lado | ela |
 
-Ela aprova a lista antes de qualquer pedido.
+Salvar em `2 - Referências/Tenho e falta.md` (molde em `modelos/`), com as respostas dela em cima. Ela aprova a lista antes de qualquer pedido, e o ok se anota com `python3 etapas.py aprovar "<pasta>" 2 "<frase dela>"`. Depois do ok, o andamento vai no `Catálogo.md`.
 
 ## 3. As pastas, dentro de `2 - Referências/`
 

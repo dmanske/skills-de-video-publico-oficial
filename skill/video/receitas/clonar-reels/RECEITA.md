@@ -5,6 +5,8 @@ legenda) e faz um vídeo sobre o assunto dela, com outra pessoa e outra voz.
 
 **Quando usar:** "quero um igual a esse Reels", "faz no jeito desse vídeo, comigo".
 
+**Caminho:** se a pessoa em cena for gerada por IA, o `video.json` leva `caminho: completo` e valem as 9 etapas da skill, com ensaio em 3D. Com a pessoa gravada de verdade, `curto`.
+
 ## O que pode e o que não pode
 
 - **Rosto e voz só de quem autorizou.** A própria pessoa, alguém que topou ou um personagem inventado. Nunca o rosto ou a

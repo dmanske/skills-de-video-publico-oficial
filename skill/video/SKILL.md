@@ -23,8 +23,9 @@ Descobrir pelo que ela disse e contar em uma linha o que entendeu ("Entendi: ví
 | Várias imagens para deslizar no feed | Carrossel | não é vídeo |
 
 - "Igual àquele" pode ser a mesma cena ou o mesmo jeito. Se ela contou uma ideia própria, é o jeito.
-- **Edição, Animação e Carrossel** não passam pelas 9 etapas: seguir a receita.
-- **Reels** usa as etapas 1, 2, 3, 7, 8 e 9; o ensaio em 3D só entra se houver câmera em movimento.
+- **Caminho completo**, as 9 etapas sem pular: toda cena criada por IA, com ou sem pessoa real. Vale para refazer cena, clipe, do zero e Reels com pessoa ou cena gerada. Exemplo: um barco explodindo no mar, com marinheiros inventados.
+- **Caminho curto**, roteiro, prévia das telas e montagem: edição de gravação, animação, carrossel e Reels só de tela ou texto. Seguir a receita.
+- Na dúvida, completo.
 
 ## Receitas prontas: olhar primeiro
 
@@ -54,6 +55,13 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 | 9. Montagem | final, revisão, documentação e limpeza | não |
 
 **Detalhe, travas e erros comuns de cada etapa:** `etapas.md`. Ler antes de começar.
+
+**Travas da ordem** (leem a conversa do Claude Code; em outra ferramenta, seguir a ordem à mão e anotar cada ok no `COMO-FOI-FEITO.md`):
+
+- Na etapa 1, escrever `caminho` (`completo` ou `curto`) no `video.json`.
+- Depois de cada ok: `python3 etapas.py aprovar "<pasta>" <etapa> "<frase da pessoa>"`. A frase tem de existir numa mensagem dela e falar daquela etapa. Só a pessoa dispensa etapa (`dispensar`). Ver onde está: `python3 etapas.py estado "<pasta>"`.
+- A etapa 2 só fecha com a lista `2 - Referências/Tenho e falta.md` (molde em `modelos/`) e o ok dela. Sem a lista não se pede imagem.
+- Antes de entregar um pedido: `python3 conferir-etapa.py "<PEDIDO.md>"`. Confere a ordem, as 8 posições do rosto de cada pessoa, as referências e, no pedido de vídeo, se a lente é a medida no ensaio.
 
 ## 3. Antes da etapa 1
 
@@ -93,6 +101,7 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 | Arquivo | Quando ler |
 | --- | --- |
 | `etapas.md` | antes de começar |
+| `etapas.py`, `conferir-etapa.py` | depois de cada ok e antes de entregar um pedido |
 | `programas-da-pessoa.md` | primeira vez e computador novo |
 | `banco-de-referencia.md` | etapas 2 e 3 |
 | `ficha-de-plano.md` | etapas 4 a 7 |

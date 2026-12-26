@@ -11,7 +11,7 @@
 
 ## 2. Juntar referências
 
-`banco-de-referencia.md`: perguntar o que ela tem, separar nas pastas e entregar a lista "tenho / falta / quem consegue". Ela aprova a lista.
+`banco-de-referencia.md`: perguntar o que ela tem, separar nas pastas e entregar a lista "tenho / falta / quem consegue", salva em `2 - Referências/Tenho e falta.md`. Ela aprova a lista; sem esse ok, a trava não deixa pedir imagem.
 
 ## 3. Criar o que falta
 
