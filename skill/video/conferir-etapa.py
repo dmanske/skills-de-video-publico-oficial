@@ -5,7 +5,7 @@ Uso:   python3 conferir-etapa.py <PEDIDO.md ou pasta do vídeo>    (sai com 1 e 
 Teste: python3 conferir-etapa.py --testar
 Serve para rodar à mão ou por um gancho de fim de resposta, que devolve o pedido quando falta algo.
 
-A ordem das etapas e o ok da pessoa são do etapas.py. No video.json: "personagens" é o começo do nome dos arquivos de cada pessoa ou roupa (ex.: ["1-casual", "2-paris"]; vazio
+A ordem das etapas e o ok da pessoa são do etapas.py; os blocos fixos e as tomadas, do fichas.py. No video.json: "personagens" é o começo do nome dos arquivos de cada pessoa ou roupa (ex.: ["1-casual", "2-paris"]; vazio
 se não há gente); "posicoes_dispensadas" é {"costas": "motivo"} quando a câmera nunca vê aquela posição.
 """
 import importlib.util
@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import etapas  # noqa: E402
+import fichas  # noqa: E402
 
 POSICOES = {
     "frente": r"frente",
@@ -130,7 +131,7 @@ def conferir_texto_do_video(pedido, video):
     faltas, medidas = [], lentes_do_3d(ficha)
     for t in textos:
         texto = t.read_text(encoding="utf-8")
-        faltas += [f"{t.name}: {f}" for f in carregar_trava_do_texto().conferir(texto)]
+        faltas += [f"{t.name}: {f}" for f in carregar_trava_do_texto().conferir(texto) + fichas.faltas_no_pedido(video, texto, t.parent / "Imagens")]
         for mm in re.findall(r"(?m)^LENS\b[^:\n]*:.*?\b(\d{2,3})\s?mm", texto):
             if medidas and min(abs(int(mm) - m) for m in medidas) > 3:
                 faltas.append(f"{t.name}: lente de {mm} mm, e o 3D mediu {', '.join(sorted({f'{m:.0f}' for m in medidas}))} mm")
@@ -142,7 +143,14 @@ def conferir_ordem(pedido, video):
     if sai & etapas.VIDEO:
         return etapas.para_gerar(video, "video") + conferir_texto_do_video(pedido, video)
     if sai & etapas.IMAGEM:
-        return etapas.para_gerar(video, "quadro" if "quadro" in simples(pedido.parent.name) else "imagem")
+        quadro = "quadro" in simples(pedido.parent.name)
+        faltas, texto = etapas.para_gerar(video, "quadro" if quadro else "imagem"), simples(pedido.read_text(encoding="utf-8"))
+        if quadro and etapas.ler(video).get("caminho") != "curto":
+            if not re.search(r"sentimento|express", texto):
+                faltas.append("o pedido do primeiro quadro não diz a expressão e o sentimento de cada pessoa")
+            if not re.search(r"clima|molhad|sec[oa]|suad", texto):
+                faltas.append("o pedido do primeiro quadro não diz o clima e o estado do corpo (seco, molhado, suado)")
+        return faltas
     return []
 
 
@@ -194,7 +202,7 @@ def testar():
         certo("referência que não existe barra", any("não existe" in f for f in pedido(todas)))
         (ped / "foto.jpg").write_text("x")
         def video_novo(mm):
-            (ped / "pedido.txt").write_text("\n".join(f"{n}: texto comprido o bastante" for n in carregar_trava_do_texto().GERAIS) + f"\nLENS: {mm} mm, deep focus\nCAMERA: locked, level\nFRAME: whole body centered\nACTION: 0.0 to 1.0 he talks\n")
+            (ped / "pedido.txt").write_text(carregar_trava_do_texto().COMPLETO.replace("85 mm", f"{mm} mm"))
             pedido(todas, f"2. Vídeo\n   Salvar como `{ped}/Resultado/v-V01.mp4`\nNunca salve por cima")
             return conferir(ped / "PEDIDO.md")
         certo("vídeo sem 3D barra", any("ensaio em 3D" in f for f in video_novo(26)))
@@ -203,6 +211,14 @@ def testar():
         ficha["ensaio"] = {"nome": "x", "pasta": t, "ficha": str(medida), "formato": "9:16"}; grava()
         certo("lente igual à do 3D passa", video_novo(26) == [])
         certo("lente diferente do 3D barra", any("o 3D mediu" in f for f in video_novo(45)))
+        (docs / fichas.BLOCOS).write_text("STYLE AND LIGHT: another film, cold blue morning light from the left.\nPLACE, cliff: a grassy cliff above the sea, no buildings.\n")
+        certo("pedido com o estilo diferente dos blocos fixos barra", any("STYLE AND LIGHT" in f for f in video_novo(26)))
+        (docs / fichas.BLOCOS).unlink()
+        quadros = v / "Chegando/02 - Primeiros quadros"; quadros.mkdir()
+        (quadros / "PEDIDO.md").write_text(f"1. Quadro\n   Salvar como `{quadros}/Resultado/q1-V01.png`\nNunca salve por cima")
+        certo("primeiro quadro sem sentimento e clima barra", sum("primeiro quadro" in f for f in conferir(quadros / "PEDIDO.md")) == 2)
+        (quadros / "PEDIDO.md").write_text(f"1. Quadro. Sentimento: com medo. Clima: chuva, roupa molhada.\n   Salvar como `{quadros}/Resultado/q1-V01.png`\nNunca salve por cima")
+        certo("primeiro quadro com sentimento e clima passa", not any("primeiro quadro" in f for f in conferir(quadros / "PEDIDO.md")))
         (ped / "pedido.txt").unlink()
         ficha.pop("personagens"); grava()
         certo("sem personagens barra", any("personagens" in f for f in pedido(todas)))

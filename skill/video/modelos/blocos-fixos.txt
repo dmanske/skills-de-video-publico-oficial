@@ -1,0 +1,5 @@
+STYLE AND LIGHT: <the look of the film, the time of day, where the light comes from, the colors. No duration here.>
+
+PLACE, <lugar>: <the place as the camera sees it: walls, floor, sky, what is always there and what is never there.>
+
+LOOK, <Nome>: <age, skin tone and texture, hair color and length, beard, makeup, marks, build. Ends with: the same in every frame.>

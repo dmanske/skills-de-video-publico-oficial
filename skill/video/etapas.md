@@ -2,6 +2,23 @@
 
 "Original" é a cena, o clipe ou o exemplo que a pessoa trouxe. No vídeo do zero, vale o roteiro que ela aprovou.
 
+## Direção e fichas
+
+`direcao.md` diz o que perguntar e sugerir em cada etapa. As fichas têm molde em `modelos/` e são conferidas por `fichas.py`.
+
+| Etapa | Ficha | O que segura |
+| --- | --- | --- |
+| 1 | colunas do roteiro | sentimento (causa, força, olhar), clima e estado do corpo, efeitos |
+| 3 | `2 - Referências/Personagens.md` | pele, cabelo, barba, maquiagem, marcas, corpo, voz; cada expressão do roteiro com imagem |
+| 5 | `blocos-fixos.txt` | o texto do estilo, de cada lugar e de cada pessoa, copiado igual em todo pedido |
+| 5 | `tomadas.md` | plano, roupa, emenda, estado e sentimento no começo e no fim de cada tomada, plano B |
+| 6 | `modelos/PEDIDO-primeiros-quadros.md` | expressão, clima e estado em cada primeiro quadro |
+| 7 | `4 - Cenas geradas/Conferência das cenas.md` | cada vídeo gerado conferido contra as fichas |
+
+- **Vídeo em partes:** a tomada seguinte começa no último quadro da anterior (arquivo com `ultimo-quadro` no nome), com os mesmos blocos fixos e o estado e o sentimento emendando. Salto de emoção se resolve em `tomadas.md`, não com transição.
+- **Uma voz só por personagem,** feita uma vez para o vídeo inteiro; cada tomada recebe o pedaço dela.
+- **Movimento difícil** (giro completo, luta, queda): teste de 3 ou 4 s, trecho do ensaio como guia e plano B escrito antes de gerar.
+
 ## 1. Roteiro
 
 - **Com original:** ver todos os quadros, achar os cortes, transcrever com o tempo de cada palavra. Anotar risos, suspiros e silêncios com o segundo. Anotar a expressão quadro a quadro ("0 a 1 s focado; 2,1 s sorri; 3,4 s ri").

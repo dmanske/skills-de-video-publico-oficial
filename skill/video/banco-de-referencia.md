@@ -13,7 +13,12 @@ Numa mensagem só, com exemplo em cada linha. O que já se sabe, não perguntar 
 | Roupa | O que cada um veste? | foto da roupa, link de loja |
 | Objetos | O que aparece de perto? | foto ou link |
 | Estilo | Tem um vídeo com a cara que você quer? | link, ou um nome do `estilos.md` |
-| Som | Tem música, voz ou narração? | arquivo ou link |
+| Som | Tem música, voz ou narração? Que voz é de quem? | arquivo ou link |
+| Traços | Barba, cabelo, cor da pele, marcas, maquiagem: como é cada um? | foto de perto, ou a descrição dela |
+| Clima e estado | Chove, venta, que horas são? Alguém fica molhado, suado, sujo, correndo? | foto ou vídeo do clima |
+| Efeitos | Tem fogo, água, fumaça, explosão? | vídeo de exemplo |
+
+Quanto mais foto e mais detalhe, melhor: a lista do que pedir está em `direcao.md`, "Fotos e referências".
 
 - **"Não tenho, inventa":** procurar duas ou três referências reais, mostrar e deixar ela escolher. Só então pedir a imagem.
 - Expressão sem foto real não se inventa: a pessoa não se reconhece. Pedir a foto, dizendo a pose e a cena.

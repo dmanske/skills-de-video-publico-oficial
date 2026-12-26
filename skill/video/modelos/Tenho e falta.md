@@ -10,8 +10,11 @@ Feita na etapa 2, antes de qualquer pedido de imagem. A pessoa aprova esta lista
 | Lugar (existe, é de um exemplo ou é para inventar) | |
 | Roupa de cada um | |
 | Objetos que aparecem de perto | |
-| Estilo (vídeo com a cara que ela quer) | |
-| Som (música, voz, narração) | |
+| Traços de cada um (pele, cabelo, barba, maquiagem, marcas) | |
+| Clima e estado do corpo (chuva, vento, molhado, suado, sujo) | |
+| Efeitos (fogo, água, fumaça, explosão) | |
+| Estilo (vídeo com a cara, o clima ou o movimento que ela quer) | |
+| Som (música, voz de cada um, narração) | |
 
 ## A lista
 

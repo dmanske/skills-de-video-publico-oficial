@@ -56,11 +56,14 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 
 **Detalhe, travas e erros comuns de cada etapa:** `etapas.md`. Ler antes de começar.
 
+**Direção:** `direcao.md`. Em vídeo de caminho completo, fazer o papel de diretor e de cinegrafista: em cada etapa perguntar, dar 2 ou 3 opções com exemplo e a recomendação, e explicar o porquê. Nunca decidir calado lente, plano, câmera lenta, transição, figurino ou trilha.
+
 **Travas da ordem** (leem a conversa do Claude Code; em outra ferramenta, seguir a ordem à mão e anotar cada ok no `COMO-FOI-FEITO.md`):
 
 - Na etapa 1, escrever `caminho` (`completo` ou `curto`) no `video.json`.
 - Depois de cada ok: `python3 etapas.py aprovar "<pasta>" <etapa> "<frase da pessoa>"`. A frase tem de existir numa mensagem dela e falar daquela etapa. Só a pessoa dispensa etapa (`dispensar`). Ver onde está: `python3 etapas.py estado "<pasta>"`.
 - A etapa 2 só fecha com a lista `2 - Referências/Tenho e falta.md` (molde em `modelos/`) e o ok dela. Sem a lista não se pede imagem.
+- **Fichas** (`fichas.py` confere; moldes em `modelos/`). Etapa 3: `2 - Referências/Personagens.md`, com pele, cabelo, barba, maquiagem, marcas, corpo, voz e as expressões do roteiro, cada uma com imagem. Etapa 5: `blocos-fixos.txt`, o texto do estilo, do lugar e de cada pessoa copiado igual em todo pedido, e `tomadas.md`, com plano, roupa, emenda, estado e sentimento no começo e no fim de cada tomada e o plano B. Etapa 7: `4 - Cenas geradas/Conferência das cenas.md`, uma seção por vídeo.
 - Antes de entregar um pedido: `python3 conferir-etapa.py "<PEDIDO.md>"`. Confere a ordem, as 8 posições do rosto de cada pessoa, as referências e, no pedido de vídeo, se a lente é a medida no ensaio.
 
 ## 3. Antes da etapa 1
@@ -101,7 +104,8 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 | Arquivo | Quando ler |
 | --- | --- |
 | `etapas.md` | antes de começar |
-| `etapas.py`, `conferir-etapa.py` | depois de cada ok e antes de entregar um pedido |
+| `direcao.md` | no começo de todo vídeo com cena criada: o que perguntar e sugerir, e onde fica cada decisão |
+| `etapas.py`, `conferir-etapa.py`, `fichas.py` | depois de cada ok, antes de entregar um pedido e para ver o que falta nas fichas |
 | `programas-da-pessoa.md` | primeira vez e computador novo |
 | `banco-de-referencia.md` | etapas 2 e 3 |
 | `ficha-de-plano.md` | etapas 4 a 7 |

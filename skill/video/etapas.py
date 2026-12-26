@@ -14,7 +14,9 @@ No video.json, "caminho":
             gravação: roteiro (1), prévia das telas (previa) e montagem
 Na dúvida, completo. A etapa 2 só fecha com a lista "2 - Referências/Tenho e falta.md" e o ok da pessoa; sem ela não se
 pede imagem. A frase tem de existir numa mensagem escrita pela pessoa, depois de a prova existir: aprovação não se
-inventa. A frase tem de falar daquela etapa, ou responder a uma pergunta do Claude que fale dela. Só a pessoa dispensa etapa. O ensaio é achado por "ensaio": {"nome": "...", "pasta": ".../ensaio", "ficha": "..."}.
+inventa. A frase tem de falar daquela etapa, ou responder a uma pergunta do Claude que fale dela. Só a pessoa dispensa etapa. As fichas (fichas.py) entram
+na ordem: a etapa 3 só fecha com Personagens.md; a 5, com blocos-fixos.txt e tomadas.md; a 7, com a conferência de cada cena.
+O ensaio é achado por "ensaio": {"nome": "...", "pasta": ".../ensaio", "ficha": "..."}.
 """
 import json
 import re
@@ -25,6 +27,9 @@ import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fichas  # noqa: E402
 
 CONVERSAS = Path.home() / ".claude" / "projects"
 LIBERADO = Path.home() / ".cache" / "video" / "liberado.json"
@@ -88,7 +93,7 @@ def prova(video, etapa, ficha):
         l = arquivos(video / "3 - Ensaio em 3D", VIDEO)
         return (None if l else "falta o vídeo do ensaio em '3 - Ensaio em 3D'"), momento(l)
     if etapa == "5":
-        return carimbo_em_dia(ficha), 0
+        return (carimbo_em_dia(ficha) or next(iter(fichas.faltas_blocos(video) + fichas.faltas_tomadas(video)), None)), 0
     if etapa == "6":
         l = arquivos(video / "2 - Referências" / "6 - Primeiros quadros", IMAGEM)
         return (None if l else "falta imagem em '6 - Primeiros quadros'"), momento(l)
@@ -256,7 +261,11 @@ def registrar(video, etapa, frase, onde):
     if not achada:
         return ["não achei essa frase numa mensagem da pessoa escrita depois de a prova existir"]
     ruim = sentido_errado(etapa, frase, onde, achada)
-    pecas = pecas_que_faltam(video, ficha) if etapa == "3" and onde == "aprovacoes" else []
+    pecas = []
+    if onde == "aprovacoes" and etapa == "3":
+        pecas = pecas_que_faltam(video, ficha) + (fichas.faltas_personagens(video) if ficha.get("personagens") else [])
+    if onde == "aprovacoes" and etapa == "7":
+        pecas = fichas.faltas_conferencia(video)
     if ruim or pecas:
         return [ruim] if ruim else pecas
     ficha.setdefault(onde, {})[etapa] = {"palavras": frase, "data": datetime.fromtimestamp(achada[0]).strftime("%d/%m/%Y %H:%M"),
@@ -286,8 +295,8 @@ def testar():
             v = t / nome; docs(v).mkdir(parents=True)
             (docs(v) / "video.json").write_text(json.dumps({"caminho": caminho})); (docs(v) / "roteiro.md").write_text("x")
             return v
-        def arquivo(v, onde):
-            p = v / onde; p.parent.mkdir(parents=True, exist_ok=True); p.write_text("x")
+        def arquivo(v, onde, texto="x"):
+            p = v / onde; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(texto)
         def lista_aprovada(v):
             arquivo(v, "2 - Referências/" + LISTA); disse("pode seguir com a lista do que falta")
             return registrar(v, "2", "pode seguir com a lista do que falta", "aprovacoes")
@@ -338,9 +347,11 @@ def testar():
         f = novo("pecas", "completo"); ficha = ler(f); ficha["personagens"] = ["ana"]; ficha["dispensas"] = {}
         (docs(f) / "video.json").write_text(json.dumps(ficha)); disse("roteiro aprovado"); registrar(f, "1", "roteiro aprovado", "aprovacoes")
         arquivo(f, "2 - Referências/ana-frente.png"); lista_aprovada(f); disse("imagens aprovadas", quando=time.time() + 60)
-        certo("sem ficha de roupa, objetos e lugar não fecha as imagens", len(registrar(f, "3", "imagens aprovadas", "aprovacoes")) == 3)
+        certo("sem ficha de roupa, objetos, lugar e Personagens.md não fecha as imagens", len(registrar(f, "3", "imagens aprovadas", "aprovacoes")) == 4)
         for n in ("ana-ficha-de-roupa.png", "objetos.png", "3 - Fundos da cena/a.png"):
             arquivo(f, "2 - Referências/" + n)
+        certo("sem os traços fixos da pessoa não fecha as imagens", any("Personagens" in x for x in registrar(f, "3", "imagens aprovadas", "aprovacoes")))
+        arquivo(f, "2 - Referências/" + fichas.PERSONAGENS, "## Ana\n" + "".join(f"- {x}: como na foto\n" for x in fichas.TRACOS[:-1]) + f"- {fichas.TRACOS[-1]}: nenhuma\n")
         certo("com as três peças fecha", registrar(f, "3", "imagens aprovadas", "aprovacoes") == [])
         certo("rosto deduzido exige frase que diga isso", registrar(f, "deduzir", "imagens aprovadas", "deduzidas"))
         disse("pode deduzir as posições que faltam")

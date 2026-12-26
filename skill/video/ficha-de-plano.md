@@ -46,15 +46,20 @@ Em inglês, que os geradores entendem melhor; falas na língua do vídeo, entre 
 ```text
 STYLE AND LIGHT: photorealistic live-action..., 16:9, 24 fps; time of day, where the light comes from, colors.
 IMAGES: Image 1 is the opening frame... Images 2 to 9 are real photographs and decide the face...
-FEELING: what the person feels and the second it changes.
+LOOK, <Name>: the fixed block of each person, copied from blocos-fixos.txt (skin, hair, beard, makeup, marks).
+PLACE, <place>: the fixed block of the place, copied from blocos-fixos.txt.
+FEELING: what the person feels, how strong (1 to 5), what causes it, the second it changes, where the eyes go.
 BODY: posture, weight, breath, what moves first, what follows.
+WEATHER AND STATE: rain or dry; skin, hair and clothes dry or wet; sweat, dirt, breath.
 WIND AND CLOTH: direction, strength, gusts, how the cloth answers.
+FX: fire, water, smoke, explosion: size, direction, duration; or none.
 
 SHOT 1, 0 to 4 s
 LENS: 75 mm, shallow focus, background melting.
 CAMERA: height, distance, angle, path, shake.
 FRAME: size and place at the start and at the end.
 ACTION: 0 to 1.6 ... 1.6 to 4 ...
+CUT: how it joins the take before and the take after; screen direction; "starts on the last frame of take N" when it continues.
 
 SOUND: ...
 LIMITS: no text, no logos, nobody else in the frame.
