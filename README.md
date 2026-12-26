@@ -1,6 +1,8 @@
 # video: uma skill para fazer vídeo com IA, da ideia ao arquivo pronto
 
-Você diz "vamos fazer um vídeo" ao [Claude Code](https://claude.com/claude-code), e ele conduz: roteiro, referências, ensaio em 3D, cenas, som e montagem. Uma etapa por vez, e a próxima só começa com o seu ok.
+Para uma amostra gratuita isolada, use o caminho `rapido`. Para edição sem cena nova, use `curto`. Para produzir cenas com IA, use `completo`. Veja “Escolha do caminho” em skill/video/SKILL.md.
+
+Você diz "vamos fazer um vídeo" ao [Claude Code](https://claude.com/claude-code), e ele conduz: roteiro, referências, ensaio em 3D, cenas, som e montagem. É possível aprovar em conjunto as etapas já apresentadas.
 
 **Não precisa saber editar nem programar.** Você conversa, aprova e escolhe. O Claude Code faz o trabalho no seu computador.
 

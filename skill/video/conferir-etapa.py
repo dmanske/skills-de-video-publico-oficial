@@ -80,6 +80,8 @@ def pode_deduzir(video):
 
 def conferir_video(video):
     docs, faltas = video / "1 - Roteiro e documentos", []
+    if etapas.ler(video).get("caminho") == "rapido":
+        return etapas.para_gerar(video, "imagem")
     for nome in ("roteiro.md", "COMO-FOI-FEITO.md", "video.json"):
         if not (docs / nome).exists():
             faltas.append(f"falta {nome} em '1 - Roteiro e documentos'")
@@ -123,7 +125,7 @@ def lentes_do_3d(ficha):
 def conferir_texto_do_video(pedido, video):
     """O pedido.txt segue o molde da ficha de plano, e a lente dele é a do 3D."""
     ficha = etapas.ler(video)
-    if ficha.get("caminho") == "curto":
+    if ficha.get("caminho") in ("curto", "rapido"):
         return []
     textos = sorted(pedido.parent.rglob("pedido*.txt"))
     if not textos:
@@ -145,7 +147,7 @@ def conferir_ordem(pedido, video):
     if sai & etapas.IMAGEM:
         quadro = "quadro" in simples(pedido.parent.name)
         faltas, texto = etapas.para_gerar(video, "quadro" if quadro else "imagem"), simples(pedido.read_text(encoding="utf-8"))
-        if quadro and etapas.ler(video).get("caminho") != "curto":
+        if quadro and etapas.ler(video).get("caminho") not in ("curto", "rapido"):
             if not re.search(r"sentimento|express", texto):
                 faltas.append("o pedido do primeiro quadro não diz a expressão e o sentimento de cada pessoa")
             if not re.search(r"clima|molhad|sec[oa]|suad", texto):

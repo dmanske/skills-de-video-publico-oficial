@@ -8,7 +8,7 @@ Numa mensagem só, com exemplo em cada linha. O que já se sabe, não perguntar 
 
 | Peça | Pergunta | Serve |
 | --- | --- | --- |
-| Pessoas | Quem aparece? Todos toparam e são maiores de idade? Tem fotos? | foto real, nas 8 posições e com as expressões do roteiro |
+| Pessoas | Quem aparece? Todos toparam e são maiores de idade? Tem fotos? | foto real, nas posições necessárias e com as expressões do roteiro |
 | Lugar | Existe, é de um exemplo, ou é para inventar? | foto, link, quadro de vídeo |
 | Roupa | O que cada um veste? | foto da roupa, link de loja |
 | Objetos | O que aparece de perto? | foto ou link |

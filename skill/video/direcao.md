@@ -4,8 +4,8 @@ A pessoa não precisa entender de câmera. Em todo vídeo com cena criada, a ski
 
 ## Como perguntar
 
-- Uma mensagem por etapa, com as perguntas numeradas e um exemplo em cada uma.
-- Sempre com opções: "A: câmera parada, como numa entrevista. B: câmera chegando perto devagar, na hora da notícia. Eu iria de B, porque o rosto dela é o que importa ali."
+- Agrupe dúvidas relacionadas e aproveite as escolhas já aprovadas. Pergunte sobre decisões em aberto.
+- Quando houver opções relevantes: "A: câmera parada, como numa entrevista. B: câmera chegando perto devagar, na hora da notícia. Eu iria de B, porque o rosto dela é o que importa ali."
 - Explicar o termo na primeira vez ("plano fechado: só o rosto").
 - Oferecer o que ela não pediu e melhoraria a cena: onde cabe câmera lenta, um silêncio, um close, uma transição.
 - A escolha dela entra na ficha, com as palavras dela.

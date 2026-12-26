@@ -5,6 +5,15 @@ description: Faz vídeo com IA do começo ao fim - filme, clipe, cena refeita, h
 
 # Vídeo
 
+## Escolha do caminho antes das receitas
+
+- **Rápido** para uma amostra isolada de voz, som, imagem ou movimento. Use pasta própria, sem alterar o caminho de uma produção. Em `1 - Roteiro e documentos/video.json` registre, por exemplo, `{"caminho":"rapido","teste":{"objetivo":"avaliar a voz","custo":0}}`. Confira a referência e o custo real. Com gasto use a produção correspondente e a autorização da pessoa. Gere uma amostra, guarde em `6 - Versões/`, confira e anote o resultado em `1 - Roteiro e documentos/conferencia.md`. Valide com `python3 etapas.py estado "<pasta>"`. Entregue aí, sem as etapas de produção.
+- **Curto** para receita sem cena nova, corte ou legenda. Roteiro, prévia e montagem com registro resumido.
+- **Completo** para a produção de cenas geradas. Siga as nove etapas abaixo. Consulte o acervo permitido antes de perguntar, respeite o formato e figurino aprovados e registre em `posicoes_dispensadas` os ângulos fora do plano e o motivo. Pergunte só por lacunas ou conflitos.
+- Um ok geral da prévia vale para todas as abas. Para aprovar várias etapas juntas, apresente as provas em conjunto e registre a mesma frase explícita em cada etapa na ordem. Uma autorização antecipada para executar não substitui a validação do resultado.
+- Escolha ferramentas conforme a preferência indicada, disponibilidade, qualidade e custo atual. Atualize o painel nos marcos relevantes. Só descarte automaticamente temporários reproduzíveis e duplicatas idênticas verificadas. Guarde cenas não usadas, originais e gerações pagas. Para outras remoções apresente a lista e aguarde aprovação.
+
+
 Conduz a pessoa da ideia ao arquivo pronto. Falar na língua dela, simples, com um exemplo em cada explicação. Ela decide; a skill lembra a ordem, prepara e confere.
 
 ## 1. Que vídeo é
@@ -25,7 +34,7 @@ Descobrir pelo que ela disse e contar em uma linha o que entendeu ("Entendi: ví
 - "Igual àquele" pode ser a mesma cena ou o mesmo jeito. Se ela contou uma ideia própria, é o jeito.
 - **Caminho completo**, as 9 etapas sem pular: toda cena criada por IA, com ou sem pessoa real. Vale para refazer cena, clipe, do zero e Reels com pessoa ou cena gerada. Exemplo: um barco explodindo no mar, com marinheiros inventados.
 - **Caminho curto**, roteiro, prévia das telas e montagem: edição de gravação, animação, carrossel e Reels só de tela ou texto. Seguir a receita.
-- Na dúvida, completo.
+- Se faltar o objetivo para decidir, pergunte.
 
 ## Receitas prontas: olhar primeiro
 
@@ -40,7 +49,7 @@ Pedido que cai numa linha: ler o `RECEITA.md` inteiro e seguir. Os caminhos de c
 
 ## 2. A ordem
 
-Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer sempre onde estamos ("Etapa 2 de 9: juntar referências").
+Confira as provas na ordem. Aceite aprovação conjunta das etapas já apresentadas. Dizer sempre onde estamos ("Etapa 2 de 9: juntar referências").
 
 | Etapa | O que sai dela | Gasta crédito? |
 | --- | --- | --- |
@@ -56,7 +65,7 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 
 **Detalhe, travas e erros comuns de cada etapa:** `etapas.md`. Ler antes de começar.
 
-**Direção:** `direcao.md`. Em vídeo de caminho completo, fazer o papel de diretor e de cinegrafista: em cada etapa perguntar, dar 2 ou 3 opções com exemplo e a recomendação, e explicar o porquê. Nunca decidir calado lente, plano, câmera lenta, transição, figurino ou trilha.
+**Direção:** `direcao.md`. Em vídeo de caminho completo, fazer o papel de diretor e de cinegrafista: nas decisões em aberto perguntar, dar 2 ou 3 opções com exemplo e a recomendação, e explicar o porquê. Nunca decidir calado lente, plano, câmera lenta, transição, figurino ou trilha.
 
 **Travas da ordem** (leem a conversa do Claude Code; em outra ferramenta, seguir a ordem à mão e anotar cada ok no `COMO-FOI-FEITO.md`):
 
@@ -64,7 +73,7 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 - Depois de cada ok: `python3 etapas.py aprovar "<pasta>" <etapa> "<frase da pessoa>"`. A frase tem de existir numa mensagem dela e falar daquela etapa. Só a pessoa dispensa etapa (`dispensar`). Ver onde está: `python3 etapas.py estado "<pasta>"`.
 - A etapa 2 só fecha com a lista `2 - Referências/Tenho e falta.md` (molde em `modelos/`) e o ok dela. Sem a lista não se pede imagem.
 - **Fichas** (`fichas.py` confere; moldes em `modelos/`). Etapa 3: `2 - Referências/Personagens.md`, com pele, cabelo, barba, maquiagem, marcas, corpo, voz e as expressões do roteiro, cada uma com imagem. Etapa 5: `blocos-fixos.txt`, o texto do estilo, do lugar e de cada pessoa copiado igual em todo pedido, e `tomadas.md`, com plano, roupa, emenda, estado e sentimento no começo e no fim de cada tomada e o plano B. Etapa 7: `4 - Cenas geradas/Conferência das cenas.md`, uma seção por vídeo.
-- Antes de entregar um pedido: `python3 conferir-etapa.py "<PEDIDO.md>"`. Confere a ordem, as 8 posições do rosto de cada pessoa, as referências e, no pedido de vídeo, se a lente é a medida no ensaio.
+- Antes de entregar um pedido: `python3 conferir-etapa.py "<PEDIDO.md>"`. Confere a ordem, as posições do rosto necessárias para a cena, as referências e, no pedido de vídeo, se a lente é a medida no ensaio.
 
 ## 3. Antes da etapa 1
 
@@ -74,8 +83,8 @@ Uma etapa por vez: mostrar, esperar o ok e só então abrir a próxima. Dizer se
 
 ## 4. Regras que valem sempre
 
-- **Transcrever a fala inteira primeiro** (`python3 transcrever.py <video> palavras.json`), inclusive a do vídeo de referência, antes de cortar ou escrever. Usar o que foi falado em vez de perguntar de novo.
-- **Formato já dito: fazer só aquele.** Sem formato, perguntar. Mais de uma roupa: perguntar qual, e a mesma no vídeo inteiro.
+- **Quando a tarefa depender da fala, transcrever primeiro** (`python3 transcrever.py <video> palavras.json`), inclusive a do vídeo de referência, antes de cortar ou escrever. Usar o que foi falado em vez de perguntar de novo.
+- **Formato já dito: fazer só aquele.** Herde formato e roupa aprovados e pergunte só se faltar.
 - **Texto** (fala, legenda, tela): frase inteira, maiúscula no começo, pontuação no fim, uma voz só. Com `stop-slop` e `humanizer` instaladas, passar as duas, menos em legenda traduzida.
 - **Prévia de todas as telas antes de gastar ou renderizar:** `conferencia/previa-conferencia.html`, com enquadramento, legenda, elementos, som e custo.
 - **Som:** música 12 a 15 dB abaixo da voz; final perto de −14 LUFS, pico abaixo de −1.

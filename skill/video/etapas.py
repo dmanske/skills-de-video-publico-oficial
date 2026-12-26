@@ -12,7 +12,8 @@ No video.json, "caminho":
   completo  toda cena criada por IA (filme, clipe, cena refeita ou do zero), com ou sem pessoa real: as 9 etapas, sem pular
   curto     receita pronta sem cena nova (Reels de função, carrossel, arte), animação em código, corte ou legenda de
             gravação: roteiro (1), prévia das telas (previa) e montagem
-Na dúvida, completo. A etapa 2 só fecha com a lista "2 - Referências/Tenho e falta.md" e o ok da pessoa; sem ela não se
+  rapido    amostra isolada, objetivo e custo em teste, conferência final sem 3D.
+No completo, a etapa 2 só fecha com a lista "2 - Referências/Tenho e falta.md" e o ok da pessoa; sem ela não se
 pede imagem. A frase tem de existir numa mensagem escrita pela pessoa, depois de a prova existir: aprovação não se
 inventa. A frase tem de falar daquela etapa, ou responder a uma pergunta do Claude que fale dela. Só a pessoa dispensa etapa. As fichas (fichas.py) entram
 na ordem: a etapa 3 só fecha com Personagens.md; a 5, com blocos-fixos.txt e tomadas.md; a 7, com a conferência de cada cena.
@@ -37,8 +38,9 @@ IMAGEM, VIDEO = {".png", ".jpg", ".jpeg", ".webp"}, {".mp4", ".mov"}
 LISTA = "Tenho e falta.md"
 NOMES = {"1": "roteiro", "2": "referências e lista", "3": "imagens que faltavam", "4": "ensaio em 3D", "5": "ficha de câmera",
          "6": "primeiros quadros", "7": "vídeos conferidos", "8": "som", "9": "montagem", "previa": "prévia das telas"}
-ORDEM = {"completo": list("123456789"), "curto": ["1", "previa", "9"]}
-SEM_OK = {"5"}  # vale pela prova; as outras precisam do ok
+NOMES.update({"teste": "objetivo e custo da amostra", "conferencia": "conferência da amostra"})
+ORDEM = {"rapido": ["teste", "conferencia"], "completo": list("123456789"), "curto": ["1", "previa", "9"]}
+SEM_OK = {"5", "teste", "conferencia"}  # vale pela prova; as outras precisam do ok
 ASSUNTO = {"1": r"roteiro|historia", "2": r"referencia|foto|lista|tenho|falta", "3": r"image[mn]|roupa|rosto|personage|cenario|ficha", "4": r"\b3d\b|ensaio|boneco",
            "5": r"ficha|camera|lente", "6": r"quadro", "7": r"video|cena|tomada", "8": r"\bsom\b|voz|musica|narra|legenda",
            "9": r"montagem|final|versao", "previa": r"previa|tela", "deduzir": r"deduz|sem foto|que faltam?"}
@@ -78,6 +80,21 @@ def carimbo_em_dia(ficha):
 def prova(video, etapa, ficha):
     """(o que falta ou None, momento da prova mais nova)."""
     momento = lambda l: max((p.stat().st_mtime for p in l), default=0)
+    if etapa == "teste":
+        teste = ficha.get("teste")
+        if not isinstance(teste, dict) or not str(teste.get("objetivo") or "").strip():
+            return "descreva o objetivo do teste", 0
+        if teste.get("custo") != 0 or type(teste.get("custo")) not in (float, int):
+            return "confira o custo: para gasto, use o caminho de produção e obtenha autorização", 0
+        return None, 0
+    if etapa == "conferencia":
+        amostras = arquivos(video / "6 - Versões", VIDEO | IMAGEM | {".wav", ".mp3", ".m4a", ".html"})
+        nota = docs(video) / "conferencia.md"
+        if not amostras or not nota.is_file() or not nota.read_text(encoding="utf-8").strip():
+            return "falta a amostra ou o registro da conferência", 0
+        if nota.stat().st_mtime < momento(amostras):
+            return "confira a nova amostra", 0
+        return None, nota.stat().st_mtime
     if etapa == "1":
         return (None if (docs(video) / "roteiro.md").is_file() else "falta o roteiro.md"), 0
     if etapa == "2":
@@ -199,6 +216,8 @@ def pecas_que_faltam(video, ficha):
 
 
 def falta_na_etapa(video, etapa, ficha):
+    if etapa in ("teste", "conferencia"):
+        return prova(video, etapa, ficha)[0]
     d = (ficha.get("dispensas") or {}).get(etapa)
     a = (ficha.get("aprovacoes") or {}).get(etapa)
     registro = d or a
@@ -226,7 +245,7 @@ def pendentes(video, ate=None, antes_de=None):
     ficha = ler(video)
     ordem = ORDEM.get(ficha.get("caminho"))
     if not ordem:
-        return ["video.json sem 'caminho' (completo ou curto); na dúvida, completo"]
+        return ["video.json sem 'caminho' (rapido, curto ou completo)"]
     fim = ordem.index(antes_de) if antes_de else ordem.index(ate) + 1
     lista = [(e, falta_na_etapa(video, e, ficha)) for e in ordem[:fim]]
     return [f"etapa {e} ({NOMES[e]}): {f}" for e, f in lista if f]
@@ -234,7 +253,10 @@ def pendentes(video, ate=None, antes_de=None):
 
 def para_gerar(video, tipo):
     """O que falta para pedir `tipo`: imagem, quadro (primeiro quadro) ou video."""
-    curto = ler(video).get("caminho") == "curto"
+    caminho = ler(video).get("caminho")
+    if caminho == "rapido":
+        return pendentes(video, ate="teste")
+    curto = caminho == "curto"
     return pendentes(video, ate={"imagem": "1" if curto else "2", "quadro": "1" if curto else "5", "video": "previa" if curto else "6"}[tipo])
 
 
@@ -251,6 +273,8 @@ def registrar(video, etapa, frase, onde):
         return []
     if not ordem or etapa not in ordem:
         return [f"a etapa {etapa} não existe no caminho '{ficha.get('caminho')}'"]
+    if etapa in ("teste", "conferencia"):
+        return ["no teste rápido, registre a prova e use estado"]
     antes = pendentes(video, antes_de=etapa)
     if antes:
         return ["antes dela falta: " + "; ".join(antes)]
@@ -335,6 +359,19 @@ def testar():
         certo("dispensa sem dizer a etapa não vale", registrar(v, "4", "pode pular essa parte aí", "dispensas"))
         disse("nesse aqui pode pular o 3D")
         certo("só a pessoa dispensa", registrar(v, "4", "não precisa de 3D", "dispensas") and registrar(v, "4", "pode pular o 3D", "dispensas") == [])
+        rapido = novo("amostra", "rapido")
+        certo("rápido sem objetivo barra", para_gerar(rapido, "video"))
+        teste = {"objetivo": "avaliar movimento", "custo": 1}
+        ficha = {"caminho": "rapido", "teste": teste}
+        arquivo(rapido, "1 - Roteiro e documentos/video.json", json.dumps(ficha))
+        certo("rápido pago barra", para_gerar(rapido, "imagem"))
+        teste["custo"] = 0
+        arquivo(rapido, "1 - Roteiro e documentos/video.json", json.dumps(ficha))
+        certo("rápido local sem roteiro passa", not para_gerar(rapido, "video"))
+        certo("rápido exige conferência", pendentes(rapido, ate="conferencia"))
+        arquivo(rapido, "6 - Versões/teste.wav")
+        arquivo(rapido, "1 - Roteiro e documentos/conferencia.md", "pronúncia conferida")
+        certo("rápido conferido", not pendentes(rapido, ate="conferencia"))
         c = novo("reels", "curto")
         registrar(c, "1", "pode seguir com o roteiro", "aprovacoes")
         certo("curto sem prévia barra", para_gerar(c, "video"))
